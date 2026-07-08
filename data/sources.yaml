@@ -15,15 +15,24 @@ sources:
     source_type: central_bank
     homepage_en: "https://www.boj.or.jp/en/"
     homepage_ja: "https://www.boj.or.jp/"
+    # BEST parallel source: the English is a faithful staff translation of the
+    # Japanese original, static HTML, and the only URL difference is the `/en/`
+    # segment — remove it to get the Japanese page.
+    #   EN  https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250617a.htm
+    #   JA  https://www.boj.or.jp/mopo/mpmdeci/state_2025/k250617a.htm
+    mirror:
+      from: "/en/"
+      to: "/"
+    primary_lang: en          # docs list the English URL; JA is derived
+    render: true              # gov sites often block plain UAs; use real browser
     notes: >
-      Monetary policy statements, Outlook Reports, and speeches are published in
-      both languages with matching structure — ideal parallel text.
-    docs: []
-    # Example of a filled-in pair (uncomment and point at a real statement):
-    # docs:
-    #   - id: mpm-statement-2024-03
-    #     en: "https://www.boj.or.jp/en/mopo/mpmdeci/state_2024/k240319a.htm"
-    #     ja: "https://www.boj.or.jp/mopo/mpmdeci/state_2024/k240319a.htm"
+      Monetary policy statements (state_YYYY/kYYMMDDa.htm), Outlook Reports, and
+      speeches are published in matching EN/JA. Statement filenames are
+      date-coded (k + YYMMDD + a). Add more by listing the English URL only.
+    docs:
+      - url: "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250617a.htm"
+      - url: "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250919a.htm"
+      - url: "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250501a.htm"
 
   - id: fsa
     name: "Financial Services Agency / 金融庁"
@@ -82,6 +91,29 @@ sources:
       Wire stories are often published in EN and JA. Terminology use only,
       subject to Reuters' terms; do not store or redistribute full articles.
     docs: []
+
+  - id: nippon_com
+    name: "nippon.com（日英対訳記事）"
+    source_type: news
+    homepage_en: "https://www.nippon.com/en/"
+    homepage_ja: "https://www.nippon.com/ja/"
+    # Professional EN/JA translations of the same article; the article ID is
+    # shared and only the locale segment differs (/en/ <-> /ja/). Not every
+    # English piece has a Japanese counterpart, so some derived URLs 404 —
+    # collect skips those. Good for economy/finance journalism vocabulary.
+    #   EN  https://www.nippon.com/en/in-depth/d01086/
+    #   JA  https://www.nippon.com/ja/in-depth/d01086/
+    mirror:
+      from: "/en/"
+      to: "/ja/"
+    primary_lang: en
+    render: true
+    notes: >
+      Terminology mining of economy/finance articles. Respect nippon.com's terms
+      of use; raw article text is not redistributed (see .gitignore).
+    docs:
+      - url: "https://www.nippon.com/en/in-depth/d01086/"
+      - url: "https://www.nippon.com/en/japan-topics/c14027/"
 
   - id: pimco
     name: "PIMCO Insights（運用会社）"
