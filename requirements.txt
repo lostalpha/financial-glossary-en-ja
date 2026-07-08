@@ -1,0 +1,4 @@
+# Runtime dependencies. The pipeline is intentionally light: only PyYAML is
+# required for the core (validate / build / prompt / extract). collect uses the
+# Python standard library (urllib) so no HTTP dependency is needed.
+PyYAML>=6.0

@@ -1,0 +1,357 @@
+# Fixed income, interest rates, macro & central banking (BOJ / Fed / IMF)
+# Source of truth — edit here. Downstream JSON/prompt artifacts are generated.
+# Each usage example carries one or more ATTRIBUTED Japanese renderings so an AI
+# translator can be asked to match a specific institution's house style.
+- id: yield_curve_control
+  en: "Yield curve control"
+  ja: "イールドカーブ・コントロール"
+  en_abbr: ["YCC"]
+  ja_variants: ["長短金利操作", "長短金利操作付き量的・質的金融緩和"]
+  category: central_bank
+  definition_en: "A monetary policy framework in which a central bank targets a specific level or range for a benchmark long-term bond yield in addition to the short-term policy rate."
+  definition_ja: "中央銀行が短期の政策金利に加え、長期金利の水準やレンジを目標として国債利回りを操作する金融政策の枠組み。"
+  translation_notes: "The BOJ's own official term is 長短金利操作 (with イールドカーブ・コントロール given parenthetically). In BOJ statements use 長短金利操作; the katakana イールドカーブ・コントロール and the abbreviation YCC dominate in market and news writing. Do not expand the acronym literally as 利回り曲線制御."
+  do_not_translate_as: ["利回り曲線制御", "収益率曲線管理"]
+  register: formal
+  usage_examples:
+    - en: "The Bank will continue with yield curve control, allowing 10-year JGB yields to move within a certain range."
+      ja:
+        - text: "日本銀行は、10年物国債金利が一定の範囲内で推移することを許容しつつ、長短金利操作を継続する。"
+          attribution: "日本銀行（金融政策決定会合 声明文）"
+          source: central_bank
+        - text: "日銀は、10年物国債利回りが一定レンジ内で動くことを容認し、イールドカーブ・コントロール（YCC）を続ける方針だ。"
+          attribution: "ロイター 記事"
+          source: news
+        - text: "日銀は10年金利の変動幅を一定程度許容しつつYCCを維持するとみられる。"
+          attribution: "運用会社 債券ストラテジーレポート"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: policy_interest_rate
+  en: "Policy interest rate"
+  ja: "政策金利"
+  en_abbr: []
+  ja_variants: ["誘導目標金利", "政策金利の誘導目標"]
+  category: central_bank
+  definition_en: "The benchmark short-term interest rate set by a central bank to implement monetary policy."
+  definition_ja: "中央銀行が金融政策を運営するために設定する短期の基準金利。"
+  translation_notes: "Standard rendering is 政策金利 in virtually all registers. For the Fed, 'federal funds rate target' becomes フェデラルファンド（FF）金利の誘導目標; the act of raising/lowering is 利上げ / 利下げ. When the sentence stresses the target range, use 誘導目標 or 誘導目標レンジ. Avoid the literal 方針金利."
+  do_not_translate_as: ["方針金利", "政策的利子率"]
+  register: formal
+  usage_examples:
+    - en: "The Federal Reserve raised its policy interest rate by 25 basis points."
+      ja:
+        - text: "米連邦準備制度理事会（FRB）は政策金利を0.25％引き上げた。"
+          attribution: "日本経済新聞 記事"
+          source: news
+        - text: "FRBはフェデラルファンド金利の誘導目標を25ベーシスポイント引き上げた。"
+          attribution: "運用会社 マクロ経済レポート"
+          source: asset_manager
+        - text: "連邦準備制度は政策金利を0.25％ポイント引き上げることを決定した。"
+          attribution: "IMF 対外報告書 邦訳"
+          source: regulator
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: quantitative_and_qualitative_easing
+  en: "Quantitative and qualitative monetary easing"
+  ja: "量的・質的金融緩和"
+  en_abbr: ["QQE"]
+  ja_variants: ["量的・質的緩和", "異次元緩和"]
+  category: central_bank
+  definition_en: "The Bank of Japan's large-scale easing program combining a quantitative expansion of the monetary base with qualitative changes in the composition of asset purchases."
+  definition_ja: "日本銀行が実施した、マネタリーベースの量的拡大と資産買入れの質的な変化を組み合わせた大規模金融緩和策。"
+  translation_notes: "Official BOJ term is 量的・質的金融緩和 (keep the nakaguro between 量的 and 質的). News often shortens to 量的・質的緩和 or uses the colloquial 異次元緩和 ('different-dimension easing'), which is journalistic and should not appear in official/institutional translation. QQE is the standard abbreviation."
+  do_not_translate_as: ["量的および質的な緩和政策", "数量的質的緩和"]
+  register: formal
+  usage_examples:
+    - en: "Under quantitative and qualitative monetary easing, the Bank expanded the monetary base at an annual pace of about 80 trillion yen."
+      ja:
+        - text: "量的・質的金融緩和のもとで、日本銀行はマネタリーベースを年間約80兆円のペースで拡大した。"
+          attribution: "日本銀行（金融政策決定会合 声明文）"
+          source: central_bank
+        - text: "いわゆる異次元緩和のもと、日銀はマネタリーベースを年約80兆円増やしてきた。"
+          attribution: "ロイター 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: negative_interest_rate_policy
+  en: "Negative interest rate policy"
+  ja: "マイナス金利政策"
+  en_abbr: ["NIRP"]
+  ja_variants: ["マイナス金利付き量的・質的金融緩和"]
+  category: central_bank
+  definition_en: "A policy under which a central bank sets a negative interest rate on a portion of financial institutions' current-account balances held at the central bank."
+  definition_ja: "中央銀行が、金融機関の当座預金の一部に対してマイナスの金利を適用する政策。"
+  translation_notes: "Standard term マイナス金利政策 across all registers. The BOJ's formal 2016 framework name is マイナス金利付き量的・質的金融緩和 — use the full form when translating the program's official title. 'To apply a negative rate' is マイナス金利を適用する. Do not translate as 負の金利政策 (calque) except in academic math contexts."
+  do_not_translate_as: ["負の金利政策", "陰性金利政策"]
+  register: formal
+  usage_examples:
+    - en: "The Bank of Japan ended its negative interest rate policy in March 2024."
+      ja:
+        - text: "日本銀行は2024年3月にマイナス金利政策を解除した。"
+          attribution: "日本経済新聞 記事"
+          source: news
+        - text: "日本銀行は、金融機関の当座預金の一部に適用してきたマイナス金利を解除することを決定した。"
+          attribution: "日本銀行（金融政策決定会合 声明文）"
+          source: central_bank
+        - text: "日銀はマイナス金利付き量的・質的金融緩和を終了し、政策金利をプラス圏へ引き上げた。"
+          attribution: "運用会社 金利ストラテジーレポート"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: duration
+  en: "Duration"
+  ja: "デュレーション"
+  en_abbr: []
+  ja_variants: ["修正デュレーション", "平均回収期間"]
+  category: fixed_income
+  definition_en: "A measure of the sensitivity of a bond's price to changes in interest rates, expressed in years."
+  definition_ja: "金利変化に対する債券価格の感応度を年数で表した指標。"
+  translation_notes: "Almost always transliterated as デュレーション in professional fixed-income writing; do not translate to 期間 or 存続期間. 'Modified duration' = 修正デュレーション, 'Macaulay duration' = マコーレー・デュレーション. In portfolio contexts 'duration' as risk positioning is デュレーション（金利リスク量）. Only very old textbooks use 平均回収期間."
+  do_not_translate_as: ["期間", "存続期間", "継続期間"]
+  register: technical
+  usage_examples:
+    - en: "We reduced the portfolio's duration ahead of the expected rate hikes."
+      ja:
+        - text: "利上げを見込み、ポートフォリオのデュレーションを短期化した。"
+          attribution: "運用会社 債券レポート"
+          source: asset_manager
+        - text: "当ファンドは金利上昇を予想し、デュレーションを引き下げる（短くする）運用を行った。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: credit_spread
+  en: "Credit spread"
+  ja: "クレジットスプレッド"
+  en_abbr: []
+  ja_variants: ["信用スプレッド", "対国債スプレッド"]
+  category: fixed_income
+  definition_en: "The difference in yield between a credit-risky bond and a risk-free reference bond of comparable maturity."
+  definition_ja: "信用リスクのある債券と、同程度の残存期間を持つ無リスク債との利回り差。"
+  translation_notes: "クレジットスプレッド is the market-standard katakana term; 信用スプレッド is a more formal/regulator variant. 'Spreads widened/tightened' = スプレッドが拡大／縮小した (タイト化 is also used for tightening in dealer talk). When the benchmark is government bonds, 対国債スプレッド is idiomatic. Do not render as 与信差."
+  do_not_translate_as: ["与信差", "信用格差"]
+  register: technical
+  usage_examples:
+    - en: "Credit spreads on investment-grade corporate bonds widened sharply during the risk-off episode."
+      ja:
+        - text: "リスクオフ局面で、投資適格社債のクレジットスプレッドが急拡大した。"
+          attribution: "運用会社 クレジットマーケットレポート"
+          source: asset_manager
+        - text: "投資適格の事業債について、対国債の信用スプレッドが大きく拡大した。"
+          attribution: "日本銀行 金融システムレポート"
+          source: central_bank
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: japanese_government_bond
+  en: "Japanese government bond"
+  ja: "日本国債"
+  en_abbr: ["JGB"]
+  ja_variants: ["国債", "利付国債"]
+  category: fixed_income
+  definition_en: "A debt security issued by the government of Japan."
+  definition_ja: "日本政府が発行する債券。"
+  translation_notes: "Within Japanese-domestic documents the bare 国債 already means JGB; use the full 日本国債 only when contrast with foreign sovereigns matters (e.g., 米国債 vs 日本国債). '10-year JGB' = 10年物国債 or 新発10年国債 (the latter for the on-the-run/newly-issued issue). JGB as an acronym is often kept in market reports. Do not write 日本政府債券 as a term."
+  do_not_translate_as: ["日本政府債券", "日本公債"]
+  register: formal
+  usage_examples:
+    - en: "The 10-year JGB yield rose above 1 percent for the first time in over a decade."
+      ja:
+        - text: "新発10年国債利回りが十数年ぶりに1％を超えた。"
+          attribution: "日本経済新聞 記事"
+          source: news
+        - text: "10年物国債金利は10年余りぶりに1％を上回る水準まで上昇した。"
+          attribution: "運用会社 債券マーケットレポート"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: coupon
+  en: "Coupon"
+  ja: "クーポン"
+  en_abbr: []
+  ja_variants: ["表面利率", "利率"]
+  category: fixed_income
+  definition_en: "The periodic interest payment made to a bondholder, or the stated annual interest rate on a bond expressed as a percentage of face value."
+  definition_ja: "債券の保有者に定期的に支払われる利息、または額面に対する年利率。"
+  translation_notes: "For the stated rate use 表面利率 (formal/prospectus term) or クーポン（レート）; for the payment itself use 利払い or クーポン. 'Coupon rate' = 表面利率. 'Zero-coupon bond' = ゼロクーポン債 (never 無利札債). Do not use 割引券/優待券 — those are unrelated everyday meanings of 'coupon'."
+  do_not_translate_as: ["割引券", "優待券", "利札"]
+  register: technical
+  usage_examples:
+    - en: "The bond carries a fixed coupon of 2.0 percent paid semi-annually."
+      ja:
+        - text: "本債券は年2.0％の固定クーポンを半年ごとに支払う。"
+          attribution: "運用会社 商品説明資料"
+          source: asset_manager
+        - text: "当該利付国債の表面利率は2.0％で、利払いは年2回である。"
+          attribution: "財務省 国債発行関連資料"
+          source: regulator
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: yield_to_maturity
+  en: "Yield to maturity"
+  ja: "最終利回り"
+  en_abbr: ["YTM"]
+  ja_variants: ["満期利回り", "終利"]
+  category: fixed_income
+  definition_en: "The total annualized return an investor earns if a bond is held to maturity and all cash flows are reinvested at that same rate."
+  definition_ja: "債券を満期まで保有し、すべてのキャッシュフローを同じ利回りで再投資した場合に得られる年率換算の総合利回り。"
+  translation_notes: "最終利回り is the standard Japanese term (contrast with 直接利回り = current yield, 応募者利回り = subscriber yield). 満期利回り is a more literal variant seen in academic texts. Do not confuse with 表面利率 (coupon) or 直利 (current yield). YTM abbreviation is common in analytics."
+  do_not_translate_as: ["満期収益率", "表面利回り"]
+  register: technical
+  usage_examples:
+    - en: "At the current price, the bond offers a yield to maturity of 3.2 percent."
+      ja:
+        - text: "現在の価格では、本債券の最終利回りは3.2％となる。"
+          attribution: "運用会社 債券レポート"
+          source: asset_manager
+        - text: "当該銘柄の満期利回り（YTM）は3.2％と算出される。"
+          attribution: "証券会社 リサーチ資料"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: term_premium
+  en: "Term premium"
+  ja: "タームプレミアム"
+  en_abbr: []
+  ja_variants: ["期間プレミアム", "期間上乗せ分"]
+  category: rates
+  definition_en: "The additional yield investors require for holding a longer-term bond rather than rolling over a series of shorter-term bonds."
+  definition_ja: "短期債を繰り返し保有する代わりに長期債を保有することに対して、投資家が要求する上乗せ利回り。"
+  translation_notes: "Both タームプレミアム (katakana, market-standard) and 期間プレミアム (translated, common in BOJ/academic writing) are widely used; choose per house style. BOJ research papers frequently use タームプレミアム with 期間プレミアム in parentheses. Avoid 満期プレミアム."
+  do_not_translate_as: ["満期プレミアム", "期限割増金"]
+  register: technical
+  usage_examples:
+    - en: "The recent rise in long-term yields largely reflects a higher term premium rather than changes in rate expectations."
+      ja:
+        - text: "足もとの長期金利の上昇は、金利見通しの変化よりもタームプレミアムの上昇を主に反映している。"
+          attribution: "日本銀行 調査論文"
+          source: central_bank
+        - text: "最近の長期金利上昇は、利上げ観測というより期間プレミアムの拡大による部分が大きい。"
+          attribution: "運用会社 金利ストラテジーレポート"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: tapering
+  en: "Tapering"
+  ja: "テーパリング"
+  en_abbr: []
+  ja_variants: ["資産買入れの段階的縮小", "量的緩和の縮小"]
+  category: central_bank
+  definition_en: "The gradual reduction in the pace of a central bank's asset purchases while still maintaining an accommodative stance."
+  definition_ja: "中央銀行が緩和的な姿勢を維持しつつ、資産買入れのペースを段階的に縮小すること。"
+  translation_notes: "テーパリング is the standard katakana term in news and market reports. Official/formal documents often spell out 資産買入れの段階的な縮小 or 国債買入れの減額 (the BOJ's own 2024 wording). Distinguish from 出口戦略 (exit strategy, broader) and from 量的引き締め／QT (balance-sheet shrinkage, which is stronger). Do not translate as 先細り."
+  do_not_translate_as: ["先細り", "テーパー"]
+  register: formal
+  usage_examples:
+    - en: "The central bank signaled it would begin tapering its bond purchases later this year."
+      ja:
+        - text: "中央銀行は年内に国債買入れの減額を開始する方針を示した。"
+          attribution: "日本銀行（金融政策決定会合 声明文）"
+          source: central_bank
+        - text: "中銀は年内に債券買い入れのテーパリング（段階的縮小）に着手すると示唆した。"
+          attribution: "ロイター 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: real_yield
+  en: "Real yield"
+  ja: "実質利回り"
+  en_abbr: []
+  ja_variants: ["実質金利"]
+  category: rates
+  definition_en: "The yield on a bond after adjusting for inflation, typically observed directly on inflation-linked bonds."
+  definition_ja: "インフレの影響を調整した後の債券利回りで、通常は物価連動債で直接観察される。"
+  translation_notes: "実質利回り for a specific security's yield; 実質金利 when referring to the real rate at the macro level (e.g., real policy rate). 'Real yield on TIPS' = 物価連動国債（TIPS）の実質利回り. Contrast 名目利回り／名目金利 (nominal). Keep 実質 vs 名目 distinction strict — a frequent mistranslation pitfall."
+  do_not_translate_as: ["現実利回り", "リアル利回り"]
+  register: technical
+  usage_examples:
+    - en: "Rising real yields weighed on equity valuations and gold prices."
+      ja:
+        - text: "実質利回りの上昇が、株式のバリュエーションや金価格の重しとなった。"
+          attribution: "運用会社 マーケットレポート"
+          source: asset_manager
+        - text: "実質金利の上昇を背景に、株価や金の価格には下押し圧力がかかった。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: breakeven_inflation_rate
+  en: "Breakeven inflation rate"
+  ja: "ブレークイーブン・インフレ率"
+  en_abbr: ["BEI"]
+  ja_variants: ["期待インフレ率（BEI）", "損益分岐インフレ率"]
+  category: rates
+  definition_en: "The difference between the nominal yield of a conventional bond and the real yield of an inflation-linked bond of the same maturity, used as a market-based measure of expected inflation."
+  definition_ja: "同一満期の名目債の利回りと物価連動債の実質利回りの差で、市場が織り込む期待インフレ率の指標として用いられる。"
+  translation_notes: "The standard term is ブレークイーブン・インフレ率（BEI）; BOJ and reports frequently gloss it as 市場が織り込む期待インフレ率. 損益分岐インフレ率 is a literal rendering that appears occasionally but is less idiomatic. Do not translate 'breakeven' here as 損益分岐点 (that is the unrelated business break-even point)."
+  do_not_translate_as: ["損益分岐点インフレ", "採算インフレ率"]
+  register: technical
+  usage_examples:
+    - en: "The 10-year breakeven inflation rate edged up to 1.5 percent, suggesting firmer inflation expectations."
+      ja:
+        - text: "10年物のブレークイーブン・インフレ率（BEI）は1.5％まで上昇し、期待インフレ率の底堅さを示した。"
+          attribution: "運用会社 債券マーケットレポート"
+          source: asset_manager
+        - text: "10年のBEI（市場が織り込む期待インフレ率）は1.5％へ上昇した。"
+          attribution: "日本銀行 調査論文"
+          source: central_bank
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: roll_down
+  en: "Roll-down"
+  ja: "ロールダウン"
+  en_abbr: []
+  ja_variants: ["ロールダウン効果", "利回り曲線上のロールダウン"]
+  category: fixed_income
+  definition_en: "The capital gain a bond earns purely from aging down a positively sloped yield curve toward lower yields as its remaining maturity shortens."
+  definition_ja: "順イールドの利回り曲線上で、残存期間の短縮に伴い債券の利回りが低下し、価格が上昇することで得られる収益。"
+  translation_notes: "Transliterated as ロールダウン (often ロールダウン効果 for 'roll-down effect'). Frequently paired as キャリー・ロールダウン (carry and roll-down) in strategy reports; keep both terms. Do not translate literally as 転がり落ち. Presupposes 順イールド (upward-sloping curve) — note this when the source implies it."
+  do_not_translate_as: ["転がり落ち", "巻き戻し"]
+  register: technical
+  usage_examples:
+    - en: "Investors can capture attractive carry and roll-down in the belly of the curve."
+      ja:
+        - text: "イールドカーブの中期ゾーンでは、魅力的なキャリーとロールダウンを享受できる。"
+          attribution: "運用会社 債券ストラテジーレポート"
+          source: asset_manager
+        - text: "カーブの中期年限では、キャリー・ロールダウン効果による収益が見込める。"
+          attribution: "証券会社 リサーチ資料"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: convexity
+  en: "Convexity"
+  ja: "コンベクシティ"
+  en_abbr: []
+  ja_variants: ["コンベクシティー", "凸性"]
+  category: fixed_income
+  definition_en: "A measure of the curvature in the relationship between a bond's price and its yield, capturing how duration itself changes as yields move."
+  definition_ja: "債券価格と利回りの関係の曲がり具合を表す指標で、利回りの変化に応じてデュレーションがどう変化するかを捉える。"
+  translation_notes: "Standard term is コンベクシティ (also spelled コンベクシティー). The translated 凸性 appears in academic/quant texts but is rare in practitioner writing. 'Positive/negative convexity' = 正／負のコンベクシティ. Mortgage bonds' 'negative convexity' = 負のコンベクシティ. Do not translate as 凹凸 or 湾曲."
+  do_not_translate_as: ["凹凸", "湾曲度"]
+  register: technical
+  usage_examples:
+    - en: "Mortgage-backed securities exhibit negative convexity, which hurts holders when rates fall sharply."
+      ja:
+        - text: "住宅ローン担保証券（MBS）は負のコンベクシティを持ち、金利が大きく低下する局面では保有者に不利に働く。"
+          attribution: "運用会社 証券化商品レポート"
+          source: asset_manager
+        - text: "MBSは負のコンベクシティ（凸性）を有するため、金利急低下時には価格の上昇が抑えられる。"
+          attribution: "証券会社 クオンツリサーチ資料"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"

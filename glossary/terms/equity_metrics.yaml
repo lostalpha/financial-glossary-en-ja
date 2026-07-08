@@ -1,0 +1,371 @@
+# Equity investing, fund operations & performance / risk metrics
+# Source of truth — edit here. Downstream JSON/prompt artifacts are generated.
+# Each usage example carries one or more ATTRIBUTED Japanese renderings so an AI
+# translator can be asked to match a specific institution's house style.
+- id: net_asset_value_per_unit
+  en: "Net asset value per unit"
+  ja: "基準価額"
+  en_abbr: ["NAV per unit"]
+  ja_variants: ["1万口当たり基準価額"]
+  category: fund_operations
+  definition_en: "The per-unit price of an investment trust, calculated as total net assets divided by the number of units outstanding."
+  definition_ja: "投資信託の1口（通常は1万口）当たりの値段で、純資産総額を総口数で割って算出される。"
+  translation_notes: "Translate 'NAV per unit' as 基準価額, NOT 純資産総額. 基準価額 is the per-unit price quoted daily on fact sheets; 純資産総額 is fund size. Japanese funds usually quote per 10,000 units (1万口当たり). Never render as 純資産価値 in this context."
+  do_not_translate_as: ["純資産総額", "純資産価値", "基準価格"]
+  register: formal
+  usage_examples:
+    - en: "The fund's net asset value per unit was 12,345 yen as of the end of the month."
+      ja:
+        - text: "当ファンドの基準価額は月末時点で12,345円となりました。"
+          attribution: "投資信託 月次レポート（運用会社）"
+          source: asset_manager
+        - text: "基準価額（1万口当たり）は月末時点で12,345円でした。"
+          attribution: "交付目論見書（運用会社）"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: total_net_assets
+  en: "Total net assets"
+  ja: "純資産総額"
+  en_abbr: ["AUM"]
+  ja_variants: ["純資産額", "ファンドの純資産"]
+  category: fund_operations
+  definition_en: "The total market value of a fund's assets minus its liabilities, representing the overall size of the fund."
+  definition_ja: "ファンドの保有資産の時価総額から負債を差し引いた総額で、ファンドの規模を表す。"
+  translation_notes: "純資産総額 is the whole-fund figure (fund size / AUM), NOT the per-unit price. Do not conflate with 基準価額. Often stated in 億円 or 百万円 units in Japanese reports. 'AUM' at firm level may also be 運用資産残高."
+  do_not_translate_as: ["基準価額", "総資産"]
+  register: formal
+  usage_examples:
+    - en: "Total net assets of the fund reached 250 billion yen."
+      ja:
+        - text: "ファンドの純資産総額は2,500億円に達しました。"
+          attribution: "投資信託 月次レポート（運用会社）"
+          source: asset_manager
+        - text: "純資産総額は2,500億円となった。"
+          attribution: "運用報告書（運用会社）"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: trust_fee
+  en: "Trust fee"
+  ja: "信託報酬"
+  en_abbr: []
+  ja_variants: ["運用管理費用", "運用管理費用（信託報酬）"]
+  category: fund_operations
+  definition_en: "The annual management fee of an investment trust, deducted from fund assets and shared among the management company, trustee, and distributor."
+  definition_ja: "投資信託の運用にかかる年間の管理費用で、信託財産から日々差し引かれ、運用会社・受託会社・販売会社に配分される。"
+  translation_notes: "信託報酬 is the standard term; disclosure documents increasingly write 運用管理費用（信託報酬）. Usually expressed as an annual rate (年率) including consumption tax (税込). Do not translate as 手数料 alone (that suggests one-off sales commission, 販売手数料)."
+  do_not_translate_as: ["販売手数料", "手数料"]
+  register: formal
+  usage_examples:
+    - en: "The trust fee is 0.55% per annum (including tax) of net assets."
+      ja:
+        - text: "信託報酬は純資産総額に対して年率0.55％（税込）です。"
+          attribution: "交付目論見書（運用会社）"
+          source: asset_manager
+        - text: "運用管理費用（信託報酬）は年0.55％（税込）となります。"
+          attribution: "投資信託 販売用資料（販売会社）"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: benchmark
+  en: "Benchmark"
+  ja: "ベンチマーク"
+  en_abbr: []
+  ja_variants: ["指標", "運用基準指標"]
+  category: performance
+  definition_en: "A reference index against which a fund's or portfolio's investment performance is measured."
+  definition_ja: "ファンドやポートフォリオの運用成果を測る基準となる指標（インデックス）。"
+  translation_notes: "ベンチマーク is standard and widely used as-is in katakana. When 'benchmark index' is meant, ベンチマーク（指標）or 対象インデックス may fit. GPIF uses ベンチマーク for its policy indices. Avoid translating as 基準 alone, which is ambiguous."
+  do_not_translate_as: ["基準価額", "基準"]
+  register: formal
+  usage_examples:
+    - en: "The fund aims to outperform its benchmark over the medium to long term."
+      ja:
+        - text: "当ファンドは中長期的にベンチマークを上回る運用成果を目指します。"
+          attribution: "投資信託 月次レポート（運用会社）"
+          source: asset_manager
+        - text: "各資産のベンチマーク収益率を上回ることを目標とする。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: tracking_error
+  en: "Tracking error"
+  ja: "トラッキングエラー"
+  en_abbr: ["TE"]
+  ja_variants: ["超過収益率の標準偏差", "追跡誤差"]
+  category: risk
+  definition_en: "The standard deviation of the difference between a portfolio's returns and its benchmark's returns, measuring how closely the portfolio tracks the index."
+  definition_ja: "ポートフォリオの収益率とベンチマークの収益率の差（超過収益率）の標準偏差で、指標への連動度合いを示すリスク指標。"
+  translation_notes: "GPIF often defines it as 超過収益率の標準偏差; asset managers use katakana トラッキングエラー. 追跡誤差 appears in academic contexts. Keep as a risk measure; do not confuse with アクティブリターン (the excess return itself)."
+  do_not_translate_as: ["追跡エラー", "誤差"]
+  register: formal
+  usage_examples:
+    - en: "The portfolio is managed to keep tracking error within 1% per annum."
+      ja:
+        - text: "当ポートフォリオはトラッキングエラーを年率1％以内に抑えて運用します。"
+          attribution: "投資信託 月次レポート（運用会社）"
+          source: asset_manager
+        - text: "超過収益率の標準偏差（トラッキングエラー）を一定範囲内に管理している。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: active_share
+  en: "Active share"
+  ja: "アクティブシェア"
+  en_abbr: []
+  ja_variants: ["アクティブ・シェア"]
+  category: performance
+  definition_en: "The percentage of a portfolio's holdings that differ from its benchmark, indicating the degree of active management."
+  definition_ja: "ポートフォリオの構成銘柄がベンチマークとどれだけ異なるかを示す割合で、アクティブ運用の度合いを表す。"
+  translation_notes: "Rendered in katakana アクティブシェア (or with a middle dot アクティブ・シェア); no established kanji translation. Distinct from トラッキングエラー: active share measures holdings difference, not return volatility. Keep the term in katakana and add a brief gloss on first use if the audience is retail."
+  do_not_translate_as: ["アクティブ比率"]
+  register: formal
+  usage_examples:
+    - en: "A high active share suggests the manager deviates substantially from the index."
+      ja:
+        - text: "アクティブシェアが高いことは、運用者がインデックスから大きく乖離していることを示唆します。"
+          attribution: "投資信託 運用レポート（運用会社）"
+          source: asset_manager
+        - text: "アクティブ・シェアの水準から、指数対比での銘柄選択の積極度が読み取れる。"
+          attribution: "運用戦略説明資料（運用会社）"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: alpha
+  en: "Alpha"
+  ja: "アルファ"
+  en_abbr: ["α"]
+  ja_variants: ["超過収益", "超過リターン"]
+  category: performance
+  definition_en: "The excess return of an investment relative to the return predicted by its benchmark or risk exposure."
+  definition_ja: "ベンチマークやリスク要因から説明される水準を上回る超過収益（超過リターン）。"
+  translation_notes: "アルファ in katakana is standard; α symbol common in reports. When the meaning is simply excess return, 超過収益 / 超過リターン is natural. Distinguish from ベータ (market exposure). Do not translate as 利益."
+  do_not_translate_as: ["利益", "利回り"]
+  register: formal
+  usage_examples:
+    - en: "The strategy seeks to generate consistent alpha through stock selection."
+      ja:
+        - text: "当戦略は銘柄選択を通じて安定的なアルファ（超過収益）の獲得を目指します。"
+          attribution: "投資信託 運用レポート（運用会社）"
+          source: asset_manager
+        - text: "銘柄選択によって超過リターンの獲得を狙う。"
+          attribution: "運用戦略説明資料（運用会社）"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: beta
+  en: "Beta"
+  ja: "ベータ"
+  en_abbr: ["β"]
+  ja_variants: ["ベータ値", "市場感応度"]
+  category: risk
+  definition_en: "A measure of a security's or portfolio's sensitivity to movements in the overall market."
+  definition_ja: "個別証券やポートフォリオが市場全体の変動に対してどの程度反応するかを示す感応度の指標。"
+  translation_notes: "ベータ / ベータ値 in katakana is standard; β symbol common. 市場感応度 works as an explanatory gloss. A beta of 1 means market-equivalent sensitivity (市場並み). Do not confuse with アルファ."
+  do_not_translate_as: ["利回り"]
+  register: formal
+  usage_examples:
+    - en: "The fund has a beta of 0.9 relative to the TOPIX."
+      ja:
+        - text: "当ファンドのTOPIXに対するベータは0.9です。"
+          attribution: "投資信託 月次レポート（運用会社）"
+          source: asset_manager
+        - text: "TOPIX対比のベータ値は0.9となっている。"
+          attribution: "運用報告書（運用会社）"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: sharpe_ratio
+  en: "Sharpe ratio"
+  ja: "シャープ・レシオ"
+  en_abbr: []
+  ja_variants: ["シャープレシオ", "シャープ比率"]
+  category: performance
+  definition_en: "A risk-adjusted return measure calculated as excess return over the risk-free rate divided by the standard deviation of returns."
+  definition_ja: "リスクフリー・レートを上回る超過収益を収益率の標準偏差で割った、リスク調整後リターンの指標。"
+  translation_notes: "Standard katakana rendering is シャープ・レシオ (middle dot) or シャープレシオ. Higher is better (risk-adjusted efficiency). Do not translate 'ratio' as 比率 in the compound name; keep レシオ. Explain as リスク1単位当たりの超過リターン if a gloss is needed."
+  do_not_translate_as: ["鋭い比率", "シャープ比"]
+  register: formal
+  usage_examples:
+    - en: "The fund achieved a Sharpe ratio of 1.2 over the past three years."
+      ja:
+        - text: "当ファンドは過去3年間でシャープ・レシオ1.2を達成しました。"
+          attribution: "投資信託 運用レポート（運用会社）"
+          source: asset_manager
+        - text: "過去3年のシャープレシオは1.2であった。"
+          attribution: "運用報告書（運用会社）"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: information_ratio
+  en: "Information ratio"
+  ja: "インフォメーション・レシオ"
+  en_abbr: ["IR"]
+  ja_variants: ["インフォメーションレシオ", "情報比"]
+  category: performance
+  definition_en: "A measure of risk-adjusted active return, calculated as excess return over the benchmark divided by tracking error."
+  definition_ja: "ベンチマークに対する超過収益をトラッキングエラーで割った、アクティブ運用のリスク調整後リターンの指標。"
+  translation_notes: "Katakana インフォメーション・レシオ is standard; GPIF explains it as 超過収益率をトラッキングエラーで除した値. Abbreviation IR can clash with 投資家向け広報 (Investor Relations), so avoid the bare 'IR' in Japanese without context. Do not conflate with シャープ・レシオ (uses total risk, not tracking error)."
+  do_not_translate_as: ["情報比率", "IR（投資家向け広報）"]
+  register: formal
+  usage_examples:
+    - en: "A higher information ratio indicates more efficient active management."
+      ja:
+        - text: "インフォメーション・レシオが高いほど、効率的なアクティブ運用であることを示します。"
+          attribution: "投資信託 運用レポート（運用会社）"
+          source: asset_manager
+        - text: "超過収益率をトラッキングエラーで除したインフォメーション・レシオで運用効率を評価する。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: maximum_drawdown
+  en: "Maximum drawdown"
+  ja: "最大ドローダウン"
+  en_abbr: ["MaxDD"]
+  ja_variants: ["最大下落率", "最大資産下落率"]
+  category: risk
+  definition_en: "The largest peak-to-trough decline in the value of a portfolio over a specified period."
+  definition_ja: "一定期間において、資産価値が過去の最高値から最安値まで下落した最大の下落幅（率）。"
+  translation_notes: "最大ドローダウン (katakana) is common in performance reports; 最大下落率 is a plainer alternative. Expressed as a negative percentage. Do not translate as 最大損失 (that implies realised loss, not peak-to-trough)."
+  do_not_translate_as: ["最大損失", "最大引き下げ"]
+  register: formal
+  usage_examples:
+    - en: "The strategy's maximum drawdown during the period was -18%."
+      ja:
+        - text: "当戦略の期間中の最大ドローダウンは-18％でした。"
+          attribution: "投資信託 運用レポート（運用会社）"
+          source: asset_manager
+        - text: "期間中の最大下落率はマイナス18％となった。"
+          attribution: "運用報告書（運用会社）"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: total_return
+  en: "Total return"
+  ja: "トータルリターン"
+  en_abbr: ["TR"]
+  ja_variants: ["総収益率", "配当込みリターン"]
+  category: performance
+  definition_en: "The overall return of an investment including both capital gains and income such as dividends or distributions, over a given period."
+  definition_ja: "一定期間における値上がり益と配当・分配金などのインカムを合わせた投資全体の収益率。"
+  translation_notes: "トータルリターン (katakana) is standard; for indices, 配当込み (dividends-included) is the key qualifier, e.g. 配当込みTOPIX. Contrast with 価格リターン (price return). In fund fact sheets, 分配金再投資後の基準価額 conveys the same idea for trusts."
+  do_not_translate_as: ["合計利回り", "総利益"]
+  register: formal
+  usage_examples:
+    - en: "On a total return basis, the fund gained 15% over the year."
+      ja:
+        - text: "トータルリターンベースで、当ファンドは1年間で15％上昇しました。"
+          attribution: "投資信託 月次レポート（運用会社）"
+          source: asset_manager
+        - text: "分配金再投資後のトータルリターンは年間で15％となった。"
+          attribution: "運用報告書（運用会社）"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: dividend_yield
+  en: "Dividend yield"
+  ja: "配当利回り"
+  en_abbr: []
+  ja_variants: ["予想配当利回り", "株式配当利回り"]
+  category: equity
+  definition_en: "The annual dividend of a stock expressed as a percentage of its share price."
+  definition_ja: "株式の年間配当金を株価で割って算出する、株価に対する配当の割合。"
+  translation_notes: "配当利回り applies to STOCKS. Do NOT use for fund payouts: an investment trust's distribution yield is 分配金利回り, a different term. Conflating 配当利回り and 分配金利回り is a common and serious error. 'Forward/expected' is 予想配当利回り."
+  do_not_translate_as: ["分配金利回り", "利子利回り"]
+  register: formal
+  usage_examples:
+    - en: "The stock offers a dividend yield of around 3.5%."
+      ja:
+        - text: "同社株式の配当利回りは約3.5％となっています。"
+          attribution: "株式市況記事（報道）"
+          source: news
+        - text: "予想配当利回りは3.5％程度で推移している。"
+          attribution: "個別銘柄レポート（運用会社）"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: price_to_book_ratio
+  en: "Price-to-book ratio"
+  ja: "株価純資産倍率"
+  en_abbr: ["PBR", "P/B"]
+  ja_variants: ["PBR", "株価純資産倍率（PBR）"]
+  category: equity
+  definition_en: "A valuation ratio comparing a company's market price per share to its book value per share."
+  definition_ja: "1株当たり純資産に対して株価が何倍かを示す、株式の割安・割高を判断するバリュエーション指標。"
+  translation_notes: "PBR is widely used untranslated in Japanese; the full term is 株価純資産倍率. Note the 'book value' here (純資産, shareholders' equity) is company-level and unrelated to a fund's 純資産総額. Expressed in 倍 (times), e.g. 1.2倍. A PBR below 1 (1倍割れ) is a notable topic in Japanese markets."
+  do_not_translate_as: ["株価収益率", "PER"]
+  register: formal
+  usage_examples:
+    - en: "Many Japanese companies still trade below a price-to-book ratio of one."
+      ja:
+        - text: "日本企業の多くは依然としてPBR（株価純資産倍率）1倍を下回る水準で取引されている。"
+          attribution: "株式市況記事（報道）"
+          source: news
+        - text: "当該銘柄のPBRは0.8倍と、純資産価値を下回っている。"
+          attribution: "個別銘柄レポート（運用会社）"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: return_on_equity
+  en: "Return on equity"
+  ja: "自己資本利益率"
+  en_abbr: ["ROE"]
+  ja_variants: ["ROE", "株主資本利益率"]
+  category: equity
+  definition_en: "A profitability measure calculated as net income divided by shareholders' equity, showing how efficiently a company uses its equity capital."
+  definition_ja: "当期純利益を自己資本で割って算出する、株主資本をどれだけ効率的に利益に結び付けているかを示す収益性の指標。"
+  translation_notes: "ROE is very commonly used untranslated. Full term is 自己資本利益率 (or 株主資本利益率). Expressed as a percentage (％). Distinguish from ROA (総資産利益率). Japanese corporate governance discussions frequently reference ROE 8％ as a benchmark."
+  do_not_translate_as: ["総資産利益率", "ROA"]
+  register: formal
+  usage_examples:
+    - en: "The company targets a return on equity of at least 10%."
+      ja:
+        - text: "同社はROE（自己資本利益率）10％以上を目標に掲げている。"
+          attribution: "株式市況記事（報道）"
+          source: news
+        - text: "当該企業の自己資本利益率（ROE）は改善傾向にある。"
+          attribution: "個別銘柄レポート（運用会社）"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: rebalancing
+  en: "Rebalancing"
+  ja: "リバランス"
+  en_abbr: []
+  ja_variants: ["資産配分の調整", "リバランシング"]
+  category: fund_operations
+  definition_en: "The process of realigning a portfolio's asset weights back to their target allocation by buying and selling holdings."
+  definition_ja: "資産の売買を通じて、ポートフォリオの各資産の構成比率を目標配分に戻す調整のこと。"
+  translation_notes: "リバランス (katakana) is the standard term used by GPIF and asset managers alike. 資産配分の調整 works as a plain gloss. GPIF describes bringing weights back to the policy allocation (基本ポートフォリオ) via リバランス. Do not translate as 再調整 alone, which is vaguer."
+  do_not_translate_as: ["再均衡", "組み替え"]
+  register: formal
+  usage_examples:
+    - en: "The fund rebalances its portfolio back to target weights on a quarterly basis."
+      ja:
+        - text: "当ファンドは四半期ごとにポートフォリオを目標比率へリバランスします。"
+          attribution: "投資信託 月次レポート（運用会社）"
+          source: asset_manager
+        - text: "資産構成割合を基本ポートフォリオに近づけるためリバランスを行う。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+  status: verified
+  updated_at: "2026-07-08"

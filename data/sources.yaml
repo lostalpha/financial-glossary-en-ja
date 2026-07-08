@@ -1,0 +1,84 @@
+# Registry of bilingual (EN + JA) sources for the collection pipeline.
+#
+# Each source publishes the SAME content in both English and Japanese, so the
+# two URLs in a `docs` pair can be sentence-aligned into parallel segments.
+# `src/collect.py` fetches these; add real document URLs under `docs` to feed
+# the pipeline. Landing pages are listed here as starting points — replace the
+# placeholder doc URLs with specific bilingual document pairs before running
+# `collect` in earnest.
+#
+# source_type is the style slug used throughout the glossary:
+#   central_bank | regulator | gpif | asset_manager | news
+sources:
+  - id: boj
+    name: "Bank of Japan / 日本銀行"
+    source_type: central_bank
+    homepage_en: "https://www.boj.or.jp/en/"
+    homepage_ja: "https://www.boj.or.jp/"
+    notes: >
+      Monetary policy statements, Outlook Reports, and speeches are published in
+      both languages with matching structure — ideal parallel text.
+    docs: []
+    # Example of a filled-in pair (uncomment and point at a real statement):
+    # docs:
+    #   - id: mpm-statement-2024-03
+    #     en: "https://www.boj.or.jp/en/mopo/mpmdeci/state_2024/k240319a.htm"
+    #     ja: "https://www.boj.or.jp/mopo/mpmdeci/state_2024/k240319a.htm"
+
+  - id: fsa
+    name: "Financial Services Agency / 金融庁"
+    source_type: regulator
+    homepage_en: "https://www.fsa.go.jp/en/"
+    homepage_ja: "https://www.fsa.go.jp/"
+    notes: >
+      Stewardship Code, Corporate Governance Code, and policy papers are issued
+      bilingually. Governance codes are the canonical source for those terms.
+    docs: []
+
+  - id: mof
+    name: "Ministry of Finance / 財務省"
+    source_type: regulator
+    homepage_en: "https://www.mof.go.jp/english/"
+    homepage_ja: "https://www.mof.go.jp/"
+    notes: "JGB issuance materials and debt-management reports (bilingual)."
+    docs: []
+
+  - id: gpif
+    name: "GPIF / 年金積立金管理運用独立行政法人"
+    source_type: gpif
+    homepage_en: "https://www.gpif.go.jp/en/"
+    homepage_ja: "https://www.gpif.go.jp/"
+    notes: >
+      Annual/business reports (業務概況書), ESG reports, and stewardship reports
+      are published in matching EN/JA editions — the richest source for
+      asset-owner and stewardship vocabulary.
+    docs: []
+
+  - id: imf
+    name: "IMF (Japan) / 国際通貨基金"
+    source_type: central_bank
+    homepage_en: "https://www.imf.org/en/Countries/JPN"
+    homepage_ja: "https://www.imf.org/ja/Countries/JPN"
+    notes: "Article IV and WEO summaries have Japanese translations."
+    docs: []
+
+  - id: nikkei_asia
+    name: "Nikkei (Asia / 日本経済新聞)"
+    source_type: news
+    homepage_en: "https://asia.nikkei.com/"
+    homepage_ja: "https://www.nikkei.com/"
+    notes: >
+      Some articles run in both Nikkei (JA) and Nikkei Asia (EN). Respect the
+      paywall and terms of use: use only for terminology mining of headlines/
+      lead paragraphs you are licensed to access; do not redistribute text.
+    docs: []
+
+  - id: reuters
+    name: "Reuters Japan / ロイター"
+    source_type: news
+    homepage_en: "https://www.reuters.com/markets/asia/"
+    homepage_ja: "https://jp.reuters.com/"
+    notes: >
+      Wire stories are often published in EN and JA. Terminology use only,
+      subject to Reuters' terms; do not store or redistribute full articles.
+    docs: []

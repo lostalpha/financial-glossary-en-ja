@@ -1,0 +1,86 @@
+name: Update glossary
+
+# Continuous update loop:
+#   1. collect  — fetch bilingual sources declared in data/sources.yaml
+#   2. extract  — propose new term candidates from the aligned corpus
+#   3. build    — validate and regenerate JSON + prompt artifacts
+#   4. open a PR if anything changed
+#
+# Runs weekly and on demand. Validation also runs on every push/PR (see the
+# `validate` job) so broken YAML never lands on main.
+
+on:
+  schedule:
+    - cron: "0 0 * * 1" # Mondays 00:00 UTC
+  workflow_dispatch:
+    inputs:
+      collect:
+        description: "Fetch remote sources (needs URLs in data/sources.yaml)"
+        type: boolean
+        default: false
+  push:
+    paths:
+      - "glossary/**"
+      - "src/**"
+      - "tests/**"
+  pull_request:
+    paths:
+      - "glossary/**"
+      - "src/**"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt pytest
+      - name: Validate term YAML
+        run: python -m src.cli validate
+      - name: Run tests
+        run: python -m pytest tests/ -q
+
+  update:
+    # Only the scheduled / manual runs mutate the repo and open a PR.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+
+      - name: Collect bilingual sources
+        if: ${{ inputs.collect }}
+        run: python -m src.cli collect || echo "collect finished with warnings"
+
+      - name: Extract candidate terms
+        run: python -m src.cli extract || true
+
+      - name: Rebuild artifacts
+        run: python -m src.cli build
+
+      - name: Open PR if anything changed
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "chore: scheduled glossary update"
+          branch: bot/glossary-update
+          title: "Scheduled glossary update"
+          body: |
+            Automated update produced by `.github/workflows/update-glossary.yml`.
+
+            - Rebuilt `build/` artifacts (JSON, prompts, stats)
+            - Refreshed `build/candidates.yaml` with newly seen terms for review
+
+            Review `build/candidates.yaml` and promote good candidates into
+            `glossary/terms/*.yaml`.
+          add-paths: |
+            build/**

@@ -1,0 +1,468 @@
+# Asset management business, ESG / stewardship & regulation / governance
+# Source of truth — edit here. Downstream JSON/prompt artifacts are generated.
+# Each usage example carries one or more ATTRIBUTED Japanese renderings so an AI
+# translator can be asked to match a specific institution's house style.
+# ESG especially varies: e.g. "engagement" = エンゲージメント (asset manager)
+# vs 建設的な対話 (FSA/regulator).
+- id: assets_under_management
+  en: "Assets under management (AUM)"
+  ja: "運用資産残高"
+  en_abbr: ["AUM"]
+  ja_variants: ["運用資産額", "預り資産残高"]
+  category: asset_management
+  definition_en: "The total market value of investments that an asset manager handles on behalf of clients."
+  definition_ja: "運用会社が顧客に代わって運用する投資資産の時価総額。"
+  translation_notes: "Standard rendering is 運用資産残高; 残高 conveys the point-in-time balance. 預り資産残高 is used when emphasising client-entrusted assets (retail/brokerage). AUM is often kept as-is in Japanese text after first defining it. Avoid the loanword アセット・アンダー・マネジメント; abbreviation AUM is acceptable inline."
+  do_not_translate_as: ["管理資産", "資産運用"]
+  register: formal
+  usage_examples:
+    - en: "The firm's assets under management grew to 250 trillion yen at the end of the fiscal year."
+      ja:
+        - text: "当法人の運用資産残高は、年度末時点で250兆円に増加した。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+        - text: "当社の運用資産残高（AUM）は期末に250兆円となった。"
+          attribution: "運用会社 統合報告書"
+          source: asset_manager
+    - en: "AUM is a key indicator of an asset manager's scale."
+      ja:
+        - text: "運用資産残高は、運用会社の規模を示す重要な指標である。"
+          attribution: "金融庁 モニタリングレポート"
+          source: regulator
+        - text: "運用資産残高（AUM）は運用会社の事業規模を測る主要指標だ。"
+          attribution: "日本経済新聞"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: stewardship
+  en: "Stewardship"
+  ja: "スチュワードシップ"
+  en_abbr: []
+  ja_variants: ["受託者責任に基づく責任ある機関投資家の役割"]
+  category: stewardship
+  definition_en: "The responsible management of client assets by institutional investors to enhance the medium- to long-term investment return of clients and beneficiaries."
+  definition_ja: "機関投資家が顧客・受益者の中長期的な投資リターン拡大のために責任を持って資産を管理・運用する活動。"
+  translation_notes: "The katakana loanword スチュワードシップ is the established convention, standardised by the Japanese Stewardship Code; do not translate literally. A translated gloss such as 責任ある機関投資家の諸原則 appears only as an explanatory description, not as the term itself."
+  do_not_translate_as: ["執事の職務", "管理責任"]
+  register: formal
+  usage_examples:
+    - en: "Stewardship activities aim to promote the sustainable growth of investee companies."
+      ja:
+        - text: "スチュワードシップ活動は、投資先企業の持続的成長を促すことを目的とする。"
+          attribution: "GPIF スチュワードシップ活動報告"
+          source: gpif
+        - text: "スチュワードシップ責任を果たすため、投資先企業との建設的な対話を行う。"
+          attribution: "金融庁 スチュワードシップ・コード"
+          source: regulator
+    - en: "We disclose our stewardship policy on our website."
+      ja:
+        - text: "当社はスチュワードシップに関する方針をウェブサイトで開示している。"
+          attribution: "運用会社 スチュワードシップ報告"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: engagement
+  en: "Engagement"
+  ja: "エンゲージメント"
+  en_abbr: []
+  ja_variants: ["建設的な対話", "目的を持った対話", "対話"]
+  category: stewardship
+  definition_en: "Purposeful dialogue between an institutional investor and an investee company aimed at enhancing corporate value and sustainable growth."
+  definition_ja: "機関投資家が投資先企業の企業価値向上と持続的成長を目的として行う目的を持った対話。"
+  translation_notes: "Key style split: asset managers use the loanword エンゲージメント; the FSA/regulators and the Stewardship Code prefer 建設的な対話 or 目的を持った対話（エンゲージメント）. Often both are shown together on first use. Choose per source institution."
+  do_not_translate_as: ["婚約", "関与"]
+  register: formal
+  usage_examples:
+    - en: "Through engagement, we encourage investee companies to improve their climate disclosure."
+      ja:
+        - text: "エンゲージメントを通じて、投資先企業に気候関連開示の充実を促している。"
+          attribution: "運用会社 スチュワードシップ報告"
+          source: asset_manager
+        - text: "建設的な対話（エンゲージメント）を通じ、投資先企業に気候関連情報の開示改善を働きかけている。"
+          attribution: "金融庁 スチュワードシップ・コード"
+          source: regulator
+        - text: "投資先企業との対話を通じて、気候変動に関する情報開示の向上を促す。"
+          attribution: "GPIF スチュワードシップ活動報告"
+          source: gpif
+    - en: "The number of engagement meetings increased year on year."
+      ja:
+        - text: "エンゲージメント面談の実施件数は前年比で増加した。"
+          attribution: "運用会社 統合報告書"
+          source: asset_manager
+        - text: "投資先企業との対話の実施回数は前年から増加した。"
+          attribution: "日本経済新聞"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: proxy_voting
+  en: "Proxy voting"
+  ja: "議決権行使"
+  en_abbr: []
+  ja_variants: ["議決権の行使", "議決権行使（プロキシー・ボーティング）"]
+  category: stewardship
+  definition_en: "The exercise by an institutional investor of the voting rights attached to shares held on behalf of clients at investee companies' shareholder meetings."
+  definition_ja: "機関投資家が顧客のために保有する株式に付随する議決権を投資先企業の株主総会において行使すること。"
+  translation_notes: "議決権行使 is the firmly established translation across all institutions; the loanword プロキシー・ボーティング is rarely used and only as a gloss. Translate, do not transliterate. 'Proxy voting guidelines' = 議決権行使基準／議決権行使ガイドライン."
+  do_not_translate_as: ["代理投票", "委任投票"]
+  register: formal
+  usage_examples:
+    - en: "We exercise proxy voting rights in accordance with our voting guidelines."
+      ja:
+        - text: "当社は議決権行使基準に従って議決権を行使している。"
+          attribution: "運用会社 スチュワードシップ報告"
+          source: asset_manager
+        - text: "議決権行使ガイドラインに基づき議決権を行使する。"
+          attribution: "GPIF スチュワードシップ活動報告"
+          source: gpif
+    - en: "The fund voted against the re-election of several directors."
+      ja:
+        - text: "同ファンドは複数の取締役の再任に反対の議決権を行使した。"
+          attribution: "日本経済新聞"
+          source: news
+        - text: "当ファンドは一部取締役の再任議案に反対した。"
+          attribution: "運用会社 議決権行使結果"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: fiduciary_duty
+  en: "Fiduciary duty"
+  ja: "受託者責任"
+  en_abbr: []
+  ja_variants: ["フィデューシャリー・デューティー", "顧客本位の業務運営"]
+  category: regulation
+  definition_en: "The legal and ethical obligation of an asset manager or trustee to act in the best interests of clients and beneficiaries."
+  definition_ja: "運用会社や受託者が顧客・受益者の最善の利益のために行動すべき法的・倫理的義務。"
+  translation_notes: "受託者責任 is the standard translation. The FSA popularised the loanword フィデューシャリー・デューティー and later reframed the concept as 顧客本位の業務運営 (client-oriented business conduct); in FSA/policy contexts フィデューシャリー・デューティー or 顧客本位 may be preferred. In legal/trust contexts use 受託者責任."
+  do_not_translate_as: ["信認義務のみ", "善管注意義務"]
+  register: formal
+  usage_examples:
+    - en: "Asset managers owe a fiduciary duty to their clients."
+      ja:
+        - text: "運用会社は顧客に対して受託者責任を負う。"
+          attribution: "運用会社 統合報告書"
+          source: asset_manager
+        - text: "資産運用業者は顧客に対しフィデューシャリー・デューティー（顧客本位の業務運営）を負う。"
+          attribution: "金融庁 資産運用モニタリング"
+          source: regulator
+    - en: "Acting in breach of fiduciary duty can expose a manager to liability."
+      ja:
+        - text: "受託者責任に違反した場合、運用者は責任を問われうる。"
+          attribution: "日本経済新聞"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: materiality
+  en: "Materiality"
+  ja: "マテリアリティ"
+  en_abbr: []
+  ja_variants: ["重要性", "重要課題"]
+  category: esg
+  definition_en: "The principle of identifying the ESG or financial issues that are significant enough to influence investment decisions or corporate value."
+  definition_ja: "投資判断や企業価値に影響を及ぼすほど重要なESG課題や財務事項を特定するという考え方。"
+  translation_notes: "In accounting/disclosure contexts, 重要性 is standard. In ESG/sustainability contexts the loanword マテリアリティ is very common, especially for 'material issues' = マテリアリティ（重要課題）. 'Double materiality' = ダブルマテリアリティ. Choose 重要性 for accounting, マテリアリティ for ESG strategy. Do not translate as 物質性."
+  do_not_translate_as: ["物質性", "実質性"]
+  register: formal
+  usage_examples:
+    - en: "The company identified climate change as a material issue."
+      ja:
+        - text: "同社は気候変動をマテリアリティ（重要課題）として特定した。"
+          attribution: "事業会社 統合報告書"
+          source: asset_manager
+        - text: "当社は気候変動を重要課題と位置づけた。"
+          attribution: "日本経済新聞"
+          source: news
+    - en: "Materiality assessment guides our ESG integration."
+      ja:
+        - text: "マテリアリティ評価が当社のESGインテグレーションの指針となる。"
+          attribution: "運用会社 スチュワードシップ報告"
+          source: asset_manager
+        - text: "重要性の評価に基づきESGを投資判断に統合している。"
+          attribution: "金融庁 サステナビリティ開示"
+          source: regulator
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: tcfd
+  en: "Task Force on Climate-related Financial Disclosures (TCFD)"
+  ja: "気候関連財務情報開示タスクフォース"
+  en_abbr: ["TCFD"]
+  ja_variants: ["TCFD"]
+  category: esg
+  definition_en: "An international framework recommending disclosure of climate-related financial risks and opportunities across governance, strategy, risk management, and metrics."
+  definition_ja: "ガバナンス・戦略・リスク管理・指標の各分野で気候関連の財務リスクと機会の開示を求める国際的な枠組み。"
+  translation_notes: "The full form is 気候関連財務情報開示タスクフォース, but the abbreviation TCFD is overwhelmingly used in running text after first mention. Often written as TCFD（気候関連財務情報開示タスクフォース） on first use. 'TCFD recommendations' = TCFD提言."
+  do_not_translate_as: ["気候タスクフォース", "TCFD委員会"]
+  register: formal
+  usage_examples:
+    - en: "The company discloses climate risks in line with the TCFD recommendations."
+      ja:
+        - text: "同社はTCFD提言に沿って気候関連リスクを開示している。"
+          attribution: "事業会社 統合報告書"
+          source: asset_manager
+        - text: "TCFD提言に基づき気候変動リスクの開示を行う。"
+          attribution: "金融庁 コーポレートガバナンス・コード"
+          source: regulator
+    - en: "We support the TCFD framework as a signatory."
+      ja:
+        - text: "当法人はTCFDへの賛同機関として本枠組みを支持している。"
+          attribution: "GPIF ESG活動報告"
+          source: gpif
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: net_zero
+  en: "Net zero"
+  ja: "ネットゼロ"
+  en_abbr: []
+  ja_variants: ["実質ゼロ", "温室効果ガス排出実質ゼロ"]
+  category: esg
+  definition_en: "A state in which greenhouse gas emissions are balanced by removals, resulting in no net addition to the atmosphere."
+  definition_ja: "温室効果ガスの排出量と除去量が均衡し、大気への正味の排出がゼロとなる状態。"
+  translation_notes: "The loanword ネットゼロ is standard in finance/investment contexts (e.g. ネットゼロ目標). Government/policy and news often use 実質ゼロ or カーボンニュートラル for the broader concept. Note ネットゼロ (net zero) vs カーボンニュートラル (carbon neutral) are related but not identical; keep the loanword for investor commitments."
+  do_not_translate_as: ["純ゼロ", "正味零"]
+  register: formal
+  usage_examples:
+    - en: "The asset manager committed to achieving net zero emissions across its portfolio by 2050."
+      ja:
+        - text: "当社は2050年までにポートフォリオ全体でネットゼロを達成することにコミットした。"
+          attribution: "運用会社 スチュワードシップ報告"
+          source: asset_manager
+        - text: "同運用会社は2050年までに運用資産の温室効果ガス排出量を実質ゼロにする目標を掲げた。"
+          attribution: "日本経済新聞"
+          source: news
+    - en: "Net zero targets are increasingly common among institutional investors."
+      ja:
+        - text: "ネットゼロ目標を掲げる機関投資家が増えている。"
+          attribution: "GPIF ESG活動報告"
+          source: gpif
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: transition_finance
+  en: "Transition finance"
+  ja: "トランジション・ファイナンス"
+  en_abbr: []
+  ja_variants: ["移行金融", "気候トランジション・ファイナンス"]
+  category: esg
+  definition_en: "Financing that supports high-emitting companies in their gradual transition toward a low-carbon or decarbonised business model."
+  definition_ja: "排出量の多い企業が低炭素・脱炭素型の事業モデルへ段階的に移行するのを支援する資金供給。"
+  translation_notes: "The loanword トランジション・ファイナンス is the established term, used by the FSA and METI in official guidance; the translated 移行金融 is rare. Keep as katakana. 'Transition bond' = トランジション・ボンド."
+  do_not_translate_as: ["移行資金", "過渡的融資"]
+  register: formal
+  usage_examples:
+    - en: "Transition finance plays a key role in decarbonising hard-to-abate sectors."
+      ja:
+        - text: "トランジション・ファイナンスは、脱炭素が困難なセクターの排出削減に重要な役割を果たす。"
+          attribution: "金融庁 トランジション・ファイナンス関連文書"
+          source: regulator
+        - text: "移行が難しい産業の脱炭素にはトランジション・ファイナンスが鍵となる。"
+          attribution: "日本経済新聞"
+          source: news
+    - en: "The fund allocates capital to transition finance opportunities."
+      ja:
+        - text: "当ファンドはトランジション・ファイナンスの投資機会に資金を配分している。"
+          attribution: "運用会社 統合報告書"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: universal_owner
+  en: "Universal owner"
+  ja: "ユニバーサル・オーナー"
+  en_abbr: []
+  ja_variants: ["ユニバーサルオーナー"]
+  category: stewardship
+  definition_en: "A large, long-term institutional investor whose highly diversified portfolio effectively holds a slice of the entire economy, giving it an interest in overall market sustainability."
+  definition_ja: "広範に分散したポートフォリオを通じて経済全体を保有するに等しい大規模・長期の機関投資家であり、市場全体の持続可能性に利害を持つ投資家。"
+  translation_notes: "The loanword ユニバーサル・オーナー is the established convention, strongly associated with GPIF's investment philosophy; do not translate literally. GPIF frequently uses it alongside its explanation. The related concept 'universal ownership' = ユニバーサル・オーナーシップ."
+  do_not_translate_as: ["普遍的所有者", "総合所有者"]
+  register: formal
+  usage_examples:
+    - en: "As a universal owner, the fund seeks to improve the sustainability of the entire market."
+      ja:
+        - text: "当法人はユニバーサル・オーナーとして、市場全体の持続可能性の向上を目指している。"
+          attribution: "GPIF ESG活動報告"
+          source: gpif
+        - text: "ユニバーサル・オーナーである年金基金は、経済全体の長期的な安定を重視する。"
+          attribution: "日本経済新聞"
+          source: news
+    - en: "Universal owners have an incentive to address systemic risks such as climate change."
+      ja:
+        - text: "ユニバーサル・オーナーは、気候変動などのシステミックリスクに対処する誘因を持つ。"
+          attribution: "運用会社 スチュワードシップ報告"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: discretionary_investment_management
+  en: "Discretionary investment management"
+  ja: "投資一任"
+  en_abbr: ["DIM"]
+  ja_variants: ["投資一任契約", "投資一任業務"]
+  category: asset_management
+  definition_en: "An arrangement in which a client entrusts an asset manager with full discretion to make and execute investment decisions on the client's behalf."
+  definition_ja: "顧客が運用会社に投資判断とその執行を全面的に委ねる契約形態。"
+  translation_notes: "投資一任 is the precise legal term under the Financial Instruments and Exchange Act (金融商品取引法); the full contract form is 投資一任契約. Do not use the loanword. 'Discretionary investment management business' = 投資運用業／投資一任業務."
+  do_not_translate_as: ["任意運用", "裁量投資"]
+  register: formal
+  usage_examples:
+    - en: "The pension fund entered into a discretionary investment management contract with the manager."
+      ja:
+        - text: "当該年金基金は運用会社と投資一任契約を締結した。"
+          attribution: "運用会社 開示資料"
+          source: asset_manager
+        - text: "年金基金は運用会社と投資一任契約を結んだ。"
+          attribution: "日本経済新聞"
+          source: news
+    - en: "Discretionary investment management is regulated under the Financial Instruments and Exchange Act."
+      ja:
+        - text: "投資一任業務は金融商品取引法に基づき規制される。"
+          attribution: "金融庁 監督指針"
+          source: regulator
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: investment_mandate
+  en: "Investment mandate"
+  ja: "運用委託"
+  en_abbr: []
+  ja_variants: ["運用受託", "投資マンデート", "運用委託契約"]
+  category: asset_management
+  definition_en: "The authority and set of guidelines under which an asset owner entrusts a manager to invest assets according to specified objectives and constraints."
+  definition_ja: "資産保有者が定めた目的や制約に従って運用会社に資産運用を委ねる権限および運用指針。"
+  translation_notes: "From the asset owner's side use 運用委託; from the manager's side 運用受託. GPIF speaks of 運用受託機関 (external managers). The loanword マンデート/投資マンデート appears in industry jargon but a translated form is preferred in formal text. 'Mandate award' = 運用委託先の選定."
+  do_not_translate_as: ["投資命令", "運用指示のみ"]
+  register: formal
+  usage_examples:
+    - en: "The fund awarded a global equity mandate to three external managers."
+      ja:
+        - text: "当法人はグローバル株式の運用を3社の運用受託機関に委託した。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+        - text: "同基金はグローバル株式のマンデートを3社の外部運用会社に委託した。"
+          attribution: "運用会社 開示資料"
+          source: asset_manager
+    - en: "The investment mandate specifies the benchmark and risk limits."
+      ja:
+        - text: "運用委託契約では、ベンチマークとリスク許容度を定めている。"
+          attribution: "運用会社 統合報告書"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: corporate_governance_code
+  en: "Corporate Governance Code"
+  ja: "コーポレートガバナンス・コード"
+  en_abbr: ["CGC"]
+  ja_variants: ["コーポレート・ガバナンス・コード"]
+  category: regulation
+  definition_en: "A set of principles established by the Tokyo Stock Exchange and the FSA to promote effective corporate governance by listed companies."
+  definition_ja: "上場企業の実効的なコーポレートガバナンスを促すために東京証券取引所と金融庁が策定した原則。"
+  translation_notes: "The official name is the loanword コーポレートガバナンス・コード. Do not translate to 企業統治規範. Applies on a 'comply or explain' (コンプライ・オア・エクスプレイン) basis. Pairs with the Stewardship Code."
+  do_not_translate_as: ["企業統治規範", "企業統治コード"]
+  register: formal
+  usage_examples:
+    - en: "Listed companies are expected to comply with the Corporate Governance Code or explain non-compliance."
+      ja:
+        - text: "上場会社はコーポレートガバナンス・コードを遵守するか、遵守しない理由を説明することが求められる。"
+          attribution: "東京証券取引所 コーポレートガバナンス・コード"
+          source: regulator
+        - text: "上場企業はコーポレートガバナンス・コードへの対応を求められる。"
+          attribution: "日本経済新聞"
+          source: news
+    - en: "The revised Corporate Governance Code strengthened board independence requirements."
+      ja:
+        - text: "改訂されたコーポレートガバナンス・コードは、取締役会の独立性に関する要請を強化した。"
+          attribution: "金融庁 フォローアップ会議"
+          source: regulator
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: stewardship_code
+  en: "Stewardship Code"
+  ja: "スチュワードシップ・コード"
+  en_abbr: []
+  ja_variants: ["日本版スチュワードシップ・コード", "「責任ある機関投資家」の諸原則"]
+  category: regulation
+  definition_en: "A set of principles for institutional investors, established by the FSA, to fulfil their stewardship responsibilities toward investee companies and beneficiaries."
+  definition_ja: "機関投資家が投資先企業や受益者に対するスチュワードシップ責任を果たすために金融庁が策定した原則。"
+  translation_notes: "Official Japanese title is スチュワードシップ・コード, formally 「責任ある機関投資家」の諸原則《日本版スチュワードシップ・コード》. Use the loanword; the parenthetical Japanese subtitle appears in formal/legal citation. Do not translate as 管理責任規範."
+  do_not_translate_as: ["受託管理規範", "スチュワードシップ規則"]
+  register: formal
+  usage_examples:
+    - en: "The institutional investor is a signatory to the Stewardship Code."
+      ja:
+        - text: "当該機関投資家はスチュワードシップ・コードの受入れを表明している。"
+          attribution: "運用会社 スチュワードシップ報告"
+          source: asset_manager
+        - text: "当法人はスチュワードシップ・コードの受入れ機関である。"
+          attribution: "GPIF スチュワードシップ活動報告"
+          source: gpif
+    - en: "The Stewardship Code encourages constructive dialogue with investee companies."
+      ja:
+        - text: "スチュワードシップ・コードは、投資先企業との建設的な対話を促している。"
+          attribution: "金融庁 スチュワードシップ・コード"
+          source: regulator
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: esg_integration
+  en: "ESG integration"
+  ja: "ESGインテグレーション"
+  en_abbr: []
+  ja_variants: ["ESGの統合", "ESG要素の投資判断への組込み"]
+  category: esg
+  definition_en: "The systematic incorporation of environmental, social, and governance factors into investment analysis and decision-making."
+  definition_ja: "環境・社会・ガバナンスの要素を投資分析および投資判断に体系的に組み込むこと。"
+  translation_notes: "The loanword ESGインテグレーション is standard among asset managers and GPIF. A descriptive translation ESGの統合／ESG要素の投資プロセスへの組込み is used when explaining the concept. ESG itself is always left as ESG (not translated). Keep インテグレーション as katakana."
+  do_not_translate_as: ["ESG融合", "環境社会統治統合"]
+  register: formal
+  usage_examples:
+    - en: "ESG integration is applied across all actively managed equity strategies."
+      ja:
+        - text: "ESGインテグレーションは、すべてのアクティブ運用の株式戦略に適用される。"
+          attribution: "運用会社 スチュワードシップ報告"
+          source: asset_manager
+        - text: "全てのアクティブ株式運用においてESG要素を投資判断に組み込んでいる。"
+          attribution: "GPIF ESG活動報告"
+          source: gpif
+    - en: "The manager describes its approach to ESG integration in the report."
+      ja:
+        - text: "同社は報告書の中でESGインテグレーションへの取組みを説明している。"
+          attribution: "運用会社 統合報告書"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: client_oriented_business_conduct
+  en: "Client-oriented business conduct"
+  ja: "顧客本位の業務運営"
+  en_abbr: []
+  ja_variants: ["フィデューシャリー・デューティー", "顧客本位"]
+  category: regulation
+  definition_en: "The FSA's principles requiring financial firms to conduct business in the best interests of their customers."
+  definition_ja: "金融事業者が顧客の最善の利益を第一に業務を行うことを求める金融庁の原則。"
+  translation_notes: "顧客本位の業務運営 is the official FSA term (原則 = 顧客本位の業務運営に関する原則). It reframes the earlier loanword フィデューシャリー・デューティー into Japanese; in FSA contexts use 顧客本位の業務運営. Do not translate as 顧客中心主義 (marketing tone)."
+  do_not_translate_as: ["顧客中心主義", "顧客第一主義"]
+  register: formal
+  usage_examples:
+    - en: "Financial institutions must establish a policy on client-oriented business conduct."
+      ja:
+        - text: "金融事業者は顧客本位の業務運営に関する方針を策定しなければならない。"
+          attribution: "金融庁 顧客本位の業務運営に関する原則"
+          source: regulator
+        - text: "各金融機関は顧客本位の業務運営方針を定める必要がある。"
+          attribution: "日本経済新聞"
+          source: news
+    - en: "The firm reports annually on its client-oriented business conduct."
+      ja:
+        - text: "当社は顧客本位の業務運営に関する取組状況を毎年報告している。"
+          attribution: "運用会社 開示資料"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"

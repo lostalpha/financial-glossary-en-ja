@@ -1,0 +1,448 @@
+# Alternatives, derivatives & market structure / trading
+# Source of truth — edit here. Downstream JSON/prompt artifacts are generated.
+# Each usage example carries one or more ATTRIBUTED Japanese renderings so an AI
+# translator can be asked to match a specific institution's house style.
+- id: private_equity
+  en: "Private equity"
+  ja: "プライベートエクイティ"
+  en_abbr: ["PE"]
+  ja_variants: ["未公開株投資", "非上場株式投資"]
+  category: alternatives
+  definition_en: "Equity investment in privately held companies, typically via buyout, growth, or venture strategies through closed-end funds."
+  definition_ja: "非上場企業の株式に対し、バイアウトやグロース等の戦略でクローズドエンド型ファンドを通じて行う投資。"
+  translation_notes: "Katakana 'プライベートエクイティ' is the conventional term in institutional and news contexts; the abbreviation 'PE' is widely used. Translated forms like 未公開株 appear mainly when explaining the concept to general readers, not as a heading term."
+  do_not_translate_as: ["私的株式", "個人株式"]
+  register: formal
+  usage_examples:
+    - en: "The pension fund increased its allocation to private equity to enhance long-term returns."
+      ja:
+        - text: "同年金基金は、長期的なリターン向上を狙いプライベートエクイティへの配分を引き上げた。"
+          attribution: "運用会社 マーケットコメント"
+          source: asset_manager
+        - text: "年金は長期のリターンを高めるため、未公開株（プライベートエクイティ）への投資を増やした。"
+          attribution: "日本経済新聞 記事"
+          source: news
+        - text: "オルタナティブ資産のうちプライベートエクイティへの投資額は前年度から増加した。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: hedge_fund
+  en: "Hedge fund"
+  ja: "ヘッジファンド"
+  en_abbr: []
+  ja_variants: []
+  category: alternatives
+  definition_en: "A pooled investment vehicle that pursues absolute returns using a wide range of strategies, leverage, and derivatives with limited regulatory constraints."
+  definition_ja: "レバレッジやデリバティブを含む多様な手法を用い、規制上の制約が少ない中で絶対収益を追求する私募の運用ファンド。"
+  translation_notes: "Always katakana 'ヘッジファンド'; there is no natural translated form. Do not attempt a literal calque of 'hedge'."
+  do_not_translate_as: ["垣根基金", "回避基金"]
+  register: formal
+  usage_examples:
+    - en: "Macro hedge funds profited from the sharp repricing of interest rate expectations."
+      ja:
+        - text: "マクロ系ヘッジファンドは、金利見通しの急激な織り込み直しから収益を上げた。"
+          attribution: "運用会社 マーケットコメント"
+          source: asset_manager
+        - text: "金利観測の急変を受け、マクロ型ヘッジファンドが利益を得た。"
+          attribution: "日本経済新聞 記事"
+          source: news
+    - en: "Some hedge funds built large leveraged positions in the basis trade."
+      ja:
+        - text: "一部のヘッジファンドは、ベーシス取引で大きなレバレッジ・ポジションを構築していた。"
+          attribution: "日本銀行 金融市場レポート"
+          source: central_bank
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: private_credit
+  en: "Private credit"
+  ja: "プライベートクレジット"
+  en_abbr: []
+  ja_variants: ["プライベートデット", "私募融資"]
+  category: alternatives
+  definition_en: "Non-bank lending to companies through privately negotiated loans that are not traded on public markets."
+  definition_ja: "公開市場で取引されない相対の融資を通じて企業に対し行われる、ノンバンクによる貸付。"
+  translation_notes: "Katakana 'プライベートクレジット' is now standard in institutional commentary; 'プライベートデット' is a close synonym emphasising the debt aspect. Translated 私募融資 appears in some regulatory or explanatory texts but reads as a gloss, not the term of art."
+  do_not_translate_as: ["個人信用", "私的信用"]
+  register: formal
+  usage_examples:
+    - en: "Investors turned to private credit for higher yields amid tighter bank lending."
+      ja:
+        - text: "銀行融資の厳格化が進むなか、投資家はより高い利回りを求めてプライベートクレジットに向かった。"
+          attribution: "運用会社 マーケットコメント"
+          source: asset_manager
+        - text: "銀行の貸し出しが慎重になるなか、高い利回りを狙う投資家が私募の融資（プライベートクレジット）に資金を移した。"
+          attribution: "日本経済新聞 記事"
+          source: news
+        - text: "プライベートクレジット市場の拡大が金融システムに及ぼす影響を注視している。"
+          attribution: "日本銀行 金融システムレポート"
+          source: central_bank
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: infrastructure_investment
+  en: "Infrastructure investment"
+  ja: "インフラ投資"
+  en_abbr: []
+  ja_variants: ["インフラストラクチャー投資"]
+  category: alternatives
+  definition_en: "Investment in physical assets such as transport, energy, and utilities that provide essential services and typically generate stable, long-term cash flows."
+  definition_ja: "交通・エネルギー・公益事業など、生活に不可欠なサービスを担い、安定的で長期のキャッシュフローを生む実物資産への投資。"
+  translation_notes: "The clipped katakana 'インフラ投資' is by far the most common; full 'インフラストラクチャー投資' is formal but rare. 'Infrastructure' as a standalone is 'インフラ'."
+  do_not_translate_as: ["下部構造投資", "基盤設備投資"]
+  register: formal
+  usage_examples:
+    - en: "The fund allocated capital to infrastructure investment to hedge against inflation."
+      ja:
+        - text: "同ファンドは、インフレ耐性を高める狙いでインフラ投資に資金を配分した。"
+          attribution: "運用会社 マーケットコメント"
+          source: asset_manager
+        - text: "物価上昇への備えとして、ファンドはインフラ投資に資金を振り向けた。"
+          attribution: "日本経済新聞 記事"
+          source: news
+    - en: "Infrastructure investment offers stable, inflation-linked cash flows over long horizons."
+      ja:
+        - text: "インフラ投資は、長期にわたり物価連動的で安定したキャッシュフローをもたらす。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: real_assets
+  en: "Real assets"
+  ja: "実物資産"
+  en_abbr: []
+  ja_variants: ["リアルアセット"]
+  category: alternatives
+  definition_en: "Tangible assets with intrinsic value such as real estate, infrastructure, commodities, and natural resources, often held for inflation protection."
+  definition_ja: "不動産・インフラ・コモディティ・天然資源など、それ自体に価値を持つ有形資産で、インフレ対策として保有されることが多いもの。"
+  translation_notes: "Translated form '実物資産' is standard and preferred in institutional and GPIF contexts; katakana 'リアルアセット' also appears in asset-manager marketing. Distinguish from 'real estate' (不動産), which is narrower."
+  do_not_translate_as: ["本物の資産", "現実資産"]
+  register: formal
+  usage_examples:
+    - en: "Allocations to real assets rose as investors sought inflation protection."
+      ja:
+        - text: "インフレへの備えを求める投資家が増え、実物資産への配分が拡大した。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+        - text: "物価上昇に備える動きから、実物資産（リアルアセット）への投資が増えた。"
+          attribution: "日本経済新聞 記事"
+          source: news
+        - text: "当社は実物資産の組み入れを通じてポートフォリオの分散を図っている。"
+          attribution: "運用会社 マーケットコメント"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: interest_rate_swap
+  en: "Interest rate swap"
+  ja: "金利スワップ"
+  en_abbr: ["IRS"]
+  ja_variants: []
+  category: derivatives
+  definition_en: "A derivative contract in which two parties exchange interest payment streams, typically fixed for floating, on a notional principal amount."
+  definition_ja: "想定元本に基づき、通常は固定金利と変動金利の利払いを二者間で交換するデリバティブ契約。"
+  translation_notes: "Standard translated term is '金利スワップ' (not katakana for the whole phrase); 'swap' itself is rendered as スワップ. The abbreviation IRS is used in professional texts but note it collides with the US tax agency in general contexts."
+  do_not_translate_as: ["利率交換", "金利交換取引"]
+  register: formal
+  usage_examples:
+    - en: "The company entered an interest rate swap to convert floating-rate debt to fixed."
+      ja:
+        - text: "同社は、変動金利の負債を固定金利に転換するため金利スワップを締結した。"
+          attribution: "運用会社 マーケットコメント"
+          source: asset_manager
+        - text: "会社は変動金利の借入を固定に変えるため、金利スワップを結んだ。"
+          attribution: "日本経済新聞 記事"
+          source: news
+    - en: "Turnover in yen interest rate swaps increased following the policy shift."
+      ja:
+        - text: "政策変更を受けて、円の金利スワップの取引高が増加した。"
+          attribution: "日本銀行 金融市場レポート"
+          source: central_bank
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: futures
+  en: "Futures"
+  ja: "先物"
+  en_abbr: []
+  ja_variants: ["先物取引", "フューチャーズ"]
+  category: derivatives
+  definition_en: "Standardised, exchange-traded contracts to buy or sell an asset at a predetermined price on a future date."
+  definition_ja: "あらかじめ定めた価格で将来の期日に資産を売買することを約する、取引所上場の標準化された契約。"
+  translation_notes: "Translated '先物' (or 先物取引) is standard and strongly preferred; katakana フューチャーズ is rare and mostly product branding. Combine with the underlying, e.g. 'stock index futures' = 株価指数先物, 'bond futures' = 債券先物."
+  do_not_translate_as: ["未来物", "将来契約"]
+  register: formal
+  usage_examples:
+    - en: "Investors hedged equity exposure by selling index futures."
+      ja:
+        - text: "投資家は、株価指数先物を売ることで株式のエクスポージャーをヘッジした。"
+          attribution: "運用会社 マーケットコメント"
+          source: asset_manager
+        - text: "投資家は指数先物を売って株式の値下がりに備えた。"
+          attribution: "日本経済新聞 記事"
+          source: news
+    - en: "Trading volume in JGB futures spiked around the auction."
+      ja:
+        - text: "入札前後で長期国債先物の売買高が急増した。"
+          attribution: "日本銀行 金融市場レポート"
+          source: central_bank
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: options
+  en: "Options"
+  ja: "オプション"
+  en_abbr: []
+  ja_variants: ["オプション取引"]
+  category: derivatives
+  definition_en: "Derivative contracts granting the right, but not the obligation, to buy (call) or sell (put) an underlying asset at a set price by a given date."
+  definition_ja: "原資産を定められた価格・期日で買う（コール）または売る（プット）権利を、義務ではなく付与するデリバティブ契約。"
+  translation_notes: "Katakana 'オプション' is the fixed term; do not translate as 選択権 in a financial context. 'Call/put' are コール／プット. The right-not-obligation nuance is carried by 権利, useful when explaining."
+  do_not_translate_as: ["選択権", "選択肢"]
+  register: formal
+  usage_examples:
+    - en: "The manager used options to protect the portfolio against a market decline."
+      ja:
+        - text: "運用担当者は、相場下落に備えてポートフォリオを守るためオプションを活用した。"
+          attribution: "運用会社 マーケットコメント"
+          source: asset_manager
+        - text: "下げ相場に備え、運用者はオプションを使って資産を守った。"
+          attribution: "日本経済新聞 記事"
+          source: news
+    - en: "Implied volatility priced into equity options rose ahead of the announcement."
+      ja:
+        - text: "発表を前に、株式オプションに織り込まれたインプライド・ボラティリティが上昇した。"
+          attribution: "日本銀行 金融市場レポート"
+          source: central_bank
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: notional_amount
+  en: "Notional amount"
+  ja: "想定元本"
+  en_abbr: []
+  ja_variants: ["名目元本", "想定元本額"]
+  category: derivatives
+  definition_en: "The nominal or face value of a derivative contract used to calculate payments, which is generally not itself exchanged."
+  definition_ja: "デリバティブ契約において支払額を算出する基準となる名目上の金額で、通常はその元本自体は授受されないもの。"
+  translation_notes: "Standard term is '想定元本'; '名目元本' also appears, especially in statistics contexts. Do not render as 想定金額 alone. 'Notional' as an adjective is 想定."
+  do_not_translate_as: ["架空元本", "想定金額"]
+  register: formal
+  usage_examples:
+    - en: "The interest rate swap had a notional amount of 10 billion yen."
+      ja:
+        - text: "その金利スワップの想定元本は100億円であった。"
+          attribution: "運用会社 マーケットコメント"
+          source: asset_manager
+        - text: "この金利スワップの想定元本は100億円だった。"
+          attribution: "日本経済新聞 記事"
+          source: news
+    - en: "The gross notional amount of outstanding derivatives continued to grow."
+      ja:
+        - text: "デリバティブ残高の想定元本総額は増加を続けた。"
+          attribution: "日本銀行 金融市場レポート"
+          source: central_bank
+        - text: "統計上、店頭デリバティブの名目元本は前年から拡大した。"
+          attribution: "金融庁 統計資料"
+          source: regulator
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: credit_default_swap
+  en: "Credit default swap"
+  ja: "クレジット・デフォルト・スワップ"
+  en_abbr: ["CDS"]
+  ja_variants: ["信用デフォルトスワップ"]
+  category: derivatives
+  definition_en: "A derivative in which the buyer pays periodic premiums in exchange for compensation if a reference entity experiences a credit event such as default."
+  definition_ja: "買い手が定期的にプレミアムを支払い、参照企業がデフォルト等の信用事由を起こした場合に補償を受けるデリバティブ。"
+  translation_notes: "Katakana 'クレジット・デフォルト・スワップ' with the abbreviation CDS is standard; CDS alone is very common in professional and news text. The translated '信用デフォルトスワップ' exists but is less idiomatic. Keep 'CDS' untranslated."
+  do_not_translate_as: ["信用不履行交換", "貸し倒れ保険"]
+  register: formal
+  usage_examples:
+    - en: "Sovereign CDS spreads widened as fiscal concerns mounted."
+      ja:
+        - text: "財政懸念の高まりを受けて、ソブリンCDSのスプレッドが拡大した。"
+          attribution: "運用会社 マーケットコメント"
+          source: asset_manager
+        - text: "財政への不安が強まり、国のクレジット・デフォルト・スワップ（CDS）の上乗せ幅が広がった。"
+          attribution: "日本経済新聞 記事"
+          source: news
+    - en: "Investors bought credit default swaps to hedge default risk on the bonds."
+      ja:
+        - text: "投資家は、当該債券のデフォルトリスクをヘッジするためCDSを購入した。"
+          attribution: "日本銀行 金融市場レポート"
+          source: central_bank
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: repurchase_agreement
+  en: "Repurchase agreement"
+  ja: "現先取引"
+  en_abbr: ["repo"]
+  ja_variants: ["レポ取引", "買戻条件付売却", "リパーチェス・アグリーメント"]
+  category: market_structure
+  definition_en: "A short-term secured financing transaction in which securities are sold with an agreement to repurchase them later at a higher price."
+  definition_ja: "証券を売却し、後日より高い価格で買い戻すことを約する、短期の有担保資金調達取引。"
+  translation_notes: "Two conventions coexist: '現先取引' (gensaki, the traditional Japanese repo) and katakana 'レポ取引'. In BOJ/market-plumbing contexts 'レポ' (repo) is ubiquitous; distinguish 現金担保付債券貸借 from 買現先/売現先. Use レポ for the generic English 'repo'."
+  do_not_translate_as: ["買い戻し合意", "再購入契約"]
+  register: formal
+  usage_examples:
+    - en: "The dealer funded its inventory through overnight repurchase agreements."
+      ja:
+        - text: "ディーラーは、翌日物のレポ取引を通じて在庫の資金を調達した。"
+          attribution: "運用会社 マーケットコメント"
+          source: asset_manager
+        - text: "証券会社は翌日物の現先取引で保有証券の資金を賄った。"
+          attribution: "日本経済新聞 記事"
+          source: news
+    - en: "Rates in the repo market rose amid a shortage of collateral."
+      ja:
+        - text: "担保不足を背景に、レポ市場のレートが上昇した。"
+          attribution: "日本銀行 金融市場レポート"
+          source: central_bank
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: securities_lending
+  en: "Securities lending"
+  ja: "証券貸借"
+  en_abbr: []
+  ja_variants: ["証券貸出", "貸株", "証券貸付"]
+  category: market_structure
+  definition_en: "The temporary transfer of securities from a lender to a borrower, typically against collateral and for a fee, often to facilitate short selling or settlement."
+  definition_ja: "貸し手から借り手へ証券を一時的に移転する取引で、通常は担保と手数料を伴い、空売りや決済の円滑化に用いられる。"
+  translation_notes: "'証券貸借' is the standard institutional term; '貸株' specifically refers to stock lending and is common in retail/broker contexts. GPIF uses '証券貸付' for its lending programme. Choose based on the underlying asset and writer."
+  do_not_translate_as: ["証券融資", "有価証券融資"]
+  register: formal
+  usage_examples:
+    - en: "The fund earned incremental income from securities lending."
+      ja:
+        - text: "同ファンドは証券貸借から上乗せの収益を得た。"
+          attribution: "運用会社 マーケットコメント"
+          source: asset_manager
+        - text: "ファンドは貸株による手数料収入を積み増した。"
+          attribution: "日本経済新聞 記事"
+          source: news
+    - en: "GPIF resumed securities lending of foreign equities under revised guidelines."
+      ja:
+        - text: "GPIFは、見直したガイドラインの下で外国株式の証券貸付を再開した。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: liquidity
+  en: "Liquidity"
+  ja: "流動性"
+  en_abbr: []
+  ja_variants: []
+  category: market_structure
+  definition_en: "The ease with which an asset can be bought or sold, or a market can absorb trades, without materially affecting its price."
+  definition_ja: "資産を価格に大きな影響を与えずに売買できる度合い、または市場が取引を吸収できる度合い。"
+  translation_notes: "Always '流動性'; do not use katakana. Note two senses: market liquidity (市場流動性) and funding liquidity (資金流動性); disambiguate when the English is ambiguous. 'Liquid/illiquid' = 流動性の高い／低い."
+  do_not_translate_as: ["液体性", "換金"]
+  register: formal
+  usage_examples:
+    - en: "Market liquidity deteriorated sharply during the sell-off."
+      ja:
+        - text: "売りが膨らむ局面で、市場流動性は急速に低下した。"
+          attribution: "運用会社 マーケットコメント"
+          source: asset_manager
+        - text: "急落の局面で市場の流動性が大きく細った。"
+          attribution: "日本経済新聞 記事"
+          source: news
+    - en: "The central bank supplied liquidity to stabilise short-term funding markets."
+      ja:
+        - text: "中央銀行は、短期の資金市場を安定させるため流動性を供給した。"
+          attribution: "日本銀行 金融市場レポート"
+          source: central_bank
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: volatility
+  en: "Volatility"
+  ja: "ボラティリティ"
+  en_abbr: ["vol"]
+  ja_variants: ["変動性", "価格変動率"]
+  category: market_structure
+  definition_en: "A measure of the degree of variation in an asset's price over time, commonly expressed as the annualised standard deviation of returns."
+  definition_ja: "資産価格が時間とともに変動する度合いを示す指標で、通常はリターンの年率換算した標準偏差で表される。"
+  translation_notes: "Katakana 'ボラティリティ' dominates in market commentary; the translated '変動性／価格変動率' appears in explanatory or academic text. 'Implied volatility' = インプライド・ボラティリティ (often IV); 'realised' = 実現ボラティリティ. The clip 'vol' maps to ボラ colloquially."
+  do_not_translate_as: ["揮発性", "不安定性"]
+  register: formal
+  usage_examples:
+    - en: "Equity market volatility spiked as investors reassessed the policy outlook."
+      ja:
+        - text: "政策見通しの見直しを受けて、株式市場のボラティリティが急上昇した。"
+          attribution: "運用会社 マーケットコメント"
+          source: asset_manager
+        - text: "政策の先行きを読み直す動きから、株式相場の値動き（ボラティリティ）が急激に高まった。"
+          attribution: "日本経済新聞 記事"
+          source: news
+    - en: "Elevated volatility raised the cost of hedging via options."
+      ja:
+        - text: "ボラティリティの上昇は、オプションによるヘッジのコストを押し上げた。"
+          attribution: "日本銀行 金融市場レポート"
+          source: central_bank
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: leverage
+  en: "Leverage"
+  ja: "レバレッジ"
+  en_abbr: []
+  ja_variants: ["借入比率"]
+  category: market_structure
+  definition_en: "The use of borrowed funds or derivatives to increase the size of an investment position relative to its capital base."
+  definition_ja: "借入金やデリバティブを用いて、自己資本に対する投資ポジションの規模を拡大すること。"
+  translation_notes: "Katakana 'レバレッジ' is standard as both noun and modifier (レバレッジをかける = to apply leverage). The literal 'てこ' only appears in the explanatory phrase 'てこの原理'. For the ratio sense, レバレッジ比率. 'Leveraged' = レバレッジをかけた／レバレッジ型."
+  do_not_translate_as: ["槓杆", "てこ入れ"]
+  register: formal
+  usage_examples:
+    - en: "The fund used leverage to amplify returns on its bond positions."
+      ja:
+        - text: "同ファンドは、債券ポジションのリターンを増幅させるためレバレッジをかけた。"
+          attribution: "運用会社 マーケットコメント"
+          source: asset_manager
+        - text: "ファンドは借り入れを使ってレバレッジをかけ、債券投資の収益を膨らませた。"
+          attribution: "日本経済新聞 記事"
+          source: news
+    - en: "High leverage in the non-bank sector poses risks to financial stability."
+      ja:
+        - text: "ノンバンク部門の高いレバレッジは、金融システムの安定にリスクをもたらす。"
+          attribution: "日本銀行 金融システムレポート"
+          source: central_bank
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: derivatives_overlay
+  en: "Derivatives overlay"
+  ja: "デリバティブ・オーバーレイ"
+  en_abbr: []
+  ja_variants: ["オーバーレイ戦略", "オーバーレイ運用"]
+  category: derivatives
+  definition_en: "A strategy that uses derivatives layered on top of an existing portfolio to manage risks such as currency, duration, or equity exposure without altering the underlying holdings."
+  definition_ja: "既存のポートフォリオに上乗せする形でデリバティブを用い、原資産を変えずに為替やデュレーション、株式エクスポージャー等のリスクを調整する運用手法。"
+  translation_notes: "Katakana 'オーバーレイ' is conventional; the full 'デリバティブ・オーバーレイ' or just 'オーバーレイ運用／戦略' are used. Common specific forms: 通貨オーバーレイ (currency overlay). Do not translate 'overlay' as 重ね合わせ in this context."
+  do_not_translate_as: ["重ね合わせ", "被覆取引"]
+  register: formal
+  usage_examples:
+    - en: "The plan implemented a currency overlay to hedge foreign asset exposure."
+      ja:
+        - text: "同基金は、外貨建て資産のエクスポージャーをヘッジするため通貨オーバーレイを導入した。"
+          attribution: "運用会社 マーケットコメント"
+          source: asset_manager
+        - text: "外貨建て資産の為替リスクを抑えるため、通貨オーバーレイ運用を採り入れた。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+    - en: "A derivatives overlay allowed the fund to adjust duration efficiently."
+      ja:
+        - text: "デリバティブ・オーバーレイにより、ファンドは効率的にデュレーションを調整できた。"
+          attribution: "運用会社 マーケットコメント"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"

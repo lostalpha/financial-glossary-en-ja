@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Fetched source text is not redistributed (copyright); only the derived,
+# aligned corpus metadata and the curated glossary are versioned.
+data/raw/
+data/corpus/*.jsonl
