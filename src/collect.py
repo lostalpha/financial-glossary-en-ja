@@ -178,6 +178,30 @@ def _sitemap_locs(url: str, log=print) -> list[str]:
     return _SITEMAP_LOC.findall(xml)
 
 
+_ROBOTS_SITEMAP = re.compile(r"(?im)^\s*sitemap:\s*(\S+)\s*$")
+
+
+def _robots_sitemaps(sitemap_url: str, log=print) -> list[str]:
+    """Find real sitemap URLs from the site's robots.txt.
+
+    Many sites serve /sitemap.xml as HTML (or 404) but declare the true sitemap
+    location(s) in robots.txt via `Sitemap:` lines. Derive the robots.txt URL
+    from the configured sitemap's scheme+host.
+    """
+    m = re.match(r"(https?://[^/]+)", sitemap_url)
+    if not m:
+        return []
+    try:
+        robots = fetch(m.group(1) + "/robots.txt")
+    except Exception as exc:  # noqa: BLE001
+        log(f"[collect] robots.txt fetch failed: {exc}")
+        return []
+    found = _ROBOTS_SITEMAP.findall(robots)
+    if found:
+        log(f"[collect] robots.txt lists {len(found)} sitemap(s)")
+    return found
+
+
 def discover_urls(source: Source, log=print, *, max_children: int = 40) -> list[str]:
     """Return candidate primary-language URLs from a sitemap, filtered.
 
@@ -185,10 +209,16 @@ def discover_urls(source: Source, log=print, *, max_children: int = 40) -> list[
     (``*.xml`` <loc>s) rather than page URLs, each child is fetched and its page
     URLs are collected. Child sitemaps are prioritised by whether their own URL
     hints at the wanted section (``include``) so we don't fetch the whole site.
+    If the configured sitemap yields nothing, robots.txt is consulted for the
+    real sitemap location(s).
     """
     if not source.sitemap:
         return []
     locs = _sitemap_locs(source.sitemap, log=log)
+    if not locs:
+        # /sitemap.xml was empty/HTML — ask robots.txt where the real one is.
+        for real in _robots_sitemaps(source.sitemap, log=log):
+            locs.extend(_sitemap_locs(real, log=log))
     page_urls: list[str] = []
     child_sitemaps = [u for u in locs if u.lower().endswith(".xml")]
 
