@@ -168,26 +168,60 @@ def fetch_rendered(url: str, timeout: int = 45) -> str:
 _SITEMAP_LOC = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>", re.I)
 
 
-def discover_urls(source: Source, log=print) -> list[str]:
-    """Return candidate primary-language URLs from a sitemap, filtered."""
+def _sitemap_locs(url: str, log=print) -> list[str]:
+    """Fetch one sitemap and return the <loc> URLs it contains."""
+    try:
+        xml = fetch(url)
+    except Exception as exc:  # noqa: BLE001
+        log(f"[collect] sitemap fetch failed: {url}: {exc}")
+        return []
+    return _SITEMAP_LOC.findall(xml)
+
+
+def discover_urls(source: Source, log=print, *, max_children: int = 40) -> list[str]:
+    """Return candidate primary-language URLs from a sitemap, filtered.
+
+    Handles a **sitemap index**: if the top-level sitemap lists child sitemaps
+    (``*.xml`` <loc>s) rather than page URLs, each child is fetched and its page
+    URLs are collected. Child sitemaps are prioritised by whether their own URL
+    hints at the wanted section (``include``) so we don't fetch the whole site.
+    """
     if not source.sitemap:
         return []
-    try:
-        xml = fetch(source.sitemap)
-    except Exception as exc:  # noqa: BLE001
-        log(f"[collect] sitemap fetch failed for {source.id}: {exc}")
-        return []
-    urls = _SITEMAP_LOC.findall(xml)
+    locs = _sitemap_locs(source.sitemap, log=log)
+    page_urls: list[str] = []
+    child_sitemaps = [u for u in locs if u.lower().endswith(".xml")]
+
+    if child_sitemaps:
+        # Prefer children whose URL hints at the target section, then the rest.
+        hint = source.include.strip("/").split("/")[0] if source.include else ""
+        child_sitemaps.sort(key=lambda u: (hint not in u, u))
+        fetched = 0
+        for child in child_sitemaps:
+            if fetched >= max_children:
+                break
+            fetched += 1
+            page_urls.extend(_sitemap_locs(child, log=log))
+            # Stop early once we have enough matches.
+            if source.include and sum(source.include in u for u in page_urls) >= source.max_docs:
+                break
+    else:
+        page_urls = locs
+
     if source.include:
-        urls = [u for u in urls if source.include in u]
+        page_urls = [u for u in page_urls if source.include in u]
+
     # de-dup, keep order, cap
     seen, out = set(), []
-    for u in urls:
+    for u in page_urls:
         if u not in seen:
             seen.add(u)
             out.append(u)
         if len(out) >= source.max_docs:
             break
+    if not out:
+        log(f"[collect] {source.id}: sitemap discovery found 0 URLs matching "
+            f"'{source.include}' (checked {len(child_sitemaps)} child sitemaps)")
     return out
 
 
