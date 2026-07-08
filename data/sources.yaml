@@ -82,3 +82,38 @@ sources:
       Wire stories are often published in EN and JA. Terminology use only,
       subject to Reuters' terms; do not store or redistribute full articles.
     docs: []
+
+  - id: pimco
+    name: "PIMCO Insights（運用会社）"
+    source_type: asset_manager
+    homepage_ja: "https://www.pimco.com/jp/ja/insights"
+    homepage_en: "https://www.pimco.com/us/en/insights"
+    # The same article is served under a locale-segmented path, so swapping the
+    # locale yields the counterpart language. List Japanese article URLs (or a
+    # sitemap) and the English URL is derived automatically.
+    #   jp/ja/insights/<slug>  <->  us/en/insights/<slug>
+    mirror:
+      from: "/jp/ja/"
+      to: "/us/en/"
+    primary_lang: ja
+    # PIMCO is a JavaScript-rendered SPA; use the headless-browser fetcher so
+    # the article body is captured (falls back to plain HTTP if Playwright is
+    # absent). Chromium + Playwright are pre-installed on the CI runner.
+    render: true
+    # Optional: auto-discover article URLs from the sitemap, keeping only
+    # Japanese insights pages. Verify the sitemap path/host is reachable and
+    # allowed by your egress policy before relying on it.
+    sitemap: "https://www.pimco.com/sitemap.xml"
+    include: "/jp/ja/insights/"
+    max_docs: 20
+    notes: >
+      Asset-manager market commentary and outlooks, published in matching JA/EN.
+      Terminology mining only — respect PIMCO's terms of use; raw article text
+      is not redistributed (see .gitignore). NOTE: some managed execution
+      environments block www.pimco.com via egress policy; run collect where the
+      host is reachable (e.g. a CI runner or locally).
+    docs: []
+    # To pin specific articles instead of / in addition to sitemap discovery,
+    # list just the Japanese URL and let the mirror derive English:
+    # docs:
+    #   - url: "https://www.pimco.com/jp/ja/insights/economic-and-market-commentary/<slug>"

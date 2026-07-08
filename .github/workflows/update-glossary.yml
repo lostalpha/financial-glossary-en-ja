@@ -58,6 +58,12 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements.txt
 
+      - name: Install headless browser (for JS-rendered sources)
+        if: ${{ inputs.collect }}
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
       - name: Collect bilingual sources
         if: ${{ inputs.collect }}
         run: python -m src.cli collect || echo "collect finished with warnings"

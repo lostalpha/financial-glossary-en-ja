@@ -76,6 +76,29 @@ def test_style_prompt_biases_examples(registry):
         build_system_prompt(registry, style="nonexistent")
 
 
+def test_mirror_url_swaps_locale():
+    from src.collect import mirror_url, slug_from_url
+
+    ja = "https://www.pimco.com/jp/ja/insights/economic/some-outlook"
+    en = mirror_url(ja, "/jp/ja/", "/us/en/")
+    assert en == "https://www.pimco.com/us/en/insights/economic/some-outlook"
+    # no-op when the pattern is absent
+    assert mirror_url("https://x.com/foo", "/jp/ja/", "/us/en/") == "https://x.com/foo"
+    assert slug_from_url(ja) == "some-outlook"
+
+
+def test_pimco_source_derives_english_from_japanese():
+    from src.collect import load_sources, _make_pair
+
+    srcs = {s.id: s for s in load_sources()}
+    assert "pimco" in srcs
+    pimco = srcs["pimco"]
+    assert pimco.mirror is not None
+    pair = _make_pair(pimco, "https://www.pimco.com/jp/ja/insights/x")
+    assert pair.ja_url.endswith("/jp/ja/insights/x")
+    assert pair.en_url.endswith("/us/en/insights/x")
+
+
 def test_build_all_writes_artifacts(registry, tmp_path):
     written = build_all(registry, out_dir=tmp_path)
     assert (tmp_path / "glossary.json").exists()

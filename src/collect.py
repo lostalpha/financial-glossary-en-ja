@@ -1,16 +1,25 @@
 """Collect bilingual source documents into the local corpus.
 
 Sources are declared in ``data/sources.yaml``. Each source names a bilingual
-publisher (BOJ, GPIF, FSA, an asset manager, a news outlet) and one or more
-document pairs (an English URL and its Japanese counterpart). This module
-fetches them, strips HTML to plain text, and writes:
+publisher (BOJ, GPIF, FSA, an asset manager, a news outlet) and either explicit
+document pairs or a **mirror rule** that derives the counterpart-language URL
+from one side.
 
-  data/raw/<source_id>/<doc_id>.<lang>.txt   -- raw extracted text
-  data/corpus/<source_id>__<doc_id>.jsonl    -- aligned sentence pairs
+The mirror rule captures a common pattern: many sites (e.g. PIMCO) serve the
+same article under a locale-segmented path, so swapping the locale in the URL
+yields the other language:
 
-Network access goes through the environment's HTTPS proxy automatically
-(urllib honours HTTPS_PROXY). Fetching is best-effort: a failed source is
-logged and skipped, never fatal, so the scheduled job still makes progress.
+    https://www.pimco.com/jp/ja/insights/<slug>   (Japanese)
+    https://www.pimco.com/us/en/insights/<slug>   (English)
+
+So a source can list only the Japanese article URLs (or a sitemap to discover
+them) plus ``mirror: {from: "/jp/ja/", to: "/us/en/"}`` and the English URL is
+generated automatically.
+
+Fetched raw text is NOT redistributed (see .gitignore); only the derived,
+aligned corpus and the curated glossary are versioned. Network access goes
+through the environment's HTTPS proxy automatically. Fetching is best-effort:
+a failed source/document is logged and skipped, never fatal.
 """
 
 from __future__ import annotations
@@ -19,7 +28,7 @@ import html
 import json
 import re
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
@@ -34,6 +43,26 @@ CORPUS_DIR = REPO_ROOT / "data" / "corpus"
 _USER_AGENT = "financial-glossary-en-ja/1.0 (+https://github.com/lostalpha/financial-glossary-en-ja)"
 
 
+# --- URL mirroring -----------------------------------------------------------
+
+def mirror_url(url: str, frm: str, to: str) -> str:
+    """Derive the counterpart-language URL by swapping the locale segment.
+
+    >>> mirror_url("https://www.pimco.com/jp/ja/insights/x", "/jp/ja/", "/us/en/")
+    'https://www.pimco.com/us/en/insights/x'
+    """
+    return url.replace(frm, to, 1) if frm in url else url
+
+
+def slug_from_url(url: str) -> str:
+    """A filesystem-safe id derived from the last meaningful path segment."""
+    path = re.sub(r"[#?].*$", "", url).rstrip("/")
+    seg = path.rsplit("/", 1)[-1] or "index"
+    return re.sub(r"[^A-Za-z0-9_-]", "-", seg)[:80]
+
+
+# --- Source model ------------------------------------------------------------
+
 @dataclass
 class DocPair:
     doc_id: str
@@ -42,37 +71,124 @@ class DocPair:
 
 
 @dataclass
+class Mirror:
+    frm: str
+    to: str
+
+
+@dataclass
 class Source:
     id: str
     name: str
     source_type: str
-    docs: list[DocPair]
+    docs: list[DocPair] = field(default_factory=list)
+    mirror: Mirror | None = None
+    sitemap: str = ""
+    include: str = ""       # only sitemap URLs containing this substring
+    max_docs: int = 25      # cap discovery so a run stays bounded
+    primary_lang: str = "ja"  # which side the listed/discovered URLs are in
+    render: bool = False    # use a headless browser (JS-rendered SPA sites)
+
+
+def _make_pair(source: Source, url: str, doc_id: str | None = None) -> DocPair | None:
+    """Build a DocPair from one URL using the source's mirror rule."""
+    if not source.mirror:
+        return None
+    other = mirror_url(url, source.mirror.frm, source.mirror.to)
+    if other == url:
+        return None  # mirror did not apply -> cannot pair
+    did = doc_id or slug_from_url(url)
+    if source.primary_lang == "ja":
+        return DocPair(doc_id=did, ja_url=url, en_url=other)
+    return DocPair(doc_id=did, en_url=url, ja_url=other)
 
 
 def load_sources(path: Path = SOURCES_FILE) -> list[Source]:
     data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
     sources: list[Source] = []
     for raw in data.get("sources", []):
-        docs = [
-            DocPair(doc_id=d["id"], en_url=d.get("en", ""), ja_url=d.get("ja", ""))
-            for d in raw.get("docs", [])
-        ]
-        sources.append(
-            Source(
-                id=raw["id"],
-                name=raw.get("name", raw["id"]),
-                source_type=raw.get("source_type", "manual"),
-                docs=docs,
-            )
+        mirror = None
+        if raw.get("mirror"):
+            mirror = Mirror(frm=raw["mirror"]["from"], to=raw["mirror"]["to"])
+        src = Source(
+            id=raw["id"],
+            name=raw.get("name", raw["id"]),
+            source_type=raw.get("source_type", "manual"),
+            mirror=mirror,
+            sitemap=raw.get("sitemap", ""),
+            include=raw.get("include", ""),
+            max_docs=raw.get("max_docs", 25),
+            primary_lang=raw.get("primary_lang", "ja"),
+            render=raw.get("render", False),
         )
+        docs: list[DocPair] = []
+        for d in raw.get("docs", []) or []:
+            if d.get("en") and d.get("ja"):
+                docs.append(DocPair(doc_id=d["id"], en_url=d["en"], ja_url=d["ja"]))
+            elif d.get("url") and mirror:
+                pair = _make_pair(src, d["url"], d.get("id"))
+                if pair:
+                    docs.append(pair)
+        src.docs = docs
+        sources.append(src)
     return sources
 
 
+# --- Fetching & extraction ---------------------------------------------------
+
 def fetch(url: str, timeout: int = 30) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": _USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 (trusted, declared sources)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 (declared sources)
         charset = resp.headers.get_content_charset() or "utf-8"
         return resp.read().decode(charset, errors="replace")
+
+
+def fetch_rendered(url: str, timeout: int = 45) -> str:
+    """Fetch a JS-rendered page via headless Chromium (Playwright).
+
+    Used for SPA sites (e.g. PIMCO) where the article body is populated by
+    JavaScript and a plain HTTP GET returns an empty shell. Falls back to a
+    plain ``fetch`` when Playwright is not installed, so the pipeline still runs
+    everywhere — it just captures less on JS-heavy pages.
+    """
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:  # noqa: BLE001 - Playwright optional
+        return fetch(url, timeout=timeout)
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        try:
+            page = browser.new_context(user_agent=_USER_AGENT).new_page()
+            page.goto(url, wait_until="networkidle", timeout=timeout * 1000)
+            return page.content()
+        finally:
+            browser.close()
+
+
+_SITEMAP_LOC = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>", re.I)
+
+
+def discover_urls(source: Source, log=print) -> list[str]:
+    """Return candidate primary-language URLs from a sitemap, filtered."""
+    if not source.sitemap:
+        return []
+    try:
+        xml = fetch(source.sitemap)
+    except Exception as exc:  # noqa: BLE001
+        log(f"[collect] sitemap fetch failed for {source.id}: {exc}")
+        return []
+    urls = _SITEMAP_LOC.findall(xml)
+    if source.include:
+        urls = [u for u in urls if source.include in u]
+    # de-dup, keep order, cap
+    seen, out = set(), []
+    for u in urls:
+        if u not in seen:
+            seen.add(u)
+            out.append(u)
+        if len(out) >= source.max_docs:
+            break
+    return out
 
 
 _TAG = re.compile(r"<(script|style)[^>]*>.*?</\1>", re.S | re.I)
@@ -104,12 +220,21 @@ def collect(
     stats = {"sources": 0, "docs": 0, "pairs": 0, "failed": 0}
     for src in sources:
         stats["sources"] += 1
-        for doc in src.docs:
+        docs = list(src.docs)
+        # Discover more documents from a sitemap when a mirror rule is present.
+        if src.sitemap and src.mirror:
+            for url in discover_urls(src, log=log):
+                pair = _make_pair(src, url)
+                if pair and pair.doc_id not in {d.doc_id for d in docs}:
+                    docs.append(pair)
+
+        for doc in docs:
             if not (doc.en_url and doc.ja_url):
                 continue
+            get = fetch_rendered if src.render else fetch
             try:
-                en_text = html_to_text(fetch(doc.en_url))
-                ja_text = html_to_text(fetch(doc.ja_url))
+                en_text = html_to_text(get(doc.en_url))
+                ja_text = html_to_text(get(doc.ja_url))
             except Exception as exc:  # noqa: BLE001 - best effort by design
                 stats["failed"] += 1
                 log(f"[collect] FAILED {src.id}/{doc.doc_id}: {exc}")
