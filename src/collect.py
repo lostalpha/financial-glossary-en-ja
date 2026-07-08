@@ -269,6 +269,22 @@ def html_to_text(doc: str) -> str:
     return "\n".join(ln for ln in lines if ln)
 
 
+def is_sentence_en(s: str) -> bool:
+    """Keep only real English sentences; drop nav/boilerplate blobs.
+
+    Site chrome (menus, footers) has no sentence punctuation, so it collapses
+    into one huge 'sentence' — bounding length and requiring terminal
+    punctuation removes it and keeps the file small and on-topic.
+    """
+    s = s.strip()
+    return 25 <= len(s) <= 320 and s.count(" ") >= 4 and s.endswith((".", "?", "!"))
+
+
+def is_sentence_ja(s: str) -> bool:
+    s = s.strip()
+    return 8 <= len(s) <= 180 and s.endswith(("。", "！", "？"))
+
+
 def collect(
     sources: list[Source] | None = None,
     *,
@@ -309,7 +325,11 @@ def collect(
             (sd / f"{doc.doc_id}.en.txt").write_text(en_text, encoding="utf-8")
             (sd / f"{doc.doc_id}.ja.txt").write_text(ja_text, encoding="utf-8")
 
-            pairs = align.align(align.split_en(en_text), align.split_ja(ja_text))
+            # Keep only sentence-like segments so page chrome (nav, footers,
+            # cookie banners) never enters the corpus or the alignment.
+            en_sents = [s for s in align.split_en(en_text) if is_sentence_en(s)]
+            ja_sents = [s for s in align.split_ja(ja_text) if is_sentence_ja(s)]
+            pairs = align.align(en_sents, ja_sents)
             good = [p for p in pairs if p.score >= 0.5]
             out = corpus_dir / f"{src.id}__{doc.doc_id}.jsonl"
             with out.open("w", encoding="utf-8") as fh:

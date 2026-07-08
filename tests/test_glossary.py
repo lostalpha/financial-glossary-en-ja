@@ -99,6 +99,17 @@ def test_pimco_source_derives_english_from_japanese():
     assert pair.en_url.endswith("/us/en/insights/x")
 
 
+def test_sentence_filters_drop_boilerplate():
+    from src.collect import is_sentence_en, is_sentence_ja
+
+    nav = "Skip to main content 日本語 English Home About the Bank History Archives"
+    good = "Japan's economic growth rate is likely to rise as overseas economies recover."
+    assert not is_sentence_en(nav)      # no terminal punctuation -> dropped
+    assert is_sentence_en(good)
+    assert is_sentence_ja("その後については、成長率を高めていくと見込まれる。")
+    assert not is_sentence_ja("日本語 English ホーム")
+
+
 def test_build_all_writes_artifacts(registry, tmp_path):
     written = build_all(registry, out_dir=tmp_path)
     assert (tmp_path / "glossary.json").exists()
