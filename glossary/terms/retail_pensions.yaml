@@ -1,0 +1,349 @@
+# Retail investing & pensions in Japan (個人投資・年金)
+# Source of truth — edit here. Downstream JSON/prompt/GLOSSARY.md are generated.
+- id: nisa
+  en: "NISA (Nippon Individual Savings Account)"
+  ja: "NISA（少額投資非課税制度）"
+  en_abbr: ["NISA"]
+  ja_variants: ["少額投資非課税制度", "新NISA"]
+  category: retail
+  definition_en: "A Japanese tax-exempt investment scheme letting individuals invest in stocks and funds without tax on gains or dividends up to set annual and lifetime limits."
+  definition_ja: "個人が一定の年間・生涯上限まで株式や投資信託に投資し、値上がり益や配当が非課税となる日本の税制優遇制度。"
+  translation_notes: "Keep 'NISA' in the Latin alphabet; it is a Japan-specific program name and is never translated or transliterated into katakana. The 2024 revamp is called 新NISA (shin-NISA). Spell out the account tiers as つみたて投資枠 (accumulation portion) and 成長投資枠 (growth portion)."
+  do_not_translate_as: ["ニーサ口座", "日本個人貯蓄口座"]
+  register: formal
+  usage_examples:
+    - en: "Under the new NISA system launched in 2024, the annual investment limit was significantly expanded and the tax-exempt holding period made permanent."
+      ja:
+        - text: "2024年から始まった新しいNISA制度では、年間投資枠が大幅に拡充され、非課税保有期間が無期限化されました。"
+          attribution: "金融庁 NISA特設ウェブサイト"
+          source: regulator
+        - text: "2024年スタートの新NISAでは、年間の投資枠が大きく広がり、非課税で保有できる期間が一生涯となりました。"
+          attribution: "証券会社 NISA商品案内"
+          source: asset_manager
+        - text: "新NISAは今年1月に始まり、非課税枠の拡大で個人マネーの流入が加速している。"
+          attribution: "日本経済新聞"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: ideco
+  en: "iDeCo (individual-type defined contribution pension)"
+  ja: "iDeCo（個人型確定拠出年金）"
+  en_abbr: ["iDeCo"]
+  ja_variants: ["個人型確定拠出年金", "個人型DC"]
+  category: retail
+  definition_en: "A voluntary, individually funded defined contribution pension in Japan offering tax deductions on contributions, tax-deferred growth, and tax benefits at payout."
+  definition_ja: "掛金の全額所得控除や運用益の非課税、受取時の税優遇がある、日本の任意加入・個人拠出型の確定拠出年金制度。"
+  translation_notes: "Keep 'iDeCo' as-is in Latin script (lower-case i, capital D-C); it is a registered Japan-specific brand name and is not translated. The formal legal term is 個人型確定拠出年金. Do not confuse with the corporate-type 企業型DC."
+  do_not_translate_as: ["イデコ", "個人退職口座"]
+  register: formal
+  usage_examples:
+    - en: "Contributions to iDeCo are fully deductible from taxable income, which reduces income and residence tax during the accumulation phase."
+      ja:
+        - text: "iDeCoの掛金は全額が所得控除の対象となり、積立期間中の所得税・住民税が軽減されます。"
+          attribution: "厚生労働省 iDeCo制度説明資料"
+          source: regulator
+        - text: "iDeCoの掛金は全額所得控除となるため、拠出している間の税負担を抑えられます。"
+          attribution: "運営管理機関 加入案内（銀行）"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: defined_contribution_pension
+  en: "Defined contribution pension"
+  ja: "確定拠出年金"
+  en_abbr: ["DC"]
+  ja_variants: ["DC年金", "確定拠出型年金"]
+  category: retail
+  definition_en: "A pension in which contributions are fixed and the eventual benefit depends on investment performance, with the individual bearing the investment risk."
+  definition_ja: "拠出額があらかじめ定められ、将来の受取額が運用成果によって変動する、加入者が運用リスクを負う年金制度。"
+  translation_notes: "Standard rendering is 確定拠出年金; the abbreviation DC is widely used in Japanese too. The workplace variant is 企業型確定拠出年金（企業型DC）. Contrast explicitly with 確定給付年金 (DB) when both appear."
+  do_not_translate_as: ["定義された拠出年金", "確定給付年金"]
+  register: formal
+  usage_examples:
+    - en: "In a defined contribution plan, participants choose how to invest their own contributions and bear the resulting investment risk."
+      ja:
+        - text: "確定拠出年金では、加入者自身が掛金の運用方法を選び、その運用リスクを負います。"
+          attribution: "厚生労働省 確定拠出年金の概要"
+          source: regulator
+        - text: "企業型DCでは、従業員が自分で運用商品を選び、成果に応じて将来の受取額が変わります。"
+          attribution: "運用会社 従業員向け投資教育資料"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: defined_benefit_pension
+  en: "Defined benefit pension"
+  ja: "確定給付年金"
+  en_abbr: ["DB"]
+  ja_variants: ["確定給付企業年金", "DB年金"]
+  category: retail
+  definition_en: "A pension that promises a predetermined benefit amount based on factors such as salary and years of service, with the sponsor bearing the investment risk."
+  definition_ja: "給与や勤続年数などに基づき将来の給付額があらかじめ約束され、運用リスクを事業主が負う年金制度。"
+  translation_notes: "Render as 確定給付年金 or the formal 確定給付企業年金 (DB). The key contrast with DC is who bears investment risk: the employer/sponsor here. Abbreviation DB is common in Japanese pension documents."
+  do_not_translate_as: ["確定拠出年金", "定義された給付金"]
+  register: formal
+  usage_examples:
+    - en: "Under a defined benefit plan, the employer guarantees the promised benefit regardless of investment results."
+      ja:
+        - text: "確定給付年金では、運用結果にかかわらず、あらかじめ約束された給付額を事業主が保証します。"
+          attribution: "厚生労働省 企業年金制度資料"
+          source: regulator
+        - text: "DB（確定給付企業年金）では、運用の巧拙にかかわらず、会社が約束した給付を支払います。"
+          attribution: "信託銀行 年金コンサルティング資料"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: dollar_cost_averaging
+  en: "Dollar-cost averaging"
+  ja: "ドルコスト平均法"
+  en_abbr: ["DCA"]
+  ja_variants: ["定額積立投資"]
+  category: retail
+  definition_en: "An investment method of buying a fixed monetary amount at regular intervals, which averages the purchase price and reduces the impact of timing."
+  definition_ja: "一定の金額で定期的に買い付けることで購入単価を平準化し、投資タイミングの影響を抑える投資手法。"
+  translation_notes: "Established term is ドルコスト平均法 even though no dollars are involved. In consumer-facing NISA/iDeCo material it is often paraphrased as 毎月一定額の積立 or simply 積立投資 to avoid the 'dollar' connotation."
+  do_not_translate_as: ["ドル費用平均", "ドル建て平均法"]
+  register: formal
+  usage_examples:
+    - en: "By using dollar-cost averaging, you buy more units when prices are low and fewer when prices are high, smoothing your average cost over time."
+      ja:
+        - text: "ドルコスト平均法では、価格が低いときに多く、高いときに少なく買い付けることで、平均購入単価をならすことができます。"
+          attribution: "金融庁 つみたて投資の解説"
+          source: regulator
+        - text: "毎月一定額を積み立てるドルコスト平均法なら、高値づかみのリスクを抑えながらコツコツ投資できます。"
+          attribution: "運用会社 投資信託 販売用資料"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: investment_trust
+  en: "Investment trust"
+  ja: "投資信託"
+  en_abbr: []
+  ja_variants: ["ファンド", "投信"]
+  category: retail
+  definition_en: "A pooled investment vehicle in which money from many investors is collectively managed by professionals and invested in a diversified portfolio."
+  definition_ja: "多くの投資家から集めた資金を専門家がまとめて運用し、分散投資を行う金融商品。"
+  translation_notes: "Standard rendering is 投資信託, colloquially 投信 or ファンド. In Japanese retail context this term covers both open-end mutual-fund-style products and other pooled vehicles; it is the default translation for both 'investment trust' and 'mutual fund'."
+  do_not_translate_as: ["投資信頼", "信託投資"]
+  register: formal
+  usage_examples:
+    - en: "An investment trust lets even small investors gain diversified exposure to many stocks and bonds through a single product."
+      ja:
+        - text: "投資信託を利用すれば、少額からでも多くの株式や債券に分散投資することができます。"
+          attribution: "金融庁 投資の基礎知識"
+          source: regulator
+        - text: "投信は、1本買うだけで世界中の株や債券に分散投資できる手軽な商品です。"
+          attribution: "証券会社 投信ラインナップ案内"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: mutual_fund
+  en: "Mutual fund"
+  ja: "ミューチュアルファンド"
+  en_abbr: []
+  ja_variants: ["投資信託", "オープン型投資信託"]
+  category: retail
+  definition_en: "An open-end pooled fund that continuously issues and redeems shares at net asset value, common in US-style retail investing."
+  definition_ja: "純資産価値に基づいて随時発行・解約が行われるオープン型の投資信託で、米国型の個人投資で一般的な商品。"
+  translation_notes: "In Japanese, 'mutual fund' is almost always rendered as 投資信託, the same as 'investment trust'; the katakana ミューチュアルファンド appears only when specifically referring to US products. Prefer 投資信託 unless the source stresses the American context."
+  do_not_translate_as: ["相互基金", "共同基金"]
+  register: formal
+  usage_examples:
+    - en: "US mutual funds are typically open-end, issuing new shares as investors buy in and redeeming them at net asset value."
+      ja:
+        - text: "米国のミューチュアルファンドは通常オープン型で、投資家の購入に応じて新たに口数を発行し、純資産価値で解約します。"
+          attribution: "運用会社 海外ファンド解説資料"
+          source: asset_manager
+        - text: "米国の投資信託（ミューチュアルファンド）は、日々基準価額で売買される仕組みが一般的だ。"
+          attribution: "日経ヴェリタス"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: asset_formation
+  en: "Asset formation"
+  ja: "資産形成"
+  en_abbr: []
+  ja_variants: ["資産づくり"]
+  category: retail
+  definition_en: "The process of steadily building up financial assets over time through saving and investment, especially for households."
+  definition_ja: "貯蓄や投資を通じて、時間をかけて着実に金融資産を積み上げていくこと。特に家計におけるものを指す。"
+  translation_notes: "資産形成 is the standard policy term used by the FSA in slogans like 貯蓄から投資へ. Distinguish from 資産運用 (asset management/investing existing assets) and 資産管理 (asset custody/administration)."
+  do_not_translate_as: ["資産構成", "資産運用"]
+  register: formal
+  usage_examples:
+    - en: "The government is encouraging a shift from savings to investment to support long-term household asset formation."
+      ja:
+        - text: "政府は、家計の長期的な資産形成を後押しするため、「貯蓄から投資へ」の流れを促しています。"
+          attribution: "金融庁 資産所得倍増プラン資料"
+          source: regulator
+        - text: "NISAやiDeCoを活用した若い世代の資産形成が広がっている。"
+          attribution: "読売新聞"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: tax_exempt
+  en: "Tax-exempt"
+  ja: "非課税"
+  en_abbr: []
+  ja_variants: ["税制優遇", "非課税扱い"]
+  category: retail
+  definition_en: "Describing income, gains, or accounts on which no tax is levied, such as investment gains within a NISA account."
+  definition_ja: "NISA口座内の運用益など、税金が課されない所得・利益・口座などを指す語。"
+  translation_notes: "Use 非課税 for the strict 'no tax is levied' sense. When the source means broader favorable treatment (deductions, deferral), 税制優遇 (preferential tax treatment) is more accurate. Do not use 免税, which implies duty-free/consumption-tax exemption."
+  do_not_translate_as: ["免税", "課税免除"]
+  register: formal
+  usage_examples:
+    - en: "Within the NISA account, gains and dividends are tax-exempt, unlike in a regular taxable brokerage account."
+      ja:
+        - text: "NISA口座内では、通常の課税口座と異なり、値上がり益や配当金が非課税となります。"
+          attribution: "金融庁 NISAガイドブック"
+          source: regulator
+        - text: "特定口座では約20％課税されますが、NISAなら利益はまるごと非課税です。"
+          attribution: "証券会社 口座開設案内"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: robo_advisor
+  en: "Robo-advisor"
+  ja: "ロボアドバイザー"
+  en_abbr: []
+  ja_variants: ["ロボアド", "自動資産運用サービス"]
+  category: retail
+  definition_en: "An online service that automatically builds and manages a diversified investment portfolio based on algorithms and the user's risk profile."
+  definition_ja: "アルゴリズムと利用者のリスク許容度に基づき、分散投資のポートフォリオを自動で構築・運用するオンラインサービス。"
+  translation_notes: "Standard rendering is the katakana ロボアドバイザー, commonly shortened to ロボアド. Distinguish 助言型 (advisory-only) from 一任型 (discretionary) robo-advisors when the source specifies the model."
+  do_not_translate_as: ["ロボット顧問", "自動助言者"]
+  register: formal
+  usage_examples:
+    - en: "A robo-advisor asks a few questions about your risk tolerance and then automatically allocates and rebalances your portfolio."
+      ja:
+        - text: "ロボアドバイザーは、リスク許容度に関するいくつかの質問に答えるだけで、自動的に資産配分やリバランスを行います。"
+          attribution: "運用会社 ロボアドサービス紹介"
+          source: asset_manager
+        - text: "ロボアドの預かり資産が拡大し、投資初心者の受け皿となっている。"
+          attribution: "日本経済新聞"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: installment_investing
+  en: "Installment investing"
+  ja: "積立投資"
+  en_abbr: []
+  ja_variants: ["積立", "つみたて投資"]
+  category: retail
+  definition_en: "Regularly investing a fixed amount at set intervals to build assets gradually over the long term."
+  definition_ja: "一定の金額を定期的に投資し、長期にわたって少しずつ資産を積み上げていく手法。"
+  translation_notes: "積立投資 is the standard term; the hiragana つみたて form is used in the つみたて投資枠 of NISA and the former つみたてNISA. Prefer つみたて spelling when referencing those official program names."
+  do_not_translate_as: ["積立貯金", "分割投資"]
+  register: formal
+  usage_examples:
+    - en: "With installment investing, you set a monthly amount and keep buying regardless of market ups and downs."
+      ja:
+        - text: "積立投資では、毎月の金額を決めて、相場の上げ下げにかかわらず買い続けます。"
+          attribution: "金融庁 つみたて投資枠の説明"
+          source: regulator
+        - text: "毎月コツコツの積立投資なら、まとまった資金がなくても今日から始められます。"
+          attribution: "運用会社 つみたて商品案内"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: long_term_diversified_investment
+  en: "Long-term diversified investment"
+  ja: "長期・積立・分散投資"
+  en_abbr: []
+  ja_variants: ["長期・分散投資", "長期分散投資"]
+  category: retail
+  definition_en: "An investment approach combining a long time horizon, regular accumulation, and diversification to reduce risk and stabilize returns."
+  definition_ja: "長い運用期間・定期的な積立・分散を組み合わせ、リスクを抑えて安定的な運用成果を目指す投資の考え方。"
+  translation_notes: "The FSA's signature phrase is the three-part 長期・積立・分散投資 (long-term, installment, diversified). Keep the three elements with interpuncts (・). If the source omits 'installment', use 長期・分散投資."
+  do_not_translate_as: ["長期多様投資", "長い分散投資"]
+  register: formal
+  usage_examples:
+    - en: "The FSA promotes long-term, installment, and diversified investment as the cornerstone of stable household asset formation."
+      ja:
+        - text: "金融庁は、安定的な資産形成の基本として「長期・積立・分散投資」を推奨しています。"
+          attribution: "金融庁 資産形成の基本資料"
+          source: regulator
+        - text: "長期・積立・分散を心がければ、値動きに一喜一憂せず資産を育てられます。"
+          attribution: "運用会社 投資教育セミナー資料"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: distribution
+  en: "Payout / distribution"
+  ja: "分配金"
+  en_abbr: []
+  ja_variants: ["収益分配金", "分配"]
+  category: retail
+  definition_en: "A payment distributed from an investment trust to its holders out of income or, in some cases, principal."
+  definition_ja: "投資信託が、その収益や場合によっては元本の一部から、保有者に支払う金銭。"
+  translation_notes: "For fund payouts use 分配金 (formally 収益分配金). Distinguish 普通分配金 (ordinary/taxable distribution from gains) and 特別分配金／元本払戻金 (return of principal). For stock dividends use 配当金, not 分配金."
+  do_not_translate_as: ["配当金", "配分金"]
+  register: formal
+  usage_examples:
+    - en: "A high distribution does not necessarily mean strong performance, since part of it may be a return of your own principal."
+      ja:
+        - text: "分配金が高いことは必ずしも好成績を意味せず、その一部が元本の払戻しである場合があります。"
+          attribution: "金融庁 投資信託の分配金に関する注意喚起"
+          source: regulator
+        - text: "毎月分配型の分配金には、運用益だけでなく元本の一部（特別分配金）が含まれることがあります。"
+          attribution: "運用会社 投資信託 目論見書補完資料"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: redemption
+  en: "Redemption"
+  ja: "解約・償還"
+  en_abbr: []
+  ja_variants: ["解約", "償還"]
+  category: retail
+  definition_en: "The act of cashing out fund holdings, either by an investor selling back units (redemption) or by the fund reaching maturity and returning principal (maturity redemption)."
+  definition_ja: "投資家が保有口数を換金する「解約」や、ファンドが満期を迎えて元本を払い戻す「償還」を指す。"
+  translation_notes: "Two distinct Japanese words: 解約 is investor-initiated cash-out (selling units back), while 償還 is the fund's scheduled maturity/wind-up return of principal (繰上償還 = early redemption). Choose based on who initiates and why; do not merge them."
+  do_not_translate_as: ["返済", "買戻し"]
+  register: formal
+  usage_examples:
+    - en: "If a fund's net assets fall too low, the manager may carry out an early redemption before the scheduled maturity."
+      ja:
+        - text: "ファンドの純資産額が一定を下回ると、運用会社は当初の償還日より前に繰上償還を行う場合があります。"
+          attribution: "運用会社 目論見書"
+          source: asset_manager
+        - text: "投資家はいつでも解約して換金できますが、信託財産留保額が差し引かれることがあります。"
+          attribution: "金融庁 投資信託の仕組み解説"
+          source: regulator
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: financial_literacy
+  en: "Financial literacy"
+  ja: "金融リテラシー"
+  en_abbr: []
+  ja_variants: ["金融知識", "金融経済教育"]
+  category: retail
+  definition_en: "The knowledge and skills needed to make sound decisions about money, saving, and investing."
+  definition_ja: "お金・貯蓄・投資に関して適切な判断を行うために必要な知識と判断力。"
+  translation_notes: "Standard rendering is the katakana 金融リテラシー. The related education/policy activity is 金融経済教育 (financial and economic education), promoted by the new J-FLEC body; use that when the source refers to education programs rather than individual capability."
+  do_not_translate_as: ["金融識字", "財務リテラシー"]
+  register: formal
+  usage_examples:
+    - en: "Improving financial literacy helps households avoid unsuitable products and invest with confidence over the long term."
+      ja:
+        - text: "金融リテラシーの向上は、家計が不適切な商品を避け、長期的に安心して投資を行う助けとなります。"
+          attribution: "金融庁 金融経済教育に関する資料"
+          source: regulator
+        - text: "学校での金融教育が始まり、若い世代の金融リテラシー向上への関心が高まっている。"
+          attribution: "朝日新聞"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"

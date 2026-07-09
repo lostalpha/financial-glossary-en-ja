@@ -11,6 +11,8 @@ terminology control, and asset-management content localization.
 
 ## 特長 / What makes it different
 
+- **成果物は1枚のMarkdown** — [`GLOSSARY.md`](GLOSSARY.md) に全用語を詰めて出力。
+  ローカルで生成し、そのままGitHubで読める（`make glossary` で再生成）。
 - **AI翻訳に最適化されたスキーマ** — 単なる対訳ではなく、AI翻訳者が正しい訳を選ぶための
   文脈（レジスター・共起表現・誤訳回避リスト `do_not_translate_as`・定義）を各語に付与。
 - **用例は「機関別の言い回し」を複数併記** — 1つの英文に対し、GPIF・日銀/金融庁・運用会社
@@ -21,7 +23,10 @@ terminology control, and asset-management content localization.
 - **継続更新の仕組み** — 日英対訳ソース（日銀・金融庁・GPIF・IMF・ニュース）を収集 →
   文アライメント → 新語候補抽出 → レビュー → 用語集更新、を GitHub Actions で定期実行。
 
-現在 **63語 / 14カテゴリ / 92用例**（初期シード、最新値は `build/STATS.md`）。
+現在 **153語 / 20カテゴリ / 用例183件**（最新値は `build/STATS.md`）。
+
+> 運用は**ローカル生成が基本**です。`make glossary` で `GLOSSARY.md` を再生成してコミットするだけ。
+> Web収集（GitHub Actions）は任意の補助機能で、必須ではありません。
 
 ## クイックスタート
 

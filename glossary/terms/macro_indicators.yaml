@@ -1,0 +1,346 @@
+# Macroeconomic indicators & data (景気・物価指標)
+# Source of truth — edit here. Downstream JSON/prompt/GLOSSARY.md are generated.
+- id: consumer_price_index
+  en: "consumer price index"
+  ja: "消費者物価指数"
+  en_abbr: ["CPI"]
+  ja_variants: ["CPI", "全国消費者物価指数"]
+  category: macro
+  definition_en: "A measure of the average change over time in prices paid by households for a fixed basket of goods and services."
+  definition_ja: "家計が購入する財・サービスの価格変動を総合的に測定する物価指数。"
+  translation_notes: "Standard rendering is 消費者物価指数; abbreviation CPI is widely used untranslated in Japanese text. 総務省 (MIC) publishes the official series, so its terminology is authoritative."
+  do_not_translate_as: ["消費価格インデックス", "消費者価格指標"]
+  register: formal
+  usage_examples:
+    - en: "The consumer price index rose 3.0 percent from a year earlier, exceeding the central bank's target."
+      ja:
+        - text: "消費者物価指数は前年同月比で3.0％上昇し、日本銀行の目標を上回った。"
+          attribution: "総務省 消費者物価指数公表資料"
+          source: regulator
+        - text: "全国CPIは前年比3.0％の上昇となり、日銀の物価目標を超えた。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: core_cpi
+  en: "core CPI"
+  ja: "コアCPI"
+  en_abbr: []
+  ja_variants: ["生鮮食品を除く総合", "コア指数"]
+  category: macro
+  definition_en: "A CPI measure that excludes volatile fresh food prices to reveal the underlying trend in inflation."
+  definition_ja: "変動の大きい生鮮食品を除いて基調的な物価の動きを捉える消費者物価指数。"
+  translation_notes: "In Japan, コアCPI conventionally means CPI excluding fresh food (生鮮食品を除く総合), which differs from the US definition (ex food and energy). The latter is コアコアCPI in Japanese. Preserve this distinction."
+  do_not_translate_as: ["核CPI", "中心CPI"]
+  register: formal
+  usage_examples:
+    - en: "Core CPI, which excludes fresh food, climbed 2.5 percent, staying above 2 percent for the twenty-third straight month."
+      ja:
+        - text: "生鮮食品を除く総合（コアCPI）は2.5％上昇し、23か月連続で2％を上回った。"
+          attribution: "日本銀行 展望レポート"
+          source: central_bank
+        - text: "生鮮食品を除くコアCPIは前年比2.5％上昇し、23カ月連続で2％台を維持した。"
+          attribution: "ロイター 経済ニュース"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: gross_domestic_product
+  en: "gross domestic product"
+  ja: "国内総生産"
+  en_abbr: ["GDP"]
+  ja_variants: ["GDP"]
+  category: macro
+  definition_en: "The total market value of all final goods and services produced within a country over a given period."
+  definition_ja: "一定期間に国内で生産された財・サービスの付加価値の総額。"
+  translation_notes: "国内総生産 is the formal term; GDP is used interchangeably and often preferred in running text. 内閣府 (Cabinet Office) is the official source for the 四半期別GDP速報 (QE)."
+  do_not_translate_as: ["国民総生産", "グロス国内生産"]
+  register: formal
+  usage_examples:
+    - en: "Real gross domestic product expanded at an annualized 1.8 percent in the first quarter."
+      ja:
+        - text: "実質国内総生産（GDP）は第1四半期に年率1.8％のプラス成長となった。"
+          attribution: "内閣府 四半期別GDP速報"
+          source: regulator
+        - text: "1〜3月期の実質GDPは年率換算で1.8％増だった。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: output_gap
+  en: "output gap"
+  ja: "需給ギャップ"
+  en_abbr: []
+  ja_variants: ["GDPギャップ", "需給バランス"]
+  category: macro
+  definition_en: "The percentage difference between actual output and the economy's potential output, indicating inflationary or deflationary pressure."
+  definition_ja: "現実の生産水準と潜在的な生産水準との乖離を示す指標で、需要と供給の過不足を表す。"
+  translation_notes: "日本銀行 uses 需給ギャップ; 内閣府 publishes essentially the same concept as GDPギャップ. Choose the term matching the cited institution. A positive gap means demand exceeds supply."
+  do_not_translate_as: ["産出ギャップ", "アウトプットギャップ"]
+  register: formal
+  usage_examples:
+    - en: "The output gap turned positive, signaling that demand is outpacing the economy's supply capacity."
+      ja:
+        - text: "需給ギャップはプラスに転じ、需要が供給力を上回っていることを示した。"
+          attribution: "日本銀行 展望レポート"
+          source: central_bank
+        - text: "内閣府が公表するGDPギャップはプラス圏となり、需要超過が続いている。"
+          attribution: "内閣府 月例経済報告"
+          source: regulator
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: tankan_survey
+  en: "Tankan survey"
+  ja: "日銀短観"
+  en_abbr: ["Tankan"]
+  ja_variants: ["全国企業短期経済観測調査", "短観"]
+  category: macro
+  definition_en: "The Bank of Japan's quarterly survey of business sentiment and conditions among major and small firms."
+  definition_ja: "日本銀行が四半期ごとに実施する企業の景況感などに関する統計調査。"
+  translation_notes: "Formal name is 全国企業短期経済観測調査, universally shortened to 短観 or 日銀短観. Do not translate 'Tankan' phonetically differently; it is a fixed proper noun."
+  do_not_translate_as: ["タンカン調査", "短期観測"]
+  register: formal
+  usage_examples:
+    - en: "The Bank of Japan's Tankan survey showed the headline index for large manufacturers improving to plus 13."
+      ja:
+        - text: "日銀短観では、大企業製造業の業況判断指数がプラス13に改善した。"
+          attribution: "日本銀行 全国企業短期経済観測調査"
+          source: central_bank
+        - text: "日銀が発表した短観で、大企業・製造業の景況感はプラス13に上向いた。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: unemployment_rate
+  en: "unemployment rate"
+  ja: "失業率"
+  en_abbr: []
+  ja_variants: ["完全失業率"]
+  category: macro
+  definition_en: "The share of the labor force that is jobless and actively seeking work."
+  definition_ja: "労働力人口に占める、仕事に就いておらず求職活動をしている人の割合。"
+  translation_notes: "総務省 publishes the official series as 完全失業率; general reporting often shortens to 失業率. Use 完全失業率 when citing the statistic precisely."
+  do_not_translate_as: ["無職率", "失職率"]
+  register: formal
+  usage_examples:
+    - en: "The unemployment rate held steady at 2.5 percent, near a three-decade low."
+      ja:
+        - text: "完全失業率は2.5％で横ばいとなり、約30年ぶりの低水準近辺にとどまった。"
+          attribution: "総務省 労働力調査"
+          source: regulator
+        - text: "失業率は2.5％と前月から横ばいで、歴史的な低水準が続いている。"
+          attribution: "共同通信 経済記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: potential_growth_rate
+  en: "potential growth rate"
+  ja: "潜在成長率"
+  en_abbr: []
+  ja_variants: ["潜在成長力"]
+  category: macro
+  definition_en: "The rate at which an economy can grow sustainably when using its resources at full capacity without generating inflation."
+  definition_ja: "労働や資本などの生産要素を最大限活用した場合に持続可能な経済成長率。"
+  translation_notes: "潜在成長率 is standard for both 日本銀行 and 内閣府. Distinct from 需給ギャップ; keep separate. Avoid confusing with 実質成長率 (actual real growth)."
+  do_not_translate_as: ["可能成長率", "ポテンシャル成長率"]
+  register: formal
+  usage_examples:
+    - en: "Japan's potential growth rate is estimated at around 0.5 percent, constrained by a shrinking workforce."
+      ja:
+        - text: "日本の潜在成長率は、労働力人口の減少を背景に0.5％程度と推計されている。"
+          attribution: "日本銀行 展望レポート"
+          source: central_bank
+        - text: "潜在成長率は0.5％前後にとどまるとみられ、人手不足が制約要因となっている。"
+          attribution: "野村アセットマネジメント 経済見通し"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: nominal_vs_real
+  en: "nominal versus real"
+  ja: "名目と実質"
+  en_abbr: []
+  ja_variants: ["名目・実質", "名目値と実質値"]
+  category: macro
+  definition_en: "The distinction between figures measured at current prices (nominal) and those adjusted for inflation (real)."
+  definition_ja: "現在の価格で測った値（名目）と物価変動の影響を除いた値（実質）との区別。"
+  translation_notes: "名目 = nominal, 実質 = real; these are fixed prefixes attached to terms (名目GDP, 実質賃金). Never invert. 実質 always implies inflation adjustment."
+  do_not_translate_as: ["公称と本当", "リアルとノミナル"]
+  register: formal
+  usage_examples:
+    - en: "While nominal wages rose, real wages fell once inflation was taken into account."
+      ja:
+        - text: "名目賃金は増加した一方、物価上昇を考慮した実質賃金は減少した。"
+          attribution: "内閣府 月例経済報告"
+          source: regulator
+        - text: "名目では伸びたものの、実質ベースの賃金は物価高で目減りした。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: current_account
+  en: "current account"
+  ja: "経常収支"
+  en_abbr: []
+  ja_variants: ["経常収支バランス"]
+  category: macro
+  definition_en: "The broadest measure of a country's trade, covering goods, services, primary income, and secondary income flows with the rest of the world."
+  definition_ja: "貿易・サービス収支に加え、所得収支などを含む対外経済取引の総合的な収支。"
+  translation_notes: "経常収支 is the fixed term; 財務省 publishes the 国際収支統計. Do not confuse with 貿易収支 (trade balance), which is only one component. 'Account' here is never 口座."
+  do_not_translate_as: ["当座勘定", "経常口座", "カレントアカウント"]
+  register: formal
+  usage_examples:
+    - en: "The current account surplus widened to a record on strong primary income from overseas investments."
+      ja:
+        - text: "経常収支の黒字は、海外投資からの所得収支の増加を背景に過去最大に拡大した。"
+          attribution: "財務省 国際収支統計"
+          source: regulator
+        - text: "経常黒字は第一次所得収支の伸びで過去最高を更新した。"
+          attribution: "ブルームバーグ 経済ニュース"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: trade_balance
+  en: "trade balance"
+  ja: "貿易収支"
+  en_abbr: []
+  ja_variants: ["貿易黒字・赤字", "財の収支"]
+  category: macro
+  definition_en: "The difference between the value of a country's exports and imports of goods over a given period."
+  definition_ja: "一定期間における財の輸出額と輸入額の差額。"
+  translation_notes: "貿易収支 covers goods only; a surplus is 貿易黒字, a deficit 貿易赤字. Distinct from 経常収支. 財務省 貿易統計 is the official source."
+  do_not_translate_as: ["トレードバランス", "取引収支"]
+  register: formal
+  usage_examples:
+    - en: "The trade balance swung to a deficit as surging energy import costs outweighed export gains."
+      ja:
+        - text: "貿易収支は、エネルギー輸入額の増加が輸出の伸びを上回り、赤字に転じた。"
+          attribution: "財務省 貿易統計"
+          source: regulator
+        - text: "貿易収支は資源高による輸入増で赤字となった。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: industrial_production
+  en: "industrial production"
+  ja: "鉱工業生産"
+  en_abbr: ["IP"]
+  ja_variants: ["鉱工業生産指数", "生産指数"]
+  category: macro
+  definition_en: "An index measuring the output of the mining, manufacturing, and utilities sectors."
+  definition_ja: "鉱業・製造業などの生産活動の動向を示す指数。"
+  translation_notes: "鉱工業生産 or 鉱工業生産指数; 経済産業省 (METI) publishes it. Note 鉱 (mining) is part of the standard compound; do not drop it to just 工業生産."
+  do_not_translate_as: ["産業生産", "工業製造"]
+  register: formal
+  usage_examples:
+    - en: "Industrial production rebounded 1.4 percent in June, led by automobiles and electronic parts."
+      ja:
+        - text: "6月の鉱工業生産指数は、自動車や電子部品を中心に前月比1.4％上昇した。"
+          attribution: "経済産業省 鉱工業生産指数"
+          source: regulator
+        - text: "鉱工業生産は自動車などがけん引し、6月は1.4％のプラスに反発した。"
+          attribution: "時事通信 経済記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: real_wages
+  en: "real wages"
+  ja: "実質賃金"
+  en_abbr: []
+  ja_variants: ["実質賃金指数"]
+  category: macro
+  definition_en: "Wages adjusted for changes in consumer prices, reflecting actual purchasing power."
+  definition_ja: "物価変動の影響を除いた、購買力ベースでみた賃金。"
+  translation_notes: "実質賃金 is the fixed term; contrast with 名目賃金. 厚生労働省 毎月勤労統計 is the source. Falling 実質賃金 amid nominal gains is a recurring news theme; keep the 名目/実質 distinction explicit."
+  do_not_translate_as: ["本当の賃金", "リアル賃金"]
+  register: formal
+  usage_examples:
+    - en: "Real wages declined for a fourth straight month as inflation continued to outpace pay increases."
+      ja:
+        - text: "実質賃金は、物価上昇が賃金の伸びを上回る状態が続き、4か月連続で減少した。"
+          attribution: "厚生労働省 毎月勤労統計調査"
+          source: regulator
+        - text: "実質賃金は物価高に賃上げが追いつかず、4カ月連続でマイナスとなった。"
+          attribution: "NHK 経済ニュース"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: leading_indicators
+  en: "leading indicators"
+  ja: "景気先行指数"
+  en_abbr: ["LEI"]
+  ja_variants: ["先行指数", "景気動向指数（先行）"]
+  category: macro
+  definition_en: "A composite of economic series that tend to change ahead of the overall business cycle, used to anticipate turning points."
+  definition_ja: "景気の動きに先立って変化する傾向のある指標を合成し、景気の先行きを示す指数。"
+  translation_notes: "内閣府 景気動向指数 comprises 先行指数 (leading), 一致指数 (coincident), 遅行指数 (lagging). 景気先行指数 or 先行指数 for leading. Do not translate as 主要指標."
+  do_not_translate_as: ["主要指標", "リーディング指標"]
+  register: formal
+  usage_examples:
+    - en: "The index of leading indicators fell for a second month, pointing to a possible slowdown ahead."
+      ja:
+        - text: "景気動向指数の先行指数は2か月連続で低下し、先行きの減速を示唆した。"
+          attribution: "内閣府 景気動向指数"
+          source: regulator
+        - text: "景気先行指数が2カ月連続で下がり、景気の減速懸念が強まった。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: business_sentiment
+  en: "business sentiment"
+  ja: "業況判断"
+  en_abbr: ["DI"]
+  ja_variants: ["景況感", "業況判断指数"]
+  category: macro
+  definition_en: "Firms' assessment of current and expected business conditions, often summarized as a diffusion index."
+  definition_ja: "企業が自社の景気の良し悪しをどう見ているかを示す判断で、多くは指数化される。"
+  translation_notes: "In 短観 context use 業況判断（指数）/DI; in general economic commentary 景況感 is more natural. The diffusion index is 業況判断DI. Choose per register."
+  do_not_translate_as: ["ビジネス感情", "企業感情"]
+  register: formal
+  usage_examples:
+    - en: "Business sentiment among large manufacturers deteriorated for the first time in a year amid weak overseas demand."
+      ja:
+        - text: "大企業・製造業の業況判断指数は、海外需要の弱さを背景に1年ぶりに悪化した。"
+          attribution: "日本銀行 全国企業短期経済観測調査"
+          source: central_bank
+        - text: "大企業製造業の景況感は外需の低迷で1年ぶりに悪化した。"
+          attribution: "ロイター 経済ニュース"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: deflation
+  en: "deflation"
+  ja: "デフレ"
+  en_abbr: []
+  ja_variants: ["デフレーション", "物価下落"]
+  category: macro
+  definition_en: "A sustained decline in the general price level of goods and services across an economy."
+  definition_ja: "経済全体で物価が持続的に下落する状態。"
+  translation_notes: "デフレ is the common form; デフレーション is the full loanword. 政府・日銀 often use デフレからの脱却 (exit from deflation). Distinguish from 景気後退 (recession) and ディスインフレ (disinflation)."
+  do_not_translate_as: ["不況", "物価安定"]
+  register: formal
+  usage_examples:
+    - en: "The government declared that the economy was no longer in deflation, though it stopped short of proclaiming a full exit."
+      ja:
+        - text: "政府は、経済がもはやデフレの状況にはないとしつつ、デフレ脱却の宣言には至らないとの見解を示した。"
+          attribution: "内閣府 月例経済報告"
+          source: regulator
+        - text: "政府はデフレではない状態としながらも、デフレ脱却の判断は見送った。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"

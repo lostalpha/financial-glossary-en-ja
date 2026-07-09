@@ -1,0 +1,343 @@
+# Asset allocation & portfolio construction (資産配分・ポートフォリオ構築)
+# Source of truth — edit here. Downstream JSON/prompt/GLOSSARY.md are generated.
+- id: strategic_asset_allocation
+  en: "Strategic asset allocation"
+  ja: "基本ポートフォリオ"
+  en_abbr: ["SAA"]
+  ja_variants: ["政策アセットミックス", "長期資産配分"]
+  category: portfolio
+  definition_en: "The long-term target mix of asset classes set to meet an investor's return and risk objectives over a policy horizon."
+  definition_ja: "長期的な運用目標を達成するために定める資産クラスの基本的な構成比率のこと。"
+  translation_notes: "For public pensions like GPIF, render as 基本ポートフォリオ; in asset-manager and consulting contexts 政策アセットミックス is standard. Distinguish clearly from 戦術的資産配分 (TAA)."
+  do_not_translate_as: ["戦略的資産割当", "戦略アセット配分"]
+  register: formal
+  usage_examples:
+    - en: "GPIF reviews its strategic asset allocation once every five years in principle."
+      ja:
+        - text: "GPIFは基本ポートフォリオを原則として5年ごとに見直しています。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+        - text: "当ファンドは政策アセットミックスを原則5年ごとに検証・見直しています。"
+          attribution: "運用会社 運用レポート"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: tactical_asset_allocation
+  en: "Tactical asset allocation"
+  ja: "戦術的資産配分"
+  en_abbr: ["TAA"]
+  ja_variants: ["機動的資産配分", "戦術的アセットアロケーション"]
+  category: portfolio
+  definition_en: "Short- to medium-term deviations from the strategic mix intended to exploit perceived market opportunities."
+  definition_ja: "市場環境に応じて基本ポートフォリオから短中期的に配分を変更し、超過収益を狙う手法のこと。"
+  translation_notes: "戦術的資産配分 is the established term; contrast with 基本ポートフォリオ/政策アセットミックス. Avoid over-literal 戦略的 which collides with SAA."
+  do_not_translate_as: ["戦略的資産配分", "戦術資産割当"]
+  register: formal
+  usage_examples:
+    - en: "The manager uses tactical asset allocation to over- or underweight equities relative to the benchmark."
+      ja:
+        - text: "運用担当者は戦術的資産配分により、ベンチマーク対比で株式をオーバーウェイトまたはアンダーウェイトします。"
+          attribution: "運用会社 月次運用レポート"
+          source: asset_manager
+        - text: "機動的な資産配分を通じて、市場局面に応じた資産構成の調整を行います。"
+          attribution: "信託銀行 運用ガイド"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: diversification
+  en: "Diversification"
+  ja: "分散投資"
+  en_abbr: []
+  ja_variants: ["分散", "リスク分散"]
+  category: portfolio
+  definition_en: "Spreading investments across assets whose returns are imperfectly correlated to reduce overall portfolio risk."
+  definition_ja: "値動きの異なる複数の資産に投資を分けることで、ポートフォリオ全体のリスクを低減する手法のこと。"
+  translation_notes: "Default to 分散投資 for the investing action; use 分散 alone only when the noun is unambiguous in context. 国際分散 for cross-border diversification."
+  do_not_translate_as: ["多様化", "分散化投資"]
+  register: formal
+  usage_examples:
+    - en: "Diversification across multiple asset classes and regions helps stabilise long-term returns."
+      ja:
+        - text: "複数の資産クラスや地域への分散投資は、長期的な収益の安定化に寄与します。"
+          attribution: "GPIF 分散投資の意義"
+          source: gpif
+        - text: "国際分散投資によって、特定の市場に依存しないリスク管理を目指します。"
+          attribution: "運用会社 投資教育コンテンツ"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: correlation
+  en: "Correlation"
+  ja: "相関"
+  en_abbr: []
+  ja_variants: ["相関関係", "相関係数"]
+  category: portfolio
+  definition_en: "A statistical measure of how the returns of two assets move in relation to each other."
+  definition_ja: "2つの資産の値動きがどの程度連動しているかを示す統計的な尺度のこと。"
+  translation_notes: "相関 for the concept; when the numeric coefficient is meant, use 相関係数. 低相関 (low correlation) is common in diversification discussions."
+  do_not_translate_as: ["相互関係", "コリレーション"]
+  register: formal
+  usage_examples:
+    - en: "Assets with low correlation to equities can improve the portfolio's risk-adjusted return."
+      ja:
+        - text: "株式との相関が低い資産を組み入れることで、ポートフォリオのリスク調整後リターンを改善できます。"
+          attribution: "運用会社 運用レポート"
+          source: asset_manager
+        - text: "各資産の相関係数を踏まえて、分散効果が働く構成を検討します。"
+          attribution: "GPIF 運用の考え方"
+          source: gpif
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: efficient_frontier
+  en: "Efficient frontier"
+  ja: "効率的フロンティア"
+  en_abbr: []
+  ja_variants: ["有効フロンティア"]
+  category: portfolio
+  definition_en: "The set of portfolios offering the highest expected return for each level of risk under mean-variance optimisation."
+  definition_ja: "一定のリスク水準ごとに期待リターンが最大となるポートフォリオの集合のこと。"
+  translation_notes: "効率的フロンティア is standard in finance texts; 有効フロンティア appears in older academic sources. Keep as a set term, do not paraphrase."
+  do_not_translate_as: ["効率的国境", "効率的境界線"]
+  register: formal
+  usage_examples:
+    - en: "The optimal portfolio lies on the efficient frontier where risk is minimised for the target return."
+      ja:
+        - text: "最適なポートフォリオは、目標リターンに対しリスクが最小となる効率的フロンティア上に位置します。"
+          attribution: "運用会社 投資理論解説"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: risk_parity
+  en: "Risk parity"
+  ja: "リスクパリティ"
+  en_abbr: []
+  ja_variants: ["リスク均等配分"]
+  category: portfolio
+  definition_en: "An allocation approach that weights assets so each contributes equally to total portfolio risk."
+  definition_ja: "各資産のリスク寄与度が均等になるように配分するポートフォリオ構築手法のこと。"
+  translation_notes: "Katakana リスクパリティ is dominant; 各資産のリスク寄与度 (risk contribution) often accompanies the explanation. Avoid translating as equal weighting of capital."
+  do_not_translate_as: ["リスク等分", "均等リスク"]
+  register: formal
+  usage_examples:
+    - en: "Under a risk parity strategy, low-volatility bonds receive a larger capital allocation than equities."
+      ja:
+        - text: "リスクパリティ戦略では、低ボラティリティの債券に株式よりも大きな資金配分がなされます。"
+          attribution: "運用会社 戦略説明資料"
+          source: asset_manager
+        - text: "リスクパリティは各資産のリスク寄与度を均等化する考え方に基づきます。"
+          attribution: "証券系シンクタンク レポート"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: risk_tolerance
+  en: "Risk tolerance"
+  ja: "リスク許容度"
+  en_abbr: []
+  ja_variants: ["リスク耐性"]
+  category: portfolio
+  definition_en: "The degree of investment loss an investor is able and willing to withstand in pursuit of returns."
+  definition_ja: "投資家が収益を追求するうえで受け入れることのできる損失の度合いのこと。"
+  translation_notes: "リスク許容度 is the standard term in suitability and asset-allocation contexts. Distinguish from リスク選好 (risk appetite/preference)."
+  do_not_translate_as: ["リスク寛容度", "危険許容度"]
+  register: formal
+  usage_examples:
+    - en: "The appropriate asset allocation depends on each investor's risk tolerance and time horizon."
+      ja:
+        - text: "適切な資産配分は、投資家一人ひとりのリスク許容度と投資期間によって異なります。"
+          attribution: "運用会社 投資アドバイス"
+          source: asset_manager
+        - text: "お客さまのリスク許容度を確認したうえで、最適なポートフォリオをご提案します。"
+          attribution: "証券会社 商品説明資料"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: factor_investing
+  en: "Factor investing"
+  ja: "ファクター投資"
+  en_abbr: []
+  ja_variants: ["ファクター投資戦略"]
+  category: portfolio
+  definition_en: "An approach that targets specific return drivers such as value, size, momentum, or quality across assets."
+  definition_ja: "バリューやモメンタムなど、リターンの源泉となる特性(ファクター)に着目して投資する手法のこと。"
+  translation_notes: "ファクター投資 is established; the drivers themselves are usually kept in katakana (バリュー, モメンタム, クオリティ). Do not translate 'factor' as 要因 here."
+  do_not_translate_as: ["要因投資", "因子投資"]
+  register: formal
+  usage_examples:
+    - en: "Factor investing seeks to capture premia associated with value and momentum factors."
+      ja:
+        - text: "ファクター投資は、バリューやモメンタムといったファクターに関連するプレミアムの獲得を目指します。"
+          attribution: "運用会社 戦略レポート"
+          source: asset_manager
+        - text: "GPIFはスマートベータを含むファクター投資の活用について検討を進めてきました。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: smart_beta
+  en: "Smart beta"
+  ja: "スマートベータ"
+  en_abbr: []
+  ja_variants: ["スマートベータ戦略"]
+  category: portfolio
+  definition_en: "Rules-based index strategies that weight securities by factors other than market capitalisation to capture factor premia."
+  definition_ja: "時価総額以外の基準で銘柄を組み入れ、ファクターのリターンを狙うルールに基づく指数運用のこと。"
+  translation_notes: "Katakana スマートベータ only; do not translate literally. GPIF uses this term in its indexing discussions. Often paired with ファクター投資."
+  do_not_translate_as: ["賢いベータ", "スマートβ"]
+  register: formal
+  usage_examples:
+    - en: "GPIF has adopted several smart beta indices as part of its passive equity investments."
+      ja:
+        - text: "GPIFはパッシブ株式運用の一環として、複数のスマートベータ指数を採用しています。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+        - text: "スマートベータは、市場平均を上回る収益の獲得を目指すルールベースの運用手法です。"
+          attribution: "運用会社 商品ガイド"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: home_bias
+  en: "Home bias"
+  ja: "ホームバイアス"
+  en_abbr: []
+  ja_variants: ["自国バイアス", "自国資産への偏り"]
+  category: portfolio
+  definition_en: "The tendency of investors to overweight domestic assets relative to what global diversification would suggest."
+  definition_ja: "投資家が国際分散の観点から見て自国資産を過度に多く保有する傾向のこと。"
+  translation_notes: "ホームバイアス (katakana) is common in professional text; 自国バイアス is a more explanatory rendering suited to educational or news contexts."
+  do_not_translate_as: ["家庭バイアス", "母国偏見"]
+  register: formal
+  usage_examples:
+    - en: "Japanese investors have historically shown a strong home bias toward domestic bonds."
+      ja:
+        - text: "日本の投資家は歴史的に、国内債券に対する強いホームバイアスを示してきました。"
+          attribution: "運用会社 市場分析レポート"
+          source: asset_manager
+        - text: "自国バイアスを見直し、海外資産への分散を進める動きが広がっています。"
+          attribution: "日本経済新聞"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: currency_exposure
+  en: "Currency exposure"
+  ja: "為替エクスポージャー"
+  en_abbr: []
+  ja_variants: ["為替リスク", "通貨エクスポージャー"]
+  category: portfolio
+  definition_en: "The portion of a portfolio whose value is affected by movements in foreign exchange rates."
+  definition_ja: "ポートフォリオのうち為替レートの変動によって価値が影響を受ける部分のこと。"
+  translation_notes: "為替エクスポージャー is the technical term; 為替リスク is acceptable when emphasising the risk aspect. Distinguish hedged (為替ヘッジあり) vs unhedged exposure."
+  do_not_translate_as: ["通貨露出", "為替暴露"]
+  register: formal
+  usage_examples:
+    - en: "The fund partially hedges its currency exposure to reduce foreign exchange volatility."
+      ja:
+        - text: "当ファンドは為替変動の影響を抑えるため、為替エクスポージャーの一部をヘッジします。"
+          attribution: "運用会社 交付目論見書"
+          source: asset_manager
+        - text: "外貨建て資産の増加に伴い、為替エクスポージャーの管理が重要となっています。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: long_term_investment
+  en: "Long-term investment"
+  ja: "長期投資"
+  en_abbr: []
+  ja_variants: ["長期運用", "長期的な投資"]
+  category: portfolio
+  definition_en: "An investment approach that holds assets over an extended horizon to benefit from compounding and to ride out short-term volatility."
+  definition_ja: "短期的な変動に左右されず、長い時間軸で資産を保有し複利効果を活かす投資の考え方のこと。"
+  translation_notes: "長期投資 is standard; GPIF frequently pairs it with 分散投資 as 長期分散投資. Use 長期運用 when the subject is the managing of funds rather than the act of investing."
+  do_not_translate_as: ["ロングターム投資", "長い投資"]
+  register: formal
+  usage_examples:
+    - en: "As a long-term investor, GPIF is not swayed by short-term market fluctuations."
+      ja:
+        - text: "GPIFは長期投資家として、短期的な市場変動に一喜一憂しません。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+        - text: "長期投資と分散投資を組み合わせることで、安定的なリターンを目指します。"
+          attribution: "運用会社 投資教育コンテンツ"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: asset_class
+  en: "Asset class"
+  ja: "資産クラス"
+  en_abbr: []
+  ja_variants: ["資産カテゴリー", "アセットクラス"]
+  category: portfolio
+  definition_en: "A group of investments with similar characteristics and behaviour, such as equities, bonds, or real estate."
+  definition_ja: "株式や債券、不動産など、性質や値動きが類似する投資対象の分類のこと。"
+  translation_notes: "資産クラス is the dominant rendering; アセットクラス (katakana) also appears in fund documents. GPIF distinguishes 国内株式/外国株式/国内債券/外国債券 as its four core 資産クラス."
+  do_not_translate_as: ["資産階級", "財産クラス"]
+  register: formal
+  usage_examples:
+    - en: "GPIF allocates its portfolio across four core asset classes."
+      ja:
+        - text: "GPIFはポートフォリオを4つの基本的な資産クラスに配分しています。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+        - text: "各資産クラスの期待リターンとリスクを前提に、最適な配分を算出します。"
+          attribution: "運用会社 運用レポート"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: policy_benchmark
+  en: "Policy benchmark"
+  ja: "政策ベンチマーク"
+  en_abbr: []
+  ja_variants: ["複合ベンチマーク", "政策資産構成に基づくベンチマーク"]
+  category: portfolio
+  definition_en: "A composite benchmark reflecting the strategic asset allocation, used to evaluate overall portfolio performance."
+  definition_ja: "基本ポートフォリオの資産構成に対応した複合的な指標で、運用全体の評価に用いるもの。"
+  translation_notes: "For blended multi-asset benchmarks use 複合ベンチマーク; 政策ベンチマーク emphasises alignment with the policy allocation. GPIF reports performance against its 複合ベンチマーク."
+  do_not_translate_as: ["方針基準", "政策指標"]
+  register: formal
+  usage_examples:
+    - en: "The portfolio outperformed its policy benchmark over the fiscal year."
+      ja:
+        - text: "当該年度において、ポートフォリオは複合ベンチマークを上回る収益率となりました。"
+          attribution: "GPIF 業務概況書"
+          source: gpif
+        - text: "運用成果は政策ベンチマークとの対比で評価されます。"
+          attribution: "運用会社 運用報告書"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: downside_risk
+  en: "Downside risk"
+  ja: "下方リスク"
+  en_abbr: []
+  ja_variants: ["下振れリスク", "下落リスク"]
+  category: portfolio
+  definition_en: "The risk of losses or returns falling below a target, focusing only on adverse outcomes rather than total volatility."
+  definition_ja: "目標を下回る損失や収益の低下に着目したリスクで、下振れ方向の変動のみを対象とするもの。"
+  translation_notes: "下方リスク is the technical term (paired with 下方偏差 downside deviation); 下振れリスク is more common in news and commentary. Contrast with total 変動リスク (volatility)."
+  do_not_translate_as: ["下方危険", "マイナスリスク"]
+  register: formal
+  usage_examples:
+    - en: "The strategy aims to limit downside risk while participating in market upside."
+      ja:
+        - text: "本戦略は、市場の上昇局面に参加しつつ下方リスクを抑制することを目指します。"
+          attribution: "運用会社 戦略説明資料"
+          source: asset_manager
+        - text: "急落局面では下振れリスクへの備えが一段と重要になります。"
+          attribution: "日本経済新聞"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"

@@ -1,0 +1,346 @@
+# Banking, credit & ratings (銀行・信用・格付)
+# Source of truth — edit here. Downstream JSON/prompt/GLOSSARY.md are generated.
+- id: credit_rating
+  en: "Credit rating"
+  ja: "信用格付"
+  en_abbr: []
+  ja_variants: ["格付", "信用格付け"]
+  category: banking
+  definition_en: "An assessment of the creditworthiness of a borrower or debt instrument, expressed on a standardized scale by a rating agency."
+  definition_ja: "格付会社が発行体や債券の信用力を標準化された記号で評価したもの。"
+  translation_notes: "「信用格付」または単に「格付」。格付会社の文脈では「格付」が一般的。動詞の rate は「格付けする」。"
+  do_not_translate_as: ["クレジット評価", "信用点数"]
+  register: formal
+  usage_examples:
+    - en: "The agency assigned the company its highest credit rating, citing a strong balance sheet."
+      ja:
+        - text: "同社の信用格付は、強固な財務基盤を理由に最上位に設定された。"
+          attribution: "格付投資情報センター（R&I）格付付与時の説明"
+          source: asset_manager
+        - text: "格付会社は堅調なバランスシートを理由に同社を最上位級に格付けした。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: investment_grade
+  en: "Investment grade"
+  ja: "投資適格"
+  en_abbr: ["IG"]
+  ja_variants: ["投資適格級", "投資適格格付"]
+  category: banking
+  definition_en: "A credit rating of BBB-/Baa3 or higher, indicating relatively low default risk suitable for conservative investors."
+  definition_ja: "BBB-（Baa3）以上の格付を指し、デフォルト確率が相対的に低く保守的な投資に適する水準。"
+  translation_notes: "「投資適格」で定訳。反対語は「投機的格付」。BBB以上という水準を明示する場合は「投資適格級」。"
+  do_not_translate_as: ["投資グレード", "投資等級"]
+  register: formal
+  usage_examples:
+    - en: "The bond retained its investment-grade status despite the earnings miss."
+      ja:
+        - text: "同債券は減益にもかかわらず投資適格を維持した。"
+          attribution: "日本格付研究所（JCR）レポート"
+          source: asset_manager
+        - text: "業績の下振れにもかかわらず、この債券は投資適格級を保った。"
+          attribution: "ロイター 日本語版 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: speculative_grade_high_yield
+  en: "Speculative grade / high yield"
+  ja: "投機的格付／ハイイールド"
+  en_abbr: ["HY"]
+  ja_variants: ["投機的等級", "高利回り債", "ジャンク債"]
+  category: banking
+  definition_en: "A credit rating below BBB-/Baa3, indicating higher default risk and, correspondingly, higher yields."
+  definition_ja: "BBB-（Baa3）未満の格付で、デフォルトリスクが高く利回りも相対的に高い水準。"
+  translation_notes: "格付の文脈では「投機的格付」、債券・投資の文脈では「ハイイールド債」。「ジャンク債」は口語的・報道的。"
+  do_not_translate_as: ["スペキュラティブグレード", "投機グレード"]
+  register: formal
+  usage_examples:
+    - en: "Investors piled into speculative-grade bonds as spreads tightened."
+      ja:
+        - text: "スプレッドの縮小を受け、投資家は投機的格付債への投資を積み増した。"
+          attribution: "格付会社 クレジットコメント"
+          source: asset_manager
+        - text: "利回り差の縮小で、投資家はハイイールド債に資金を振り向けた。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: default_credit
+  en: "Default"
+  ja: "デフォルト"
+  en_abbr: []
+  ja_variants: ["債務不履行", "支払不能"]
+  category: banking
+  definition_en: "Failure by a borrower to meet the legal obligations of a debt, such as missing an interest or principal payment."
+  definition_ja: "利払いや元本返済など債務の法的義務を履行できない状態。"
+  translation_notes: "金融実務では「デフォルト」、正式・法的文脈では「債務不履行」。動詞 default on は「〜の返済が滞る」。IT用語の『初期設定』の意味と混同しないこと。"
+  do_not_translate_as: ["初期設定", "デフォルト設定", "既定値"]
+  register: formal
+  usage_examples:
+    - en: "The country narrowly avoided a sovereign default after securing emergency financing."
+      ja:
+        - text: "同国は緊急融資の確保により、ソブリンのデフォルトを辛うじて回避した。"
+          attribution: "日本銀行 金融システムレポート"
+          source: central_bank
+        - text: "緊急支援を取り付け、同国は国家の債務不履行を間一髪で免れた。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: downgrade_upgrade
+  en: "Downgrade / upgrade"
+  ja: "格下げ／格上げ"
+  en_abbr: []
+  ja_variants: ["格付引き下げ", "格付引き上げ"]
+  category: banking
+  definition_en: "A reduction or increase in an issuer's or instrument's credit rating by a rating agency."
+  definition_ja: "格付会社による発行体または債券の信用格付の引き下げまたは引き上げ。"
+  translation_notes: "動詞・名詞とも「格下げ」「格上げ」。硬い文書では「格付の引き下げ／引き上げ」。downgrade を「降格」と訳さない。"
+  do_not_translate_as: ["降格", "昇格", "ダウングレード"]
+  register: formal
+  usage_examples:
+    - en: "The rating agency downgraded the bank two notches on deteriorating asset quality."
+      ja:
+        - text: "格付会社は資産の質の悪化を理由に同行を2ノッチ格下げした。"
+          attribution: "格付会社 格付アクション"
+          source: asset_manager
+        - text: "資産内容の悪化を受け、格付会社は同行の格付を2段階引き下げた。"
+          attribution: "時事通信 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: non_performing_loan
+  en: "Non-performing loan"
+  ja: "不良債権"
+  en_abbr: ["NPL"]
+  ja_variants: ["不良貸出", "延滞債権"]
+  category: banking
+  definition_en: "A loan on which the borrower is in default or has failed to make scheduled payments for a specified period, typically 90 days or more."
+  definition_ja: "借り手が債務不履行に陥るか、通常90日以上支払いが滞っている貸出。"
+  translation_notes: "銀行監督の文脈では「不良債権」。金融庁の開示区分では「リスク管理債権」等の関連語に注意。NPL ratio は「不良債権比率」。"
+  do_not_translate_as: ["非稼働ローン", "不履行ローン"]
+  register: formal
+  usage_examples:
+    - en: "Banks stepped up disposal of non-performing loans to clean up their balance sheets."
+      ja:
+        - text: "銀行は財務内容の健全化に向け、不良債権の処理を加速させた。"
+          attribution: "金融庁 金融レポート"
+          source: regulator
+        - text: "各行はバランスシート改善のため、不良債権の処理を進めた。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: capital_adequacy_ratio
+  en: "Capital adequacy ratio"
+  ja: "自己資本比率"
+  en_abbr: ["CAR", "BIS"]
+  ja_variants: ["BIS規制比率", "自己資本比率規制"]
+  category: banking
+  definition_en: "The ratio of a bank's regulatory capital to its risk-weighted assets, used to gauge its ability to absorb losses."
+  definition_ja: "銀行の規制上の自己資本をリスクアセットで除した比率で、損失吸収力を測る指標。"
+  translation_notes: "「自己資本比率」が定訳。バーゼル規制の文脈では「BIS規制」「BIS比率」とも。risk-weighted assets は「リスクアセット」。"
+  do_not_translate_as: ["資本妥当性比率", "資本充足率"]
+  register: formal
+  usage_examples:
+    - en: "The bank's capital adequacy ratio comfortably exceeded the regulatory minimum."
+      ja:
+        - text: "同行の自己資本比率は、規制上の最低水準を余裕をもって上回った。"
+          attribution: "日本銀行 金融システムレポート"
+          source: central_bank
+        - text: "同行の自己資本比率は規制の下限を大きく超えた。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: net_interest_margin
+  en: "Net interest margin"
+  ja: "利ざや"
+  en_abbr: ["NIM"]
+  ja_variants: ["純金利マージン", "資金利ざや"]
+  category: banking
+  definition_en: "The difference between the interest income a bank earns on loans and the interest it pays on deposits, relative to its interest-earning assets."
+  definition_ja: "銀行が貸出で得る金利収入と預金に支払う金利との差を、利息稼得資産に対する比率で示したもの。"
+  translation_notes: "「利ざや」が最も一般的。分析資料では「純金利マージン」も。「預貸金利ざや」など具体語にも留意。"
+  do_not_translate_as: ["純利子率", "金利差益"]
+  register: formal
+  usage_examples:
+    - en: "Rising policy rates widened the bank's net interest margin."
+      ja:
+        - text: "政策金利の上昇により、同行の利ざやは拡大した。"
+          attribution: "日本銀行 金融システムレポート"
+          source: central_bank
+        - text: "利上げを追い風に、銀行の資金利ざやは改善した。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: deposit
+  en: "Deposit"
+  ja: "預金"
+  en_abbr: []
+  ja_variants: ["預け金", "預貯金"]
+  category: banking
+  definition_en: "Money placed with a bank that the depositor can withdraw, forming a core source of bank funding."
+  definition_ja: "銀行に預け入れられ預金者が引き出せる資金で、銀行の中核的な資金調達源。"
+  translation_notes: "銀行は「預金」、ゆうちょ・郵便貯金は「貯金」、両者を含めると「預貯金」。「デポジット」は不動産等の保証金の文脈のみ。"
+  do_not_translate_as: ["デポジット", "頭金"]
+  register: formal
+  usage_examples:
+    - en: "Household deposits at banks rose as consumers grew more cautious about spending."
+      ja:
+        - text: "消費者の支出姿勢が慎重になり、銀行の家計預金は増加した。"
+          attribution: "日本銀行 資金循環統計"
+          source: central_bank
+        - text: "個人の節約志向が強まり、銀行預金は積み上がった。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: lending
+  en: "Lending"
+  ja: "貸出"
+  en_abbr: []
+  ja_variants: ["融資", "貸付"]
+  category: banking
+  definition_en: "The provision of funds by a bank to borrowers with an obligation to repay, typically with interest."
+  definition_ja: "銀行が返済義務を伴い借り手に資金を供与すること。通常は利息を伴う。"
+  translation_notes: "統計・マクロ文脈は「貸出」、個別取引・企業向けは「融資」。bank lending は「銀行貸出」。lending rate は「貸出金利」。"
+  do_not_translate_as: ["レンディング", "賃貸"]
+  register: formal
+  usage_examples:
+    - en: "Bank lending to small businesses expanded for the third consecutive quarter."
+      ja:
+        - text: "中小企業向けの銀行貸出は3四半期連続で増加した。"
+          attribution: "日本銀行 貸出・預金動向"
+          source: central_bank
+        - text: "中小企業への融資は3四半期続けて伸びた。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: systemic_risk
+  en: "Systemic risk"
+  ja: "システミックリスク"
+  en_abbr: []
+  ja_variants: ["システム全体のリスク", "金融システム全体のリスク"]
+  category: banking
+  definition_en: "The risk that the failure of one financial institution or market triggers cascading disruptions across the entire financial system."
+  definition_ja: "一つの金融機関や市場の破綻が金融システム全体に連鎖的な混乱を引き起こすリスク。"
+  translation_notes: "「システミックリスク」がカタカナ定訳。systematic risk（市場リスク）と混同しない。SIFI は「システム上重要な金融機関」。"
+  do_not_translate_as: ["システマティックリスク", "体系的リスク", "系統的リスク"]
+  register: formal
+  usage_examples:
+    - en: "Regulators monitor large banks closely to contain systemic risk."
+      ja:
+        - text: "当局はシステミックリスクを抑制するため、大手行を注視している。"
+          attribution: "日本銀行 金融システムレポート"
+          source: central_bank
+        - text: "金融庁はシステミックリスクの波及を防ぐため、大手銀行を監督している。"
+          attribution: "ロイター 日本語版 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: liquidity_coverage_ratio
+  en: "Liquidity coverage ratio"
+  ja: "流動性カバレッジ比率"
+  en_abbr: ["LCR"]
+  ja_variants: ["流動性規制", "流動性カバレッジ比率規制"]
+  category: banking
+  definition_en: "A Basel III requirement that banks hold enough high-quality liquid assets to cover net cash outflows over a 30-day stress period."
+  definition_ja: "30日間のストレス下の純資金流出を賄うだけの高品質流動資産の保有を銀行に求めるバーゼルIIIの規制。"
+  translation_notes: "「流動性カバレッジ比率（LCR）」が正式訳。制度全般を指す場合は「流動性規制」。high-quality liquid assets は「適格流動資産」。"
+  do_not_translate_as: ["流動性補償比率", "リクイディティカバレッジ"]
+  register: formal
+  usage_examples:
+    - en: "All major banks reported liquidity coverage ratios well above the 100% minimum."
+      ja:
+        - text: "主要行はいずれも、流動性カバレッジ比率が最低基準の100%を大きく上回ると報告した。"
+          attribution: "金融庁 バーゼル規制に関する開示"
+          source: regulator
+        - text: "大手行の流動性カバレッジ比率は、いずれも規制下限の100%を大きく超えた。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: collateral
+  en: "Collateral"
+  ja: "担保"
+  en_abbr: []
+  ja_variants: ["担保物"]
+  category: banking
+  definition_en: "Assets pledged by a borrower to secure a loan, which the lender can seize if the borrower defaults."
+  definition_ja: "借り手が融資の保全のために差し入れる資産で、債務不履行時に貸し手が処分できるもの。"
+  translation_notes: "「担保」が定訳。collateralized は「担保付き」、post collateral は「担保を差し入れる」。「コラテラル」はデリバティブ実務の一部のみ。"
+  do_not_translate_as: ["コラテラル", "抵当"]
+  register: formal
+  usage_examples:
+    - en: "The central bank accepts a wide range of assets as collateral for its lending operations."
+      ja:
+        - text: "中央銀行は貸出オペレーションにおいて、幅広い資産を担保として受け入れる。"
+          attribution: "日本銀行 金融市場調節に関する説明"
+          source: central_bank
+        - text: "日銀は資金供給の担保として、幅広い資産を受け入れている。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: creditworthiness
+  en: "Creditworthiness"
+  ja: "信用力"
+  en_abbr: []
+  ja_variants: ["信用度", "支払能力"]
+  category: banking
+  definition_en: "The extent to which a borrower is judged able and likely to repay its debts."
+  definition_ja: "借り手が債務を返済できる能力と可能性の程度。"
+  translation_notes: "「信用力」が最も自然。文脈により「信用度」。creditworthy は「信用力のある」。"
+  do_not_translate_as: ["クレジットワージネス", "信用価値"]
+  register: formal
+  usage_examples:
+    - en: "The lender reassessed the borrower's creditworthiness before extending new financing."
+      ja:
+        - text: "貸し手は新規融資に先立ち、借り手の信用力を再評価した。"
+          attribution: "格付投資情報センター（R&I）分析資料"
+          source: asset_manager
+        - text: "銀行は追加融資の前に、借り手の信用力を見直した。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: sovereign_rating
+  en: "Sovereign rating"
+  ja: "ソブリン格付"
+  en_abbr: []
+  ja_variants: ["国債格付", "国家信用格付"]
+  category: banking
+  definition_en: "A credit rating assigned to a national government, reflecting its ability and willingness to repay sovereign debt."
+  definition_ja: "国家政府に付与される信用格付で、ソブリン債の返済能力と意思を反映する。"
+  translation_notes: "「ソブリン格付」がカタカナ定訳。国債そのものの格付を指す場合は「国債格付」。sovereign は「国家の／ソブリン」。"
+  do_not_translate_as: ["主権格付", "君主格付"]
+  register: formal
+  usage_examples:
+    - en: "The agency affirmed the country's sovereign rating with a stable outlook."
+      ja:
+        - text: "格付会社は同国のソブリン格付を、見通し「安定的」として据え置いた。"
+          attribution: "格付会社 格付アクション"
+          source: asset_manager
+        - text: "格付会社は同国の国債格付を、見通しを「安定的」として維持した。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"

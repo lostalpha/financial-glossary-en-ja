@@ -23,12 +23,46 @@ Rules:
 - Discretionary investment management = 投資一任 (abbr: DIM) [also: 投資一任契約, 投資一任業務] NOT 任意運用, 裁量投資
 - Investment mandate = 運用委託 [also: 運用受託, 投資マンデート, 運用委託契約] NOT 投資命令, 運用指示のみ
 
+## Banking, credit & ratings
+- Capital adequacy ratio = 自己資本比率 (abbr: CAR, BIS) [also: BIS規制比率, 自己資本比率規制] NOT 資本妥当性比率, 資本充足率
+- Collateral = 担保 [also: 担保物] NOT コラテラル, 抵当
+- Credit rating = 信用格付 [also: 格付, 信用格付け] NOT クレジット評価, 信用点数
+- Creditworthiness = 信用力 [also: 信用度, 支払能力] NOT クレジットワージネス, 信用価値
+- Default = デフォルト [also: 債務不履行, 支払不能] NOT 初期設定, デフォルト設定, 既定値
+- Deposit = 預金 [also: 預け金, 預貯金] NOT デポジット, 頭金
+- Downgrade / upgrade = 格下げ／格上げ [also: 格付引き下げ, 格付引き上げ] NOT 降格, 昇格, ダウングレード
+- Investment grade = 投資適格 (abbr: IG) [also: 投資適格級, 投資適格格付] NOT 投資グレード, 投資等級
+- Lending = 貸出 [also: 融資, 貸付] NOT レンディング, 賃貸
+- Liquidity coverage ratio = 流動性カバレッジ比率 (abbr: LCR) [also: 流動性規制, 流動性カバレッジ比率規制] NOT 流動性補償比率, リクイディティカバレッジ
+- Net interest margin = 利ざや (abbr: NIM) [also: 純金利マージン, 資金利ざや] NOT 純利子率, 金利差益
+- Non-performing loan = 不良債権 (abbr: NPL) [also: 不良貸出, 延滞債権] NOT 非稼働ローン, 不履行ローン
+- Sovereign rating = ソブリン格付 [also: 国債格付, 国家信用格付] NOT 主権格付, 君主格付
+- Speculative grade / high yield = 投機的格付／ハイイールド (abbr: HY) [also: 投機的等級, 高利回り債, ジャンク債] NOT スペキュラティブグレード, 投機グレード
+- Systemic risk = システミックリスク [also: システム全体のリスク, 金融システム全体のリスク] NOT システマティックリスク, 体系的リスク, 系統的リスク
+
 ## Central banking & monetary policy
 - Negative interest rate policy = マイナス金利政策 (abbr: NIRP) [also: マイナス金利付き量的・質的金融緩和] NOT 負の金利政策, 陰性金利政策
 - Policy interest rate = 政策金利 [also: 誘導目標金利, 政策金利の誘導目標] NOT 方針金利, 政策的利子率
 - Quantitative and qualitative monetary easing = 量的・質的金融緩和 (abbr: QQE) [also: 量的・質的緩和, 異次元緩和] NOT 量的および質的な緩和政策, 数量的質的緩和
 - Tapering = テーパリング [also: 資産買入れの段階的縮小, 量的緩和の縮小] NOT 先細り, テーパー
 - Yield curve control = イールドカーブ・コントロール (abbr: YCC) [also: 長短金利操作, 長短金利操作付き量的・質的金融緩和] NOT 利回り曲線制御, 収益率曲線管理
+
+## Corporate finance & valuation
+- Capital efficiency = 資本効率 [also: 資本の効率性] NOT 資本能率, 資金効率
+- Cost of equity = 株主資本コスト (abbr: CoE) [also: 自己資本コスト] NOT 株式費用, エクイティコスト
+- Dividend payout ratio = 配当性向 (abbr: DPR) [also: 配当性向比率] NOT 配当支払率, 配当率
+- Earnings guidance = 業績予想 [also: 業績見通し, 会社予想, ガイダンス] NOT ガイダンス案内, 指針
+- Earnings per share = 1株当たり利益 (abbr: EPS) [also: EPS, 1株当たり当期純利益, 一株当たり利益] NOT 株式当たり収益, 1株利益率
+- EBITDA = EBITDA [also: 利払い・税引き・償却前利益, 金利・税・償却前利益] NOT エビットダ, 税引前利益
+- Enterprise value = 企業価値 (abbr: EV) [also: 事業価値] NOT エンタープライズバリュー, 電気自動車
+- Free cash flow = フリーキャッシュフロー (abbr: FCF) [also: 純現金収支] NOT 自由な現金の流れ, 無料キャッシュフロー
+- Goodwill = のれん [also: 営業権] NOT 善意, 暖簾代
+- Operating margin = 営業利益率 (abbr: OPM) [also: 売上高営業利益率] NOT 営業マージン, 経常利益率
+- Price-earnings ratio = 株価収益率 (abbr: PER, P/E) [also: PER, 株価収益倍率] NOT P/Eレシオ, 価格利益率
+- Retained earnings = 内部留保 [also: 利益剰余金, 社内留保] NOT 残余利益, 留保金
+- Share buyback = 自社株買い [also: 自己株式取得, 自社株取得] NOT 株式買い戻し料, バイバック
+- Shareholder return = 株主還元 [also: 株主への還元, 株主リターン] NOT 株主返し, 株主配当
+- Weighted average cost of capital = 加重平均資本コスト (abbr: WACC) [also: WACC, 加重平均調達コスト] NOT 加重平均資本費用, 総資本利回り
 
 ## Derivatives
 - Credit default swap = クレジット・デフォルト・スワップ (abbr: CDS) [also: 信用デフォルトスワップ] NOT 信用不履行交換, 貸し倒れ保険
@@ -65,6 +99,40 @@ Rules:
 - Total net assets = 純資産総額 (abbr: AUM) [also: 純資産額, ファンドの純資産] NOT 基準価額, 総資産
 - Trust fee = 信託報酬 [also: 運用管理費用, 運用管理費用（信託報酬）] NOT 販売手数料, 手数料
 
+## Foreign exchange
+- Carry trade = キャリートレード [also: 円キャリー取引, キャリー取引] NOT 運搬取引, 持ち越し取引
+- Currency hedging = 為替ヘッジ (abbr: FX hedging) [also: 為替リスクヘッジ, 通貨ヘッジ] NOT 為替生垣, 為替回避
+- Currency intervention = 為替介入 (abbr: FX intervention) [also: 外国為替市場介入, 市場介入, 外国為替平衡操作] NOT 通貨干渉, 為替干渉
+- Currency pair = 通貨ペア [also: 通貨の組み合わせ] NOT 通貨対, 通貨組
+- Exchange rate = 為替レート (abbr: FX rate) [also: 為替相場, 外国為替相場] NOT 交換率, 為替率
+- Forward rate = 先物為替レート [also: フォワードレート, 先渡為替相場, 先物相場] NOT 前方レート, 将来率
+- FX reserves = 外貨準備 (abbr: forex reserves) [also: 外貨準備高, 外貨準備資産] NOT 外貨蓄え, 外国為替予備金
+- Hedged / unhedged = 為替ヘッジあり／なし [also: ヘッジあり／ヘッジなし, 為替ヘッジ型／為替ヘッジなし型] NOT 無防備
+- Purchasing power parity = 購買力平価 (abbr: PPP) [also: 購買力平価説] NOT 購買力同等, 購買平価
+- Real effective exchange rate = 実質実効為替レート (abbr: REER) [also: 実質実効為替相場] NOT 実効実質為替レート, 本当の実効レート
+- Repatriation = 本国送金 [also: 資金の本国還流, レパトリ, レパトリエーション] NOT 帰国, 送還
+- Reserve currency = 基軸通貨 [also: 準備通貨, 外貨準備通貨] NOT 予備通貨, 貯蔵通貨
+- Safe-haven currency = 安全通貨 [also: 逃避通貨, 避難通貨, セーフヘイブン通貨] NOT 安全港通貨, 安全な港
+- Spot rate = 直物為替レート [also: 直物相場, スポットレート, 直物] NOT 現場レート, 点レート
+- Yen depreciation / appreciation = 円安・円高 [also: 円の減価・増価, 円相場の下落・上昇] NOT 円の評価損
+
+## Macroeconomics
+- business sentiment = 業況判断 (abbr: DI) [also: 景況感, 業況判断指数] NOT ビジネス感情, 企業感情
+- consumer price index = 消費者物価指数 (abbr: CPI) [also: CPI, 全国消費者物価指数] NOT 消費価格インデックス, 消費者価格指標
+- core CPI = コアCPI [also: 生鮮食品を除く総合, コア指数] NOT 核CPI, 中心CPI
+- current account = 経常収支 [also: 経常収支バランス] NOT 当座勘定, 経常口座, カレントアカウント
+- deflation = デフレ [also: デフレーション, 物価下落] NOT 不況, 物価安定
+- gross domestic product = 国内総生産 (abbr: GDP) [also: GDP] NOT 国民総生産, グロス国内生産
+- industrial production = 鉱工業生産 (abbr: IP) [also: 鉱工業生産指数, 生産指数] NOT 産業生産, 工業製造
+- leading indicators = 景気先行指数 (abbr: LEI) [also: 先行指数, 景気動向指数（先行）] NOT 主要指標, リーディング指標
+- nominal versus real = 名目と実質 [also: 名目・実質, 名目値と実質値] NOT 公称と本当, リアルとノミナル
+- output gap = 需給ギャップ [also: GDPギャップ, 需給バランス] NOT 産出ギャップ, アウトプットギャップ
+- potential growth rate = 潜在成長率 [also: 潜在成長力] NOT 可能成長率, ポテンシャル成長率
+- real wages = 実質賃金 [also: 実質賃金指数] NOT 本当の賃金, リアル賃金
+- Tankan survey = 日銀短観 (abbr: Tankan) [also: 全国企業短期経済観測調査, 短観] NOT タンカン調査, 短期観測
+- trade balance = 貿易収支 [also: 貿易黒字・赤字, 財の収支] NOT トレードバランス, 取引収支
+- unemployment rate = 失業率 [also: 完全失業率] NOT 無職率, 失職率
+
 ## Market structure & trading
 - Leverage = レバレッジ [also: 借入比率] NOT 槓杆, てこ入れ
 - Liquidity = 流動性 NOT 液体性, 換金
@@ -80,6 +148,23 @@ Rules:
 - Sharpe ratio = シャープ・レシオ [also: シャープレシオ, シャープ比率] NOT 鋭い比率, シャープ比
 - Total return = トータルリターン (abbr: TR) [also: 総収益率, 配当込みリターン] NOT 合計利回り, 総利益
 
+## Asset allocation & portfolio construction
+- Asset class = 資産クラス [also: 資産カテゴリー, アセットクラス] NOT 資産階級, 財産クラス
+- Correlation = 相関 [also: 相関関係, 相関係数] NOT 相互関係, コリレーション
+- Currency exposure = 為替エクスポージャー [also: 為替リスク, 通貨エクスポージャー] NOT 通貨露出, 為替暴露
+- Diversification = 分散投資 [also: 分散, リスク分散] NOT 多様化, 分散化投資
+- Downside risk = 下方リスク [also: 下振れリスク, 下落リスク] NOT 下方危険, マイナスリスク
+- Efficient frontier = 効率的フロンティア [also: 有効フロンティア] NOT 効率的国境, 効率的境界線
+- Factor investing = ファクター投資 [also: ファクター投資戦略] NOT 要因投資, 因子投資
+- Home bias = ホームバイアス [also: 自国バイアス, 自国資産への偏り] NOT 家庭バイアス, 母国偏見
+- Long-term investment = 長期投資 [also: 長期運用, 長期的な投資] NOT ロングターム投資, 長い投資
+- Policy benchmark = 政策ベンチマーク [also: 複合ベンチマーク, 政策資産構成に基づくベンチマーク] NOT 方針基準, 政策指標
+- Risk parity = リスクパリティ [also: リスク均等配分] NOT リスク等分, 均等リスク
+- Risk tolerance = リスク許容度 [also: リスク耐性] NOT リスク寛容度, 危険許容度
+- Smart beta = スマートベータ [also: スマートベータ戦略] NOT 賢いベータ, スマートβ
+- Strategic asset allocation = 基本ポートフォリオ (abbr: SAA) [also: 政策アセットミックス, 長期資産配分] NOT 戦略的資産割当, 戦略アセット配分
+- Tactical asset allocation = 戦術的資産配分 (abbr: TAA) [also: 機動的資産配分, 戦術的アセットアロケーション] NOT 戦略的資産配分, 戦術資産割当
+
 ## Interest rates
 - Breakeven inflation rate = ブレークイーブン・インフレ率 (abbr: BEI) [also: 期待インフレ率（BEI）, 損益分岐インフレ率] NOT 損益分岐点インフレ, 採算インフレ率
 - Real yield = 実質利回り [also: 実質金利] NOT 現実利回り, リアル利回り
@@ -90,6 +175,23 @@ Rules:
 - Corporate Governance Code = コーポレートガバナンス・コード (abbr: CGC) [also: コーポレート・ガバナンス・コード] NOT 企業統治規範, 企業統治コード
 - Fiduciary duty = 受託者責任 [also: フィデューシャリー・デューティー, 顧客本位の業務運営] NOT 信認義務のみ, 善管注意義務
 - Stewardship Code = スチュワードシップ・コード [also: 日本版スチュワードシップ・コード, 「責任ある機関投資家」の諸原則] NOT 受託管理規範, スチュワードシップ規則
+
+## Retail investing & pensions
+- Asset formation = 資産形成 [also: 資産づくり] NOT 資産構成, 資産運用
+- Defined benefit pension = 確定給付年金 (abbr: DB) [also: 確定給付企業年金, DB年金] NOT 確定拠出年金, 定義された給付金
+- Defined contribution pension = 確定拠出年金 (abbr: DC) [also: DC年金, 確定拠出型年金] NOT 定義された拠出年金, 確定給付年金
+- Dollar-cost averaging = ドルコスト平均法 (abbr: DCA) [also: 定額積立投資] NOT ドル費用平均, ドル建て平均法
+- Financial literacy = 金融リテラシー [also: 金融知識, 金融経済教育] NOT 金融識字, 財務リテラシー
+- iDeCo (individual-type defined contribution pension) = iDeCo（個人型確定拠出年金） (abbr: iDeCo) [also: 個人型確定拠出年金, 個人型DC] NOT イデコ, 個人退職口座
+- Installment investing = 積立投資 [also: 積立, つみたて投資] NOT 積立貯金, 分割投資
+- Investment trust = 投資信託 [also: ファンド, 投信] NOT 投資信頼, 信託投資
+- Long-term diversified investment = 長期・積立・分散投資 [also: 長期・分散投資, 長期分散投資] NOT 長期多様投資, 長い分散投資
+- Mutual fund = ミューチュアルファンド [also: 投資信託, オープン型投資信託] NOT 相互基金, 共同基金
+- NISA (Nippon Individual Savings Account) = NISA（少額投資非課税制度） (abbr: NISA) [also: 少額投資非課税制度, 新NISA] NOT ニーサ口座, 日本個人貯蓄口座
+- Payout / distribution = 分配金 [also: 収益分配金, 分配] NOT 配当金, 配分金
+- Redemption = 解約・償還 [also: 解約, 償還] NOT 返済, 買戻し
+- Robo-advisor = ロボアドバイザー [also: ロボアド, 自動資産運用サービス] NOT ロボット顧問, 自動助言者
+- Tax-exempt = 非課税 [also: 税制優遇, 非課税扱い] NOT 免税, 課税免除
 
 ## Risk management
 - Beta = ベータ (abbr: β) [also: ベータ値, 市場感応度] NOT 利回り
@@ -112,18 +214,18 @@ Rules:
 - Assets under management (AUM) -> 運用資産残高: Standard rendering is 運用資産残高; 残高 conveys the point-in-time balance. 預り資産残高 is used when emphasising client-entrusted assets (retail/brokerage). AUM is often kept as-is in Japanese text after first defining it. Avoid the loanword アセット・アンダー・マネジメント; abbreviation AUM is acceptable inline.
 - Discretionary investment management -> 投資一任: 投資一任 is the precise legal term under the Financial Instruments and Exchange Act (金融商品取引法); the full contract form is 投資一任契約. Do not use the loanword. 'Discretionary investment management business' = 投資運用業／投資一任業務.
 - Investment mandate -> 運用委託: From the asset owner's side use 運用委託; from the manager's side 運用受託. GPIF speaks of 運用受託機関 (external managers). The loanword マンデート/投資マンデート appears in industry jargon but a translated form is preferred in formal text. 'Mandate award' = 運用委託先の選定.
-- Negative interest rate policy -> マイナス金利政策: Standard term マイナス金利政策 across all registers. The BOJ's formal 2016 framework name is マイナス金利付き量的・質的金融緩和 — use the full form when translating the program's official title. 'To apply a negative rate' is マイナス金利を適用する. Do not translate as 負の金利政策 (calque) except in academic math contexts.
-- Policy interest rate -> 政策金利: Standard rendering is 政策金利 in virtually all registers. For the Fed, 'federal funds rate target' becomes フェデラルファンド（FF）金利の誘導目標; the act of raising/lowering is 利上げ / 利下げ. When the sentence stresses the target range, use 誘導目標 or 誘導目標レンジ. Avoid the literal 方針金利.
-- Quantitative and qualitative monetary easing -> 量的・質的金融緩和: Official BOJ term is 量的・質的金融緩和 (keep the nakaguro between 量的 and 質的). News often shortens to 量的・質的緩和 or uses the colloquial 異次元緩和 ('different-dimension easing'), which is journalistic and should not appear in official/institutional translation. QQE is the standard abbreviation.
-- Tapering -> テーパリング: テーパリング is the standard katakana term in news and market reports. Official/formal documents often spell out 資産買入れの段階的な縮小 or 国債買入れの減額 (the BOJ's own 2024 wording). Distinguish from 出口戦略 (exit strategy, broader) and from 量的引き締め／QT (balance-sheet shrinkage, which is stronger). Do not translate as 先細り.
-- Yield curve control -> イールドカーブ・コントロール: The BOJ's own official term is 長短金利操作 (with イールドカーブ・コントロール given parenthetically). In BOJ statements use 長短金利操作; the katakana イールドカーブ・コントロール and the abbreviation YCC dominate in market and news writing. Do not expand the acronym literally as 利回り曲線制御.
-- Credit default swap -> クレジット・デフォルト・スワップ: Katakana 'クレジット・デフォルト・スワップ' with the abbreviation CDS is standard; CDS alone is very common in professional and news text. The translated '信用デフォルトスワップ' exists but is less idiomatic. Keep 'CDS' untranslated.
-- Derivatives overlay -> デリバティブ・オーバーレイ: Katakana 'オーバーレイ' is conventional; the full 'デリバティブ・オーバーレイ' or just 'オーバーレイ運用／戦略' are used. Common specific forms: 通貨オーバーレイ (currency overlay). Do not translate 'overlay' as 重ね合わせ in this context.
-- Futures -> 先物: Translated '先物' (or 先物取引) is standard and strongly preferred; katakana フューチャーズ is rare and mostly product branding. Combine with the underlying, e.g. 'stock index futures' = 株価指数先物, 'bond futures' = 債券先物.
-- Interest rate swap -> 金利スワップ: Standard translated term is '金利スワップ' (not katakana for the whole phrase); 'swap' itself is rendered as スワップ. The abbreviation IRS is used in professional texts but note it collides with the US tax agency in general contexts.
-- Notional amount -> 想定元本: Standard term is '想定元本'; '名目元本' also appears, especially in statistics contexts. Do not render as 想定金額 alone. 'Notional' as an adjective is 想定.
-- Options -> オプション: Katakana 'オプション' is the fixed term; do not translate as 選択権 in a financial context. 'Call/put' are コール／プット. The right-not-obligation nuance is carried by 権利, useful when explaining.
-- Dividend yield -> 配当利回り: 配当利回り applies to STOCKS. Do NOT use for fund payouts: an investment trust's distribution yield is 分配金利回り, a different term. Conflating 配当利回り and 分配金利回り is a common and serious error. 'Forward/expected' is 予想配当利回り.
+- Capital adequacy ratio -> 自己資本比率: 「自己資本比率」が定訳。バーゼル規制の文脈では「BIS規制」「BIS比率」とも。risk-weighted assets は「リスクアセット」。
+- Collateral -> 担保: 「担保」が定訳。collateralized は「担保付き」、post collateral は「担保を差し入れる」。「コラテラル」はデリバティブ実務の一部のみ。
+- Credit rating -> 信用格付: 「信用格付」または単に「格付」。格付会社の文脈では「格付」が一般的。動詞の rate は「格付けする」。
+- Creditworthiness -> 信用力: 「信用力」が最も自然。文脈により「信用度」。creditworthy は「信用力のある」。
+- Default -> デフォルト: 金融実務では「デフォルト」、正式・法的文脈では「債務不履行」。動詞 default on は「〜の返済が滞る」。IT用語の『初期設定』の意味と混同しないこと。
+- Deposit -> 預金: 銀行は「預金」、ゆうちょ・郵便貯金は「貯金」、両者を含めると「預貯金」。「デポジット」は不動産等の保証金の文脈のみ。
+- Downgrade / upgrade -> 格下げ／格上げ: 動詞・名詞とも「格下げ」「格上げ」。硬い文書では「格付の引き下げ／引き上げ」。downgrade を「降格」と訳さない。
+- Investment grade -> 投資適格: 「投資適格」で定訳。反対語は「投機的格付」。BBB以上という水準を明示する場合は「投資適格級」。
+- Lending -> 貸出: 統計・マクロ文脈は「貸出」、個別取引・企業向けは「融資」。bank lending は「銀行貸出」。lending rate は「貸出金利」。
+- Liquidity coverage ratio -> 流動性カバレッジ比率: 「流動性カバレッジ比率（LCR）」が正式訳。制度全般を指す場合は「流動性規制」。high-quality liquid assets は「適格流動資産」。
+- Net interest margin -> 利ざや: 「利ざや」が最も一般的。分析資料では「純金利マージン」も。「預貸金利ざや」など具体語にも留意。
+- Non-performing loan -> 不良債権: 銀行監督の文脈では「不良債権」。金融庁の開示区分では「リスク管理債権」等の関連語に注意。NPL ratio は「不良債権比率」。
 
 # Reference translations — Central bank (BOJ, Fed, ECB, IMF, OECD) style
 
@@ -131,6 +233,20 @@ Rules:
   JA: 一部のヘッジファンドは、ベーシス取引で大きなレバレッジ・ポジションを構築していた。  〔日本銀行 金融市場レポート〕
 - EN: Investors turned to private credit for higher yields amid tighter bank lending.
   JA: プライベートクレジット市場の拡大が金融システムに及ぼす影響を注視している。  〔日本銀行 金融システムレポート〕
+- EN: The bank's capital adequacy ratio comfortably exceeded the regulatory minimum.
+  JA: 同行の自己資本比率は、規制上の最低水準を余裕をもって上回った。  〔日本銀行 金融システムレポート〕
+- EN: The central bank accepts a wide range of assets as collateral for its lending operations.
+  JA: 中央銀行は貸出オペレーションにおいて、幅広い資産を担保として受け入れる。  〔日本銀行 金融市場調節に関する説明〕
+- EN: The country narrowly avoided a sovereign default after securing emergency financing.
+  JA: 同国は緊急融資の確保により、ソブリンのデフォルトを辛うじて回避した。  〔日本銀行 金融システムレポート〕
+- EN: Household deposits at banks rose as consumers grew more cautious about spending.
+  JA: 消費者の支出姿勢が慎重になり、銀行の家計預金は増加した。  〔日本銀行 資金循環統計〕
+- EN: Bank lending to small businesses expanded for the third consecutive quarter.
+  JA: 中小企業向けの銀行貸出は3四半期連続で増加した。  〔日本銀行 貸出・預金動向〕
+- EN: Rising policy rates widened the bank's net interest margin.
+  JA: 政策金利の上昇により、同行の利ざやは拡大した。  〔日本銀行 金融システムレポート〕
+- EN: Regulators monitor large banks closely to contain systemic risk.
+  JA: 当局はシステミックリスクを抑制するため、大手行を注視している。  〔日本銀行 金融システムレポート〕
 - EN: The Bank of Japan ended its negative interest rate policy in March 2024.
   JA: 日本銀行は、金融機関の当座預金の一部に適用してきたマイナス金利を解除することを決定した。  〔日本銀行（金融政策決定会合 声明文）〕
 - EN: Under quantitative and qualitative monetary easing, the Bank expanded the monetary base at an annual pace of about 80 trillion yen.
@@ -151,15 +267,5 @@ Rules:
   JA: 発表を前に、株式オプションに織り込まれたインプライド・ボラティリティが上昇した。  〔日本銀行 金融市場レポート〕
 - EN: Credit spreads on investment-grade corporate bonds widened sharply during the risk-off episode.
   JA: 投資適格の事業債について、対国債の信用スプレッドが大きく拡大した。  〔日本銀行 金融システムレポート〕
-- EN: High leverage in the non-bank sector poses risks to financial stability.
-  JA: ノンバンク部門の高いレバレッジは、金融システムの安定にリスクをもたらす。  〔日本銀行 金融システムレポート〕
-- EN: The central bank supplied liquidity to stabilise short-term funding markets.
-  JA: 中央銀行は、短期の資金市場を安定させるため流動性を供給した。  〔日本銀行 金融市場レポート〕
-- EN: Rates in the repo market rose amid a shortage of collateral.
-  JA: 担保不足を背景に、レポ市場のレートが上昇した。  〔日本銀行 金融市場レポート〕
-- EN: Elevated volatility raised the cost of hedging via options.
-  JA: ボラティリティの上昇は、オプションによるヘッジのコストを押し上げた。  〔日本銀行 金融市場レポート〕
-- EN: The 10-year breakeven inflation rate edged up to 1.5 percent, suggesting firmer inflation expectations.
-  JA: 10年のBEI（市場が織り込む期待インフレ率）は1.5％へ上昇した。  〔日本銀行 調査論文〕
-- EN: The recent rise in long-term yields largely reflects a higher term premium rather than changes in rate expectations.
-  JA: 足もとの長期金利の上昇は、金利見通しの変化よりもタームプレミアムの上昇を主に反映している。  〔日本銀行 調査論文〕
+- EN: The unwinding of yen carry trades triggered sharp volatility in global markets.
+  JA: 円キャリートレードの巻き戻しが世界市場に急激な変動をもたらした。  〔日本銀行 金融システムレポート〕

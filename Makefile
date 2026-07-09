@@ -21,6 +21,10 @@ validate:
 build:
 	python -m src.cli build
 
+# Regenerate the packed Markdown glossary (GLOSSARY.md) + all artifacts.
+glossary: build
+	@echo "Wrote GLOSSARY.md"
+
 stats:
 	python -m src.cli stats
 

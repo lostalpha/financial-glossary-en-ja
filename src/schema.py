@@ -46,6 +46,12 @@ CATEGORIES: dict[str, str] = {
     "alternatives": "Alternative investments",
     "derivatives": "Derivatives",
     "market_structure": "Market structure & trading",
+    # FX / portfolio / corporate finance / banking / retail & pensions
+    "fx": "Foreign exchange",
+    "portfolio": "Asset allocation & portfolio construction",
+    "corporate_finance": "Corporate finance & valuation",
+    "banking": "Banking, credit & ratings",
+    "retail": "Retail investing & pensions",
 }
 
 # "source" doubles as the *style selector*: callers ask for a style by this

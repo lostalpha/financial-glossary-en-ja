@@ -1,0 +1,346 @@
+# Corporate finance & valuation (企業財務・バリュエーション)
+# Source of truth — edit here. Downstream JSON/prompt/GLOSSARY.md are generated.
+- id: free_cash_flow
+  en: "Free cash flow"
+  ja: "フリーキャッシュフロー"
+  en_abbr: ["FCF"]
+  ja_variants: ["純現金収支"]
+  category: corporate_finance
+  definition_en: "Cash generated from operations after deducting capital expenditures, available to investors and creditors."
+  definition_ja: "営業活動で生み出したキャッシュから設備投資を差し引いた、投資家や債権者に配分可能な資金。"
+  translation_notes: "Standard rendering is the katakana loanword フリーキャッシュフロー; the abbreviation FCF is retained in roman letters. 報道・IR資料ではカタカナが主流。"
+  do_not_translate_as: ["自由な現金の流れ", "無料キャッシュフロー"]
+  register: formal
+  usage_examples:
+    - en: "The company aims to generate over 500 billion yen in free cash flow over the medium-term plan."
+      ja:
+        - text: "同社は中期計画期間で5,000億円超のフリーキャッシュフロー（FCF）創出を目指す。"
+          attribution: "国内証券 個別銘柄レポート"
+          source: asset_manager
+        - text: "会社は中期経営計画で5000億円を上回るフリーキャッシュフローの創出を掲げる。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: ebitda
+  en: "EBITDA"
+  ja: "EBITDA"
+  en_abbr: []
+  ja_variants: ["利払い・税引き・償却前利益", "金利・税・償却前利益"]
+  category: corporate_finance
+  definition_en: "Earnings before interest, taxes, depreciation and amortization, a proxy for operating cash-earnings power."
+  definition_ja: "利払い・税金・減価償却費を控除する前の利益で、本業の稼ぐ力を示す指標。"
+  translation_notes: "In Japanese finance EBITDA is almost always left as the roman acronym; do not spell it out unless the source explicitly defines it. 初出で説明する場合のみ利払い・税引き・償却前利益を併記する。"
+  do_not_translate_as: ["エビットダ", "税引前利益"]
+  register: formal
+  usage_examples:
+    - en: "Net debt to EBITDA fell to 2.1 times at the end of the fiscal year."
+      ja:
+        - text: "純有利子負債のEBITDA倍率は期末に2.1倍まで低下した。"
+          attribution: "外資系証券 アナリストレポート"
+          source: asset_manager
+        - text: "純有利子負債はEBITDAの2.1倍に低下した。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: operating_margin
+  en: "Operating margin"
+  ja: "営業利益率"
+  en_abbr: ["OPM"]
+  ja_variants: ["売上高営業利益率"]
+  category: corporate_finance
+  definition_en: "Operating profit expressed as a percentage of revenue, measuring core profitability."
+  definition_ja: "営業利益を売上高で割った比率で、本業の収益性を測る指標。"
+  translation_notes: "営業利益率 is the standard term; the fuller 売上高営業利益率 appears in財務資料. Distinguish from 純利益率 (net margin) and 粗利益率 (gross margin)."
+  do_not_translate_as: ["営業マージン", "経常利益率"]
+  register: formal
+  usage_examples:
+    - en: "Operating margin expanded 1.5 percentage points to 12% on cost discipline."
+      ja:
+        - text: "コスト抑制により営業利益率は1.5ポイント改善し12%となった。"
+          attribution: "国内運用会社 運用レポート"
+          source: asset_manager
+        - text: "経費削減が寄与し、営業利益率は1.5ポイント上昇の12%となった。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: price_earnings_ratio
+  en: "Price-earnings ratio"
+  ja: "株価収益率"
+  en_abbr: ["PER", "P/E"]
+  ja_variants: ["PER", "株価収益倍率"]
+  category: corporate_finance
+  definition_en: "Share price divided by earnings per share, indicating how much investors pay per unit of earnings."
+  definition_ja: "株価を1株当たり利益で割った指標で、利益に対して株価が何倍まで買われているかを示す。"
+  translation_notes: "Japanese uses PER (和製略語) rather than the English P/E; 株価収益率 is the full term. 米国では P/E が一般的だが、日本語訳では PER と表記するのが自然。"
+  do_not_translate_as: ["P/Eレシオ", "価格利益率"]
+  register: formal
+  usage_examples:
+    - en: "The stock trades at a price-earnings ratio of 15 times, below the sector average."
+      ja:
+        - text: "同社株のPER（株価収益率）は15倍で、業種平均を下回る。"
+          attribution: "国内証券 個別銘柄レポート"
+          source: asset_manager
+        - text: "株価収益率（PER）は15倍と、業種平均より低い水準にある。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: earnings_per_share
+  en: "Earnings per share"
+  ja: "1株当たり利益"
+  en_abbr: ["EPS"]
+  ja_variants: ["EPS", "1株当たり当期純利益", "一株当たり利益"]
+  category: corporate_finance
+  definition_en: "Net income allocated to each outstanding common share."
+  definition_ja: "当期純利益を発行済み株式数で割った、1株当たりの利益。"
+  translation_notes: "Full form is 1株当たり利益 (or 1株当たり当期純利益); EPS is widely used alongside. 希薄化後は希薄化後EPS/潜在株式調整後1株当たり利益。"
+  do_not_translate_as: ["株式当たり収益", "1株利益率"]
+  register: formal
+  usage_examples:
+    - en: "The company raised its full-year EPS guidance to 210 yen."
+      ja:
+        - text: "会社は通期の1株当たり利益（EPS）予想を210円に引き上げた。"
+          attribution: "国内証券 個別銘柄レポート"
+          source: asset_manager
+        - text: "通期の1株利益の見通しを210円に上方修正した。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: enterprise_value
+  en: "Enterprise value"
+  ja: "企業価値"
+  en_abbr: ["EV"]
+  ja_variants: ["事業価値"]
+  category: corporate_finance
+  definition_en: "The total value of a company to all capital providers, equal to market equity plus net debt."
+  definition_ja: "株式時価総額に純有利子負債を加えた、企業全体の価値を示す指標。"
+  translation_notes: "企業価値 is standard; the acronym EV is retained especially in EV/EBITDA. 一般には 企業価値。EV/EBITDA倍率のEVはローマ字。電気自動車(EV)と混同しないこと。"
+  do_not_translate_as: ["エンタープライズバリュー", "電気自動車"]
+  register: formal
+  usage_examples:
+    - en: "On an EV/EBITDA basis the shares look cheap versus global peers."
+      ja:
+        - text: "EV/EBITDA倍率でみると、同社株は世界の同業他社に比べ割安だ。"
+          attribution: "外資系証券 アナリストレポート"
+          source: asset_manager
+        - text: "企業価値をEBITDAで割った倍率では、海外同業より割安な水準にある。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: weighted_average_cost_of_capital
+  en: "Weighted average cost of capital"
+  ja: "加重平均資本コスト"
+  en_abbr: ["WACC"]
+  ja_variants: ["WACC", "加重平均調達コスト"]
+  category: corporate_finance
+  definition_en: "The blended required return on a firm's debt and equity, weighted by their proportions in the capital structure."
+  definition_ja: "負債と株主資本の調達コストを資本構成の比率で加重平均した、企業全体の資本コスト。"
+  translation_notes: "加重平均資本コスト is the standard term; WACC is commonly kept in roman letters. ROIC対比の文脈で頻出。「資本コストを上回る」等の言い回しに注意。"
+  do_not_translate_as: ["加重平均資本費用", "総資本利回り"]
+  register: formal
+  usage_examples:
+    - en: "Return on invested capital comfortably exceeds the group's WACC of around 6%."
+      ja:
+        - text: "投下資本利益率（ROIC）は、グループの加重平均資本コスト（WACC）である6%程度を大きく上回る。"
+          attribution: "国内運用会社 運用レポート"
+          source: asset_manager
+        - text: "ROICは資本コスト（WACC、約6%）を十分に上回っている。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: share_buyback
+  en: "Share buyback"
+  ja: "自社株買い"
+  en_abbr: []
+  ja_variants: ["自己株式取得", "自社株取得"]
+  category: corporate_finance
+  definition_en: "A company's repurchase of its own outstanding shares from the market."
+  definition_ja: "企業が市場などから自社の発行済み株式を買い戻すこと。"
+  translation_notes: "報道では 自社株買い が定着。開示・法務文脈では 自己株式の取得 が正式表現。buyback program は 自社株買いの枠・取得枠。"
+  do_not_translate_as: ["株式買い戻し料", "バイバック"]
+  register: formal
+  usage_examples:
+    - en: "The board approved a share buyback of up to 100 billion yen."
+      ja:
+        - text: "取締役会は上限1,000億円の自己株式取得を決議した。"
+          attribution: "証券会社 個別銘柄レポート"
+          source: asset_manager
+        - text: "取締役会は最大1000億円の自社株買いを決めた。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: dividend_payout_ratio
+  en: "Dividend payout ratio"
+  ja: "配当性向"
+  en_abbr: ["DPR"]
+  ja_variants: ["配当性向比率"]
+  category: corporate_finance
+  definition_en: "The proportion of net income paid out to shareholders as dividends."
+  definition_ja: "当期純利益に対して配当として株主に支払う金額の割合。"
+  translation_notes: "配当性向 is the fixed term; do not use 支払率. Distinguish from 総還元性向 (total payout ratio, which includes buybacks)."
+  do_not_translate_as: ["配当支払率", "配当率"]
+  register: formal
+  usage_examples:
+    - en: "Management targets a dividend payout ratio of 40% under the new policy."
+      ja:
+        - text: "経営陣は新方針のもとで配当性向40%を目標に掲げる。"
+          attribution: "国内証券 個別銘柄レポート"
+          source: asset_manager
+        - text: "新たな方針で配当性向を40%とする目標を示した。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: shareholder_return
+  en: "Shareholder return"
+  ja: "株主還元"
+  en_abbr: []
+  ja_variants: ["株主への還元", "株主リターン"]
+  category: corporate_finance
+  definition_en: "The return of capital to shareholders through dividends and share buybacks."
+  definition_ja: "配当や自社株買いを通じて株主に資本を還元すること。"
+  translation_notes: "株主還元 is standard for the payout concept (dividends + buybacks). Beware: 株主リターン can mean total shareholder return (TSR, 投資収益率) — context decides. 「株主還元の強化」= enhanced shareholder returns."
+  do_not_translate_as: ["株主返し", "株主配当"]
+  register: formal
+  usage_examples:
+    - en: "The firm plans to boost shareholder returns through a mix of dividends and buybacks."
+      ja:
+        - text: "同社は増配と自社株買いを組み合わせ、株主還元を強化する方針だ。"
+          attribution: "国内運用会社 運用レポート"
+          source: asset_manager
+        - text: "配当と自社株買いを通じて株主還元を拡充する計画を示した。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: capital_efficiency
+  en: "Capital efficiency"
+  ja: "資本効率"
+  en_abbr: []
+  ja_variants: ["資本の効率性"]
+  category: corporate_finance
+  definition_en: "How effectively a company uses its capital to generate profit, often measured by ROE or ROIC."
+  definition_ja: "投じた資本をどれだけ効率的に利益へ結び付けているかを示す度合い。ROEやROICで測る。"
+  translation_notes: "資本効率 is standard; frequently paired with 改善/向上 (improvement). 東証の「資本効率の向上」要請の文脈で頻出。ROE/ROICと結び付く。"
+  do_not_translate_as: ["資本能率", "資金効率"]
+  register: formal
+  usage_examples:
+    - en: "The Tokyo Stock Exchange is pressing listed firms to improve capital efficiency."
+      ja:
+        - text: "東京証券取引所は上場企業に対し資本効率の改善を求めている。"
+          attribution: "運用会社 マーケットレポート"
+          source: asset_manager
+        - text: "東証は上場企業に資本効率の向上を促している。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: retained_earnings
+  en: "Retained earnings"
+  ja: "内部留保"
+  en_abbr: []
+  ja_variants: ["利益剰余金", "社内留保"]
+  category: corporate_finance
+  definition_en: "Cumulative profits a company has kept rather than distributed to shareholders."
+  definition_ja: "企業が配当に回さず社内に蓄積してきた利益の累計。"
+  translation_notes: "報道・政策議論では 内部留保 が定着した表現。会計上の貸借対照表科目としては 利益剰余金 が正確。両者は厳密には範囲が異なるため、財務諸表の翻訳では 利益剰余金 を優先。"
+  do_not_translate_as: ["残余利益", "留保金"]
+  register: formal
+  usage_examples:
+    - en: "Japanese companies have piled up record retained earnings."
+      ja:
+        - text: "日本企業の内部留保は過去最高の水準に積み上がっている。"
+          attribution: "日本経済新聞 記事"
+          source: news
+        - text: "貸借対照表上の利益剰余金は過去最高を更新した。"
+          attribution: "証券会社 財務分析レポート"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: cost_of_equity
+  en: "Cost of equity"
+  ja: "株主資本コスト"
+  en_abbr: ["CoE"]
+  ja_variants: ["自己資本コスト"]
+  category: corporate_finance
+  definition_en: "The return equity investors require for holding a company's shares, given its risk."
+  definition_ja: "株式投資家がリスクに見合って要求する、株主資本に対する期待収益率。"
+  translation_notes: "株主資本コスト or 自己資本コスト; both current. CAPMで推計。単独の「資本コスト」はWACCを指すこともあるため、equity限定なら 株主資本コスト と明示する。"
+  do_not_translate_as: ["株式費用", "エクイティコスト"]
+  register: formal
+  usage_examples:
+    - en: "The stock's return on equity now exceeds its cost of equity."
+      ja:
+        - text: "同社のROEは株主資本コストを上回るようになった。"
+          attribution: "外資系証券 アナリストレポート"
+          source: asset_manager
+        - text: "自己資本利益率（ROE）が株主資本コストを上回った。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: goodwill
+  en: "Goodwill"
+  ja: "のれん"
+  en_abbr: []
+  ja_variants: ["営業権"]
+  category: corporate_finance
+  definition_en: "The premium paid in an acquisition over the fair value of identifiable net assets."
+  definition_ja: "企業買収で、取得した純資産の公正価値を上回って支払った超過額。"
+  translation_notes: "会計上は のれん が正式（旧称・法務では 営業権）。goodwill impairment は のれんの減損（損失）。人の善意 の意味と取り違えないこと。"
+  do_not_translate_as: ["善意", "暖簾代"]
+  register: formal
+  usage_examples:
+    - en: "The company booked a large goodwill impairment on the overseas acquisition."
+      ja:
+        - text: "同社は海外買収に絡み多額ののれん減損を計上した。"
+          attribution: "証券会社 個別銘柄レポート"
+          source: asset_manager
+        - text: "海外企業の買収で生じたのれんについて、大規模な減損損失を計上した。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: earnings_guidance
+  en: "Earnings guidance"
+  ja: "業績予想"
+  en_abbr: []
+  ja_variants: ["業績見通し", "会社予想", "ガイダンス"]
+  category: corporate_finance
+  definition_en: "A company's own forecast of its future financial results, typically revenue and profit."
+  definition_ja: "企業が自ら公表する売上高や利益など将来の業績見通し。"
+  translation_notes: "会社が示す予想は 業績予想（会社予想）。raise/cut guidance は 業績予想の上方修正/下方修正。アナリスト予想（市場予想）とは区別する。"
+  do_not_translate_as: ["ガイダンス案内", "指針"]
+  register: formal
+  usage_examples:
+    - en: "The company lifted its full-year earnings guidance after a strong first half."
+      ja:
+        - text: "同社は上期の好調を受け、通期の業績予想を上方修正した。"
+          attribution: "国内証券 個別銘柄レポート"
+          source: asset_manager
+        - text: "上半期が好調だったため、通期の業績見通しを引き上げた。"
+          attribution: "日本経済新聞 記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"

@@ -1,0 +1,351 @@
+# Foreign exchange (FX / 為替) and international investment flows
+# Source of truth — edit here. Downstream JSON/prompt/GLOSSARY.md are generated.
+- id: exchange_rate
+  en: "Exchange rate"
+  ja: "為替レート"
+  en_abbr: ["FX rate"]
+  ja_variants: ["為替相場", "外国為替相場"]
+  category: fx
+  definition_en: "The price at which one currency can be exchanged for another."
+  definition_ja: "ある通貨を他の通貨と交換する際の価格。"
+  translation_notes: "「為替レート」が最も一般的。日本銀行や財務省の公式文書では「為替相場」を好む傾向がある。カタカナの「レート」は口語・報道寄り。"
+  do_not_translate_as: ["交換率", "為替率"]
+  register: formal
+  usage_examples:
+    - en: "The dollar-yen exchange rate weakened past 155 in Tokyo trading."
+      ja:
+        - text: "ドル円の為替相場は東京市場で155円を超えて円安が進んだ。"
+          attribution: "日本銀行 金融市場局レポート"
+          source: central_bank
+        - text: "ドル円の為替レートは東京市場で1ドル=155円台まで下落した。"
+          attribution: "日本経済新聞 マーケット記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: yen_depreciation_appreciation
+  en: "Yen depreciation / appreciation"
+  ja: "円安・円高"
+  en_abbr: []
+  ja_variants: ["円の減価・増価", "円相場の下落・上昇"]
+  category: fx
+  definition_en: "A fall (depreciation) or rise (appreciation) in the value of the yen against other currencies."
+  definition_ja: "他通貨に対する円の価値の下落（円安）または上昇（円高）。"
+  translation_notes: "英語のdepreciation/appreciationは「円安/円高」と訳すのが自然で、直訳の「減価/増価」は学術・IMF系文書以外では避ける。「円が下落」＝円安、「円が上昇」＝円高。方向を取り違えやすいので注意。"
+  do_not_translate_as: ["円の評価損"]
+  register: formal
+  usage_examples:
+    - en: "Rapid yen depreciation has pushed up import costs for energy and food."
+      ja:
+        - text: "急速な円安の進行により、エネルギーや食料の輸入コストが押し上げられている。"
+          attribution: "財務省 国際局 為替政策説明資料"
+          source: regulator
+        - text: "急激な円安が進み、エネルギーや食品の輸入コストが上昇している。"
+          attribution: "日本経済新聞 経済記事"
+          source: news
+    - en: "The yen's appreciation weighed on exporters' earnings."
+      ja:
+        - text: "円高の進行が輸出企業の収益を圧迫した。"
+          attribution: "野村アセットマネジメント 市場見通しレポート"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: currency_intervention
+  en: "Currency intervention"
+  ja: "為替介入"
+  en_abbr: ["FX intervention"]
+  ja_variants: ["外国為替市場介入", "市場介入", "外国為替平衡操作"]
+  category: fx
+  definition_en: "The buying or selling of currencies by monetary authorities to influence the exchange rate."
+  definition_ja: "為替レートに影響を与えるために通貨当局が通貨を売買すること。"
+  translation_notes: "公式には「外国為替平衡操作」とも呼ばれ財務省が主体。報道・実務では「為替介入」が標準。円買い介入／円売り介入と方向を明示するのが通例。"
+  do_not_translate_as: ["通貨干渉", "為替干渉"]
+  register: formal
+  usage_examples:
+    - en: "Authorities conducted yen-buying intervention to stem the currency's slide."
+      ja:
+        - text: "通貨当局は円の下落を食い止めるため円買いの為替介入を実施した。"
+          attribution: "財務省 国際局 報道発表"
+          source: regulator
+        - text: "政府・日銀は円安に歯止めをかけるため円買い介入に踏み切った。"
+          attribution: "日本経済新聞 速報記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: carry_trade
+  en: "Carry trade"
+  ja: "キャリートレード"
+  en_abbr: []
+  ja_variants: ["円キャリー取引", "キャリー取引"]
+  category: fx
+  definition_en: "A strategy of borrowing in a low-yielding currency to invest in a higher-yielding one."
+  definition_ja: "低金利通貨で資金を調達し高金利通貨で運用する取引戦略。"
+  translation_notes: "カタカナ「キャリートレード」が定着。円を調達通貨とする場合は「円キャリートレード」「円キャリー取引」。無理に「金利差取引」と訳すと通じにくいので避ける。"
+  do_not_translate_as: ["運搬取引", "持ち越し取引"]
+  register: formal
+  usage_examples:
+    - en: "The unwinding of yen carry trades triggered sharp volatility in global markets."
+      ja:
+        - text: "円キャリートレードの巻き戻しが世界市場に急激な変動をもたらした。"
+          attribution: "日本銀行 金融システムレポート"
+          source: central_bank
+        - text: "円キャリー取引の解消が世界の市場に大きな乱高下を引き起こした。"
+          attribution: "三菱UFJアセットマネジメント 運用レポート"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: safe_haven_currency
+  en: "Safe-haven currency"
+  ja: "安全通貨"
+  en_abbr: []
+  ja_variants: ["逃避通貨", "避難通貨", "セーフヘイブン通貨"]
+  category: fx
+  definition_en: "A currency that investors buy during periods of market stress for its perceived stability."
+  definition_ja: "市場が動揺した際に安定性を期待して買われる通貨。"
+  translation_notes: "「安全通貨」が最も一般的。「逃避通貨」も報道で使われる。リスク回避局面で円やスイスフランが買われる文脈が典型。"
+  do_not_translate_as: ["安全港通貨", "安全な港"]
+  register: formal
+  usage_examples:
+    - en: "The yen strengthened as investors sought safe-haven currencies amid the crisis."
+      ja:
+        - text: "危機の中で投資家が安全通貨を求め、円が上昇した。"
+          attribution: "大和アセットマネジメント マーケットコメント"
+          source: asset_manager
+        - text: "リスク回避の動きから逃避通貨とされる円が買われ、円高が進んだ。"
+          attribution: "日本経済新聞 為替記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: forward_rate
+  en: "Forward rate"
+  ja: "先物為替レート"
+  en_abbr: []
+  ja_variants: ["フォワードレート", "先渡為替相場", "先物相場"]
+  category: fx
+  definition_en: "The agreed exchange rate for a currency transaction settled at a specified future date."
+  definition_ja: "将来の指定日に決済する通貨取引についてあらかじめ合意した為替レート。"
+  translation_notes: "為替の文脈では「先物為替レート」「先物相場」。厳密には店頭取引の先渡は「先渡（フォワード）」だが、実務では「先物」と併用されることが多い。"
+  do_not_translate_as: ["前方レート", "将来率"]
+  register: formal
+  usage_examples:
+    - en: "The three-month forward rate reflected the interest rate differential between the two currencies."
+      ja:
+        - text: "3か月物の先物為替レートは両通貨の金利差を反映していた。"
+          attribution: "みずほ証券 為替調査レポート"
+          source: asset_manager
+        - text: "3カ月物のフォワードレートには2通貨間の金利差が織り込まれていた。"
+          attribution: "日本経済新聞 金融記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: currency_hedging
+  en: "Currency hedging"
+  ja: "為替ヘッジ"
+  en_abbr: ["FX hedging"]
+  ja_variants: ["為替リスクヘッジ", "通貨ヘッジ"]
+  category: fx
+  definition_en: "The use of financial instruments to reduce the risk of adverse exchange-rate movements."
+  definition_ja: "為替相場の不利な変動リスクを金融商品を用いて低減すること。"
+  translation_notes: "「為替ヘッジ」が定訳。カタカナ「ヘッジ」は完全に定着しており「回避」等に置き換えない。運用商品名では「為替ヘッジあり／なし」の形が頻出。"
+  do_not_translate_as: ["為替生垣", "為替回避"]
+  register: formal
+  usage_examples:
+    - en: "The fund employs currency hedging to limit exposure to yen fluctuations."
+      ja:
+        - text: "当ファンドは円変動のエクスポージャーを抑えるため為替ヘッジを行う。"
+          attribution: "野村アセットマネジメント 目論見書"
+          source: asset_manager
+        - text: "同ファンドは円相場の変動リスクを抑えるために為替ヘッジを活用している。"
+          attribution: "日本経済新聞 投信記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: hedged_unhedged
+  en: "Hedged / unhedged"
+  ja: "為替ヘッジあり／なし"
+  en_abbr: []
+  ja_variants: ["ヘッジあり／ヘッジなし", "為替ヘッジ型／為替ヘッジなし型"]
+  category: fx
+  definition_en: "Describing whether a foreign-currency investment has (hedged) or has not (unhedged) protection against exchange-rate risk."
+  definition_ja: "外貨建て投資が為替リスクに対する保護を持つ（ヘッジあり）か持たない（ヘッジなし）かを示す語。"
+  translation_notes: "投信のクラス名では「為替ヘッジあり」「為替ヘッジなし」が定型。unhedgedを「無防備」等と訳さない。GPIFや運用会社の資料では「ヘッジ付き／ヘッジなし」の表現も使われる。"
+  do_not_translate_as: ["無防備"]
+  register: formal
+  usage_examples:
+    - en: "Investors can choose between hedged and unhedged share classes."
+      ja:
+        - text: "投資家は為替ヘッジありと為替ヘッジなしのコースから選択できる。"
+          attribution: "三井住友DSアセットマネジメント 商品説明資料"
+          source: asset_manager
+        - text: "ヘッジ付きとヘッジなしのクラスから選ぶことができる。"
+          attribution: "日本経済新聞 マネー記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: purchasing_power_parity
+  en: "Purchasing power parity"
+  ja: "購買力平価"
+  en_abbr: ["PPP"]
+  ja_variants: ["購買力平価説"]
+  category: fx
+  definition_en: "The theory that exchange rates should adjust so that identical goods cost the same across countries."
+  definition_ja: "同一の財が各国で同じ価格になるよう為替レートが調整されるとする理論。"
+  translation_notes: "「購買力平価」が定訳、略語PPPも併記されることが多い。理論として述べる場合は「購買力平価説」。カタカナ化はしない。"
+  do_not_translate_as: ["購買力同等", "購買平価"]
+  register: formal
+  usage_examples:
+    - en: "On a purchasing power parity basis, the yen appears significantly undervalued."
+      ja:
+        - text: "購買力平価（PPP）ベースでみると、円は大幅に割安とみられる。"
+          attribution: "日本銀行 ワーキングペーパー"
+          source: central_bank
+        - text: "購買力平価で測ると、円はかなり過小評価されているようだ。"
+          attribution: "アセットマネジメントOne 市場分析レポート"
+          source: asset_manager
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: real_effective_exchange_rate
+  en: "Real effective exchange rate"
+  ja: "実質実効為替レート"
+  en_abbr: ["REER"]
+  ja_variants: ["実質実効為替相場"]
+  category: fx
+  definition_en: "A trade-weighted average of a currency's value against a basket of currencies, adjusted for inflation differentials."
+  definition_ja: "物価差を調整した上で、通貨バスケットに対する通貨価値を貿易加重平均した指標。"
+  translation_notes: "「実質実効為替レート」が定訳、略語REER併記。名目版は「名目実効為替レート（NEER）」。日本銀行の統計名でもあり、順序（実質・実効）を崩さない。"
+  do_not_translate_as: ["実効実質為替レート", "本当の実効レート"]
+  register: formal
+  usage_examples:
+    - en: "The yen's real effective exchange rate has fallen to its lowest level in decades."
+      ja:
+        - text: "円の実質実効為替レートは数十年ぶりの低水準まで低下している。"
+          attribution: "日本銀行 時系列統計データ解説"
+          source: central_bank
+        - text: "円の実質実効為替レート（REER）は数十年ぶりの安値に沈んでいる。"
+          attribution: "日本経済新聞 経済分析記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: spot_rate
+  en: "Spot rate"
+  ja: "直物為替レート"
+  en_abbr: []
+  ja_variants: ["直物相場", "スポットレート", "直物"]
+  category: fx
+  definition_en: "The current exchange rate for immediate delivery, typically settled within two business days."
+  definition_ja: "即時受け渡し（通常2営業日以内決済）の現在の為替レート。"
+  translation_notes: "「直物（じきもの）」が実務の標準語で「直物相場」「直物為替レート」。カタカナ「スポットレート」も通用。先物（フォワード）との対比で用いられる。"
+  do_not_translate_as: ["現場レート", "点レート"]
+  register: formal
+  usage_examples:
+    - en: "The transaction was executed at the prevailing spot rate."
+      ja:
+        - text: "その取引は当時の直物為替レートで執行された。"
+          attribution: "三菱UFJ銀行 市場レポート"
+          source: asset_manager
+        - text: "取引はその時点のスポットレート（直物相場）で行われた。"
+          attribution: "日本経済新聞 マーケット記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: currency_pair
+  en: "Currency pair"
+  ja: "通貨ペア"
+  en_abbr: []
+  ja_variants: ["通貨の組み合わせ"]
+  category: fx
+  definition_en: "A quotation of two different currencies, with the value of one expressed in terms of the other."
+  definition_ja: "2つの通貨の組み合わせで、一方の価値を他方で表した建値。"
+  translation_notes: "「通貨ペア」が定訳でFX取引実務・報道とも共通。ドル円は「米ドル／円」または「ドル円」。スラッシュ表記の順序（基軸通貨／決済通貨）を保つ。"
+  do_not_translate_as: ["通貨対", "通貨組"]
+  register: formal
+  usage_examples:
+    - en: "The dollar-yen currency pair is one of the most heavily traded in the world."
+      ja:
+        - text: "ドル円という通貨ペアは世界で最も取引量の多い組み合わせの一つだ。"
+          attribution: "三井住友銀行 為替マーケットレポート"
+          source: asset_manager
+        - text: "米ドル／円の通貨ペアは世界で最も活発に取引される通貨ペアの一つである。"
+          attribution: "日本経済新聞 為替解説記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: reserve_currency
+  en: "Reserve currency"
+  ja: "基軸通貨"
+  en_abbr: []
+  ja_variants: ["準備通貨", "外貨準備通貨"]
+  category: fx
+  definition_en: "A currency held in significant quantities by governments and institutions as part of their foreign exchange reserves."
+  definition_ja: "各国政府や機関が外貨準備の一部として大量に保有する通貨。"
+  translation_notes: "国際決済・基準としての中心通貨は「基軸通貨」。外貨準備の構成通貨という意味を強調する場合は「準備通貨」がより正確。文脈で使い分ける。"
+  do_not_translate_as: ["予備通貨", "貯蔵通貨"]
+  register: formal
+  usage_examples:
+    - en: "The US dollar remains the world's dominant reserve currency."
+      ja:
+        - text: "米ドルは依然として世界の中心的な基軸通貨であり続けている。"
+          attribution: "財務省 国際局 資料"
+          source: regulator
+        - text: "米ドルは世界の準備通貨として支配的な地位を保っている。"
+          attribution: "日本経済新聞 国際金融記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: repatriation
+  en: "Repatriation"
+  ja: "本国送金"
+  en_abbr: []
+  ja_variants: ["資金の本国還流", "レパトリ", "レパトリエーション"]
+  category: fx
+  definition_en: "The return of overseas capital, profits, or investment proceeds to the investor's home country."
+  definition_ja: "海外の資本・利益・投資収益を投資家の本国に還流させること。"
+  translation_notes: "「本国送金」「本国還流」が意味的に明確。ディーラーや報道の口語では「レパトリ」が頻用される。決算期末の円買い需要を指す「レパトリエーション需要」＝「レパトリ需要」の形が典型。"
+  do_not_translate_as: ["帰国", "送還"]
+  register: formal
+  usage_examples:
+    - en: "Repatriation of overseas earnings by Japanese firms often supports the yen at fiscal year-end."
+      ja:
+        - text: "日本企業による海外収益の本国還流は、年度末に円を下支えすることが多い。"
+          attribution: "みずほリサーチ&テクノロジーズ 為替見通し"
+          source: asset_manager
+        - text: "国内企業の海外利益のレパトリ（本国送金）が期末の円買い要因になりやすい。"
+          attribution: "日本経済新聞 為替市場記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
+
+- id: fx_reserves
+  en: "FX reserves"
+  ja: "外貨準備"
+  en_abbr: ["forex reserves"]
+  ja_variants: ["外貨準備高", "外貨準備資産"]
+  category: fx
+  definition_en: "Foreign-currency assets held by a central bank or monetary authority to back liabilities and manage the exchange rate."
+  definition_ja: "中央銀行や通貨当局が債務の裏付けや為替相場の管理のために保有する外貨建て資産。"
+  translation_notes: "「外貨準備」が定訳。残高を指す場合は「外貨準備高」。財務省が毎月公表する統計名でもある。full formはforeign exchange reserves／foreign reserves。"
+  do_not_translate_as: ["外貨蓄え", "外国為替予備金"]
+  register: formal
+  usage_examples:
+    - en: "Japan's FX reserves declined after the authorities intervened to support the yen."
+      ja:
+        - text: "円買い介入を受けて、日本の外貨準備高は減少した。"
+          attribution: "財務省 外貨準備等の状況 公表資料"
+          source: regulator
+        - text: "円を支えるための介入を実施した後、日本の外貨準備は減少した。"
+          attribution: "日本経済新聞 経済統計記事"
+          source: news
+  status: verified
+  updated_at: "2026-07-08"
