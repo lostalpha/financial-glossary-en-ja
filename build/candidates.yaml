@@ -1,3 +1,109 @@
 # Auto-generated term candidates for human/LLM review.
 # Promote good ones into glossary/terms/*.yaml with a full schema entry.
-[]
+- en: Public investment has been more
+  count: 2
+  status: candidate
+  usage_examples:
+  - en: Public investment has been more or less flat.
+    ja:
+    - text: 住宅投資は弱めの動きとなっている。
+      attribution: Bank of Japan / 日本銀行
+      source: central_bank
+  - en: Public investment has been more or less flat.
+    ja:
+    - text: 公共投資は横ばい圏内の動きとなっている。
+      attribution: Bank of Japan / 日本銀行
+      source: central_bank
+- en: Financial conditions have been accommodative
+  count: 2
+  status: candidate
+  usage_examples:
+  - en: Financial conditions have been accommodative.
+    ja:
+    - text: 公共投資は横ばい圏内の動きとなっている。
+      attribution: Bank of Japan / 日本銀行
+      source: central_bank
+  - en: Financial conditions have been accommodative.
+    ja:
+    - text: わが国の金融環境は、緩和した状態にある。
+      attribution: Bank of Japan / 日本銀行
+      source: central_bank
+- en: Inflation expectations have risen moderately
+  count: 2
+  status: candidate
+  usage_examples:
+  - en: Inflation expectations have risen moderately.
+    ja:
+    - text: わが国の金融環境は、緩和した状態にある。
+      attribution: Bank of Japan / 日本銀行
+      source: central_bank
+  - en: Inflation expectations have risen moderately.
+    ja:
+    - text: 予想物価上昇率は、緩やかに上昇している。
+      attribution: Bank of Japan / 日本銀行
+      source: central_bank
+- en: Tamura Naoki considered
+  count: 2
+  status: candidate
+  usage_examples:
+  - en: Tamura Naoki considered that the Bank should allow long-term interest rates
+      to be determined by the market and its participants, and proposed that the Bank
+      reduce the amount of its monthly outright purchases of JGBs by about 400 billion
+      yen each calendar quarter until January-March 2027 in principle.
+    ja:
+    - text: 田村委員は、長期金利の形成は市場と市場参加者に委ねるべきであるとして、2027年1 ～ から 3月まで月間の買入れ予定額を原則として毎四半期4,000億円程度ずつ減額する議案を提出し、反対多数で否決された。
+      attribution: Bank of Japan / 日本銀行
+      source: central_bank
+  - en: Tamura Naoki considered that, with risks to prices becoming more skewed to
+      the upside, the Bank should set the policy interest rate a little closer to
+      the neutral rate.
+    ja:
+    - text: '本文に戻る
+
+        （別紙）
+
+        ETFおよびJ-REITの処分について
+
+        日本銀行は、2024年3月の政策委員会・金融政策決定会合において、2％の「物価安定の目標」が持続的・安定的に実現していくことが見通せる状況に至ったと判断し、金融政策の枠組みの見直しを行った。'
+      attribution: Bank of Japan / 日本銀行
+      source: central_bank
+- en: economic growth rate
+  count: 2
+  status: candidate
+  usage_examples:
+  - en: Thereafter, Japan's economic growth rate is likely to rise, with overseas
+      economies returning to a moderate growth path.
+    ja:
+    - text: その後については、海外経済が緩やかな成長経路に復していくもとで、成長率を高めていくと見込まれる。
+      attribution: Bank of Japan / 日本銀行
+      source: central_bank
+  - en: Thereafter, however, underlying CPI inflation is expected to increase gradually,
+      since it is projected that a sense of labor shortage will grow as the economic
+      growth rate rises, and that medium- to long-term inflation expectations will
+      rise.
+    ja:
+    - text: リスク要因としては様々なものがあるが、とくに、各国の通商政策等の今後の展開やその影響を受けた海外の経済・物価動向を巡る不確実性は高い状況が続いており、その金融・為替市場やわが国経済・物価への影響については、十分注視する必要がある。
+      attribution: Bank of Japan / 日本銀行
+      source: central_bank
+- en: Momma Kazuo
+  count: 2
+  status: candidate
+  usage_examples:
+  - en: 'Momma Kazuo
+
+      Executive economist at the Mizuho Research Institute and former Bank of Japan
+      executive director.'
+    ja:
+    - text: 金融政策担当として、白川方明総裁の下で「2%物価安定目標」の採択に至る局面を担当。
+      attribution: nippon.com（日英対訳記事）
+      source: news
+  - en: 'What’s more, projections are that only around a quarter of tax reductions
+      will find their way back into the economy via consumption, which means this
+      measure represents a maximum boost of just 2 trillion yen or so to the economy,
+      or just around 0.4 percent of GDP.”
+
+      Momma Kazuo.'
+    ja:
+    - text: しかも、減税が消費に回る分は約25％と考えられているので、最大2兆円、国内総生産（GDP）で0.4％程度の押し上げ効果しかない。
+      attribution: nippon.com（日英対訳記事）
+      source: news
